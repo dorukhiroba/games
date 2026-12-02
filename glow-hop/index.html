@@ -337,7 +337,14 @@ function noise(dur, vol, f0, f1, delay) {
 const sfx = {
   jump() { const p = 1 + (Math.random() - 0.5) * 0.08; tone(330 * p, 660 * p, 0.12, 'triangle', 0.2); },
   spring() { tone(200, 900, 0.3, 'sine', 0.24); tone(400, 1500, 0.22, 'triangle', 0.07, 0.03); },
-  shoot() { tone(1300, 420, 0.09, 'square', 0.05); },
+  shoot() {                              // a short record scratch
+    if (!AC || muted) return;
+    const t = AC.currentTime, src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+    src.buffer = nbuf; f.type = 'bandpass'; f.Q.value = 4;
+    f.frequency.setValueAtTime(600, t); f.frequency.exponentialRampToValueAtTime(2600, t + 0.05); f.frequency.exponentialRampToValueAtTime(450, t + 0.13);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+    src.connect(f); f.connect(g); g.connect(master); src.start(t, Math.random() * 0.5); src.stop(t + 0.16);
+  },
   crack() { noise(0.2, 0.3, 3000, 500); tone(180, 90, 0.12, 'triangle', 0.08); },
   vanish() { tone(900, 1800, 0.12, 'sine', 0.08); },
   pop() { tone(520, 90, 0.18, 'sine', 0.28); noise(0.08, 0.14, 3200, 1400); },
@@ -369,12 +376,12 @@ let state = 'menu', paused = false;
 let P = null;
 const plats = [], enemies = [], shots = [], parts = [];
 let camY = 0, maxH = 0, score = 0, genY = 0, vSlack = 0, prevPathX = W / 2, lastEnemyH = 0, T = 0, shake = 0;
-let deathKind = '', dyingT = 0, riftE = null, zoneIdx = 0, tiltCheckAt = 0;
+let deathKind = '', dyingT = 0, riftE = null, zoneIdx = 0, tiltCheckAt = 0, noteN = 0;
 const keys = { l: false, r: false }, pad = { l: false, r: false };
 let tiltX = 0, tiltSeen = false, tiltOn = false;
 
 function newPlayer() {
-  return { x: W / 2, y: 0, vx: 0, vy: 0, sq: 0, sqv: 0, spin: 0, spinV: 0, scale: 1, fly: null, shield: 0, shootT: 0, aim: 0 };
+  return { x: W / 2, y: 0, vx: 0, vy: 0, face: 1, sq: 0, sqv: 0, spin: 0, spinV: 0, scale: 1, fly: null, shield: 0, shootT: 0, aim: 0 };
 }
 function resetWorld(menuCam) {
   plats.length = enemies.length = shots.length = parts.length = 0;
@@ -441,7 +448,9 @@ function shoot(a) {
   if (state !== 'play' || paused || P.fly || P.shootT > 0.82) return;
   a = clamp(a || 0, -0.7, 0.7);
   P.shootT = 1; P.aim = a;
-  shots.push({ x: P.x, y: P.y - 28, vx: Math.sin(a) * 20, vy: -Math.cos(a) * 20 + Math.min(0, P.vy), life: 1 });
+  noteN++;
+  shots.push({ x: P.x, y: P.y - 28, vx: Math.sin(a) * 20, vy: -Math.cos(a) * 20 + Math.min(0, P.vy), life: 1,
+    c: noteN % 2 ? '#ffe24a' : '#3cf2ff', ph: Math.random() * TAU });
   P.sq = 0.12;
   sfx.shoot();
 }
@@ -712,6 +721,7 @@ function step() {
   if (state === 'menu') stepMenu();
   else if (state === 'play') stepPlay();
   else if (state === 'dying') stepDying();
+  if (Math.abs(P.vx) > 0.6) P.face = P.vx > 0 ? 1 : -1;
   updateShots(); updateParts();
   // jelly wobble: a spring toward a stretch that follows the vertical speed
   const want = P.fly ? 0.1 : clamp(-P.vy * 0.012, -0.08, 0.16);
@@ -901,16 +911,23 @@ function drawEnemy(e) {
   }
   cx.restore();
 }
-function drawShots() {
-  cx.globalCompositeOperation = 'lighter';
+function drawShots() {                   // shots are music notes
   for (const s of shots) {
     const sy = s.y - camY;
-    for (let i = 3; i >= 0; i--) {
-      cx.globalAlpha = 1 - i * 0.22; const r = 7 - i * 1.4;
-      cx.drawImage(dot('#ff5fa2'), s.x - s.vx * i * 0.35 - r, sy - s.vy * i * 0.35 - r, r * 2, r * 2);
+    cx.globalCompositeOperation = 'lighter';
+    for (let i = 3; i >= 1; i--) {
+      cx.globalAlpha = 0.5 - i * 0.12; const r = 6 - i;
+      cx.drawImage(dot(s.c), s.x - s.vx * i * 0.35 - r, sy - s.vy * i * 0.35 - r, r * 2, r * 2);
     }
+    cx.globalAlpha = 0.85; cx.drawImage(dot(s.c), s.x - 11, sy - 11, 22, 22);
+    cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1;
+    cx.save(); cx.translate(s.x, sy); cx.rotate(Math.sin(T * 14 + s.ph) * 0.3);
+    cx.fillStyle = '#ffffff';
+    cx.beginPath(); cx.ellipse(-2.2, 3.2, 3.2, 2.3, -0.45, 0, TAU); cx.fill();
+    cx.fillRect(0.5, -7, 1.6, 10.4);
+    cx.beginPath(); cx.moveTo(2.1, -7); cx.quadraticCurveTo(6.5, -5, 5.2, -0.8); cx.quadraticCurveTo(5.2, -3.6, 2.1, -3.8); cx.closePath(); cx.fill();
+    cx.restore();
   }
-  cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1;
 }
 function drawParts() {
   cx.globalCompositeOperation = 'lighter';
@@ -958,25 +975,60 @@ function drawJelly(x, y) {               // y: where the feet are on screen
   gr.addColorStop(0, '#ffe6f3'); gr.addColorStop(0.35, '#ff8cc6'); gr.addColorStop(1, '#e0157a');
   cx.fillStyle = gr; cx.shadowColor = '#ff4fa8'; cx.shadowBlur = 18; cx.fill(); cx.shadowBlur = 0;
   cx.lineWidth = 1.2; cx.strokeStyle = 'rgba(255,255,255,.55)'; cx.stroke();
-  cx.fillStyle = 'rgba(255,255,255,.75)';
-  cx.beginPath(); cx.ellipse(-7.5, -22, 3.2, 5.2, -0.5, 0, TAU); cx.fill();
-  cx.beginPath(); cx.arc(-2.5, -26.5, 1.3, 0, TAU); cx.fill();
+  // the rapper look: gold chain, earring, shades, gold tooth and a snapback turned to the side it moves
+  const face = P.face || 1;
+  cx.fillStyle = 'rgba(255,255,255,.7)';
+  cx.beginPath(); cx.ellipse(-11.5 * face, -11.5, 2, 3.4, -0.4 * face, 0, TAU); cx.fill();
   const shooting = P.shootT > 0;
-  const lx = shooting ? Math.sin(P.aim) * 2 : clamp(P.vx / MAXVX, -1, 1) * 1.6;
-  const ly = shooting ? -2.2 : state === 'menu' ? Math.sin(T * 0.8) * 0.6 : clamp(P.vy * 0.12, -1.6, 1.6);
-  for (const ex of [-6, 6]) {
-    cx.fillStyle = '#fff'; cx.beginPath(); cx.ellipse(ex + lx * 0.6, -15 + ly * 0.4, 4.3, 5.2, 0, 0, TAU); cx.fill();
-    if (dizzy) {
+  const lx = shooting ? Math.sin(P.aim) * 1.5 : clamp(P.vx / MAXVX, -1, 1) * 1.2;
+  const ly = shooting ? -1.4 : state === 'menu' ? Math.sin(T * 0.8) * 0.5 : clamp(P.vy * 0.08, -1.2, 1.2);
+  cx.strokeStyle = '#ffd23a'; cx.lineWidth = 1.3;
+  cx.beginPath(); cx.arc(-16.2 * face, -10, 2.4, 0, TAU); cx.stroke();
+  cx.fillStyle = '#ffd23a';
+  for (let i = 0; i <= 12; i++) { const a = i / 12; cx.beginPath(); cx.arc(-11 + a * 22, -7.2 + Math.sin(a * Math.PI) * 4.4, 1.15, 0, TAU); cx.fill(); }
+  cx.save(); cx.translate(0, -1.9); cx.rotate(Math.sin(T * 5) * 0.12 - P.vx * 0.02);
+  cx.shadowColor = '#ffd23a'; cx.shadowBlur = 8; cx.beginPath(); cx.arc(0, 0, 3.6, 0, TAU); cx.fill(); cx.shadowBlur = 0;
+  cx.strokeStyle = '#a86a00'; cx.lineWidth = 0.8; cx.beginPath(); cx.arc(0, 0, 2.7, 0, TAU); cx.stroke();
+  cx.fillStyle = '#a86a00'; cx.beginPath(); cx.ellipse(-0.7, 1, 1.1, 0.8, -0.4, 0, TAU); cx.fill(); cx.fillRect(0.15, -1.9, 0.7, 3);
+  cx.restore();
+  if (dizzy) {                           // the shades slip and show the dizzy eyes
+    for (const ex of [-6, 6]) {
+      cx.fillStyle = '#fff'; cx.beginPath(); cx.ellipse(ex, -16, 4.2, 4.8, 0, 0, TAU); cx.fill();
       cx.strokeStyle = '#1b0830'; cx.lineWidth = 1.5; cx.beginPath();
-      cx.moveTo(ex - 2.3, -17.3); cx.lineTo(ex + 2.3, -12.7); cx.moveTo(ex + 2.3, -17.3); cx.lineTo(ex - 2.3, -12.7); cx.stroke();
-    } else {
-      cx.fillStyle = '#1b0830'; cx.beginPath(); cx.arc(ex + lx * 1.6, -14.5 + ly * 1.4, 2.4, 0, TAU); cx.fill();
-      cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(ex + lx * 1.6 - 0.8, -15.4 + ly * 1.4, 0.8, 0, TAU); cx.fill();
+      cx.moveTo(ex - 2.2, -18.2); cx.lineTo(ex + 2.2, -13.8); cx.moveTo(ex + 2.2, -18.2); cx.lineTo(ex - 2.2, -13.8); cx.stroke();
     }
   }
+  cx.save(); cx.translate(lx * 0.6, ly * 0.5);
+  if (dizzy) { cx.translate(0, 5.5); cx.rotate(0.32); }
+  cx.fillStyle = '#120d22'; cx.strokeStyle = '#ffd23a'; cx.lineWidth = 1;
+  rr(cx, -13.2, -20, 11.4, 7.6, 3); cx.fill(); cx.stroke();
+  rr(cx, 1.8, -20, 11.4, 7.6, 3); cx.fill(); cx.stroke();
+  cx.beginPath(); cx.moveTo(-1.8, -17.6); cx.quadraticCurveTo(0, -18.8, 1.8, -17.6); cx.stroke();
+  const gl = (T * 0.6) % 1.6;
+  if (gl < 1) {
+    cx.strokeStyle = 'rgba(255,255,255,.75)'; cx.lineWidth = 1.2;
+    for (const l0 of [-13.2, 1.8]) { const gx = l0 + 1.2 + gl * 7; cx.beginPath(); cx.moveTo(gx, -13.6); cx.lineTo(gx + 2.4, -18.4); cx.stroke(); }
+  }
+  cx.restore();
   cx.fillStyle = '#5a0b33'; cx.strokeStyle = '#5a0b33'; cx.lineWidth = 1.6; cx.lineCap = 'round';
-  if (shooting || dizzy || P.vy > 9) { cx.beginPath(); cx.ellipse(lx * 0.8, -7.5, 2.6, 2.3, 0, 0, TAU); cx.fill(); }
-  else { cx.beginPath(); cx.arc(lx * 0.8, -9.5, 3, 0.2 * Math.PI, 0.8 * Math.PI); cx.stroke(); }
+  const mx = lx * 0.6;
+  if (shooting || dizzy || P.vy > 9) {
+    cx.beginPath(); cx.ellipse(mx, -8, 2.8, 2.4, 0, 0, TAU); cx.fill();
+    cx.fillStyle = '#ffd23a'; cx.fillRect(mx + 0.2, -10.3, 1.6, 1.4);
+  } else {
+    cx.beginPath(); cx.moveTo(mx - 3.6, -9); cx.quadraticCurveTo(mx + 0.4, -6.6, mx + 4.4, -10); cx.stroke();
+    cx.fillStyle = '#ffd23a'; cx.fillRect(mx + 0.6, -8.6, 1.7, 1.5);
+  }
+  cx.save(); cx.translate(0, -27.2); cx.rotate(-0.1 * face); cx.scale(face, 1);
+  cx.fillStyle = '#1c1530'; cx.beginPath(); cx.moveTo(-14.8, 2.6); cx.bezierCurveTo(-14.5, -8, 14.5, -8, 14.8, 2.6); cx.closePath(); cx.fill();
+  cx.strokeStyle = 'rgba(255,255,255,.18)'; cx.lineWidth = 0.8; cx.beginPath(); cx.moveTo(0, -5.6); cx.lineTo(0, 1.2); cx.stroke();
+  cx.fillStyle = '#3cf2ff'; cx.fillRect(-14.8, 1.2, 29.6, 1.8);
+  cx.fillStyle = '#1c1530'; cx.beginPath(); cx.ellipse(17.5, 2.4, 9.5, 2.3, 0.06, 0, TAU); cx.fill();
+  cx.fillStyle = '#ffd23a'; cx.beginPath(); cx.ellipse(17.5, 3.1, 8.4, 1.2, 0.06, 0, TAU); cx.fill();
+  cx.fillStyle = '#3cf2ff'; cx.beginPath(); cx.arc(0, -5.7, 1.2, 0, TAU); cx.fill();
+  cx.fillStyle = '#ffd23a'; cx.beginPath();
+  cx.moveTo(-4, -4.6); cx.lineTo(-6.6, -0.6); cx.lineTo(-4.9, -0.6); cx.lineTo(-6, 2.2); cx.lineTo(-2.6, -1.9); cx.lineTo(-4.3, -1.9); cx.closePath(); cx.fill();
+  cx.restore();
   cx.restore();
   if (P.shield > 0 && (P.shield > 2 || Math.sin(T * 20) > 0)) {
     const r = 27 + Math.sin(T * 6) * 1.2;
