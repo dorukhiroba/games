@@ -79,7 +79,7 @@ details.how .keys{margin:6px 0 0;font-size:13px;color:var(--muted);line-height:1
 .plist .ctl{font-size:13px;color:var(--muted);font-weight:500;margin-left:auto;text-align:right}
 .dot{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset -2px -3px 0 #00000026,0 0 0 1.5px #00000026;border:0;padding:0}
 button.dot{width:24px;height:24px;cursor:pointer}
-.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--yellow);color:#3b2a00;margin-left:auto}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;flex:none;background:var(--yellow);color:#3b2a00;margin-left:auto}
 .tag.me{background:#dfe5ff;color:#2d3a63}
 .tag.bot{background:#d8efe9;color:#10584f}
 .tag + .tag{margin-left:0}
@@ -90,6 +90,15 @@ button.dot{width:24px;height:24px;cursor:pointer}
 .seg button{border:0;background:none;border-radius:9px;padding:6px 11px;font-size:15px;font-weight:600;cursor:pointer;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 0 #00000014}
 .seg button:disabled{cursor:default}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mode{border:2px solid #e6d8c2;background:#fff;border-radius:16px;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;font-weight:600;font-size:14px;line-height:1.15;text-align:center;color:var(--ink)}
+.mode i{font-style:normal;font-size:26px;line-height:1.15}
+.mode[aria-pressed="true"]{border-color:var(--yellow-d);background:#fff3cf;box-shadow:0 3px 0 var(--yellow-d)}
+.mode:disabled{cursor:default}
+.mode:disabled:not([aria-pressed="true"]){opacity:.55}
+.tag.tm{margin-left:6px}
+.tag.t0{background:#d9e6ff;color:#1d4fb8}
+.tag.t1{background:#ffdcdc;color:#a3222d}
 
 /* ---------- HUD ---------- */
 #hud{position:fixed;inset:0;z-index:10;pointer-events:none}
@@ -101,6 +110,17 @@ button.dot{width:24px;height:24px;cursor:pointer}
 .brow .st{display:flex;gap:2px;flex:none}
 .brow .st i{width:6px;height:6px;border-radius:50%;background:#ffffff30}
 .brow.me{box-shadow:0 0 0 2px #fff,0 2px 0 #0004}
+.brow.th{background:#2456c8e6}
+.brow.th.t1{background:#c2303ce6}
+.brow.th .mn{color:#fff}
+.brow.sub{margin-left:12px;min-width:166px}
+#evPill{font-size:15px;padding:4px 12px;background:#2b3557e6}
+#evPill.yagmur{background:#2f5f99e6}#evPill.mesai{background:#a87400e6}#evPill.mac{background:#2c7a3ae6}#evPill.vapur{background:#167f75e6}
+#seatBar .eff{font-size:15px;background:#ffffff26;border-radius:10px;padding:3px 8px;margin-left:6px;min-width:0;color:#fff}
+.podium{width:100%;height:auto;display:block;border-radius:16px;background:linear-gradient(#fff6dc,#f6eddf)}
+.res li.teamhead{grid-template-columns:auto 1fr auto;color:#fff}
+.res li.teamhead.t0{background:#2f63d6}.res li.teamhead.t1{background:#cf3a46}
+.res li.teamhead .tot{color:#fff}
 #topbar{position:absolute;left:0;right:0;top:max(8px,env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 60px}
 .pill{background:#1e2433d9;color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;font-size:18px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 0 #0005;white-space:nowrap}
 #timePill b{font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:right}
@@ -148,7 +168,7 @@ button.dot{width:24px;height:24px;cursor:pointer}
 .awards span{background:#f3eadc;border-radius:999px;padding:4px 11px;font-weight:600;font-size:14px}
 .menubtns{display:flex;flex-direction:column;gap:10px}
 .menubtns .btn{width:100%}
-@media (max-width:560px){ .brow{font-size:13px;min-width:0;padding:3px 8px 3px 5px} .brow .nm{max-width:6em} .brow .st{display:none} #topbar{padding:0 52px 0 40%} .pill{font-size:16px;padding:5px 12px} #hintTxt{max-width:60vw} }
+@media (max-width:560px){ .brow{font-size:13px;min-width:0;padding:3px 8px 3px 5px} .brow .nm{max-width:6em} .brow .st{display:none} #topbar{padding:0 52px 0 40%} .brow.sub{margin-left:6px;min-width:0} .pill{font-size:16px;padding:5px 12px} #hintTxt{max-width:60vw;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 54px)} #seatBar{left:max(10px,env(safe-area-inset-left));transform:none;gap:3px;padding:5px 7px} #seatBar i{width:23px;height:23px;font-size:11px} #seatBar span{font-size:13px;margin-left:2px} #seatBar .eff{font-size:13px;padding:2px 6px;margin-left:2px} .brow.th .nm{max-width:none} }
 </style>
 </head>
 <body>
@@ -158,6 +178,7 @@ button.dot{width:24px;height:24px;cursor:pointer}
   <div id="board"></div>
   <div id="topbar">
     <div id="timePill" class="pill"><span>⏱</span><b id="timeTxt"></b></div>
+    <div id="evPill" class="pill" hidden></div>
     <div id="feed"></div>
   </div>
   <div id="hintTxt"></div>
@@ -211,9 +232,15 @@ button.dot{width:24px;height:24px;cursor:pointer}
     <ul class="plist" id="lobPlayers"></ul>
     <button class="btn ghost small" id="addLocal" type="button" data-t="add_player"></button>
     <p class="note" id="padNote" data-t="pad_note"></p>
+    <div class="lbl" data-t="mode_set"></div>
+    <div class="modes" id="modeCards"></div>
+    <p class="note" id="modeNote"></p>
     <div class="settings">
       <div class="set"><span data-t="bots_set"></span><div class="seg" id="segBots"></div></div>
+      <div class="set" id="setTeam"><span data-t="team_set"></span><div class="seg" id="segTeam"></div></div>
       <div class="set"><span data-t="time_set"></span><div class="seg" id="segDur"></div></div>
+      <div class="set"><span data-t="city_set"></span><div class="seg" id="segCity"></div></div>
+      <div class="set"><span data-t="sky_set"></span><div class="seg" id="segSky"></div></div>
     </div>
     <p class="note" id="lobNote"></p>
     <div class="row2">
@@ -246,7 +273,8 @@ button.dot{width:24px;height:24px;cursor:pointer}
    helpers
    ===================================================================== */
 const $ = s => document.querySelector(s);
-const now = () => performance.now();
+let warp = 0;                // tests can wind the clock on (see advance() at the bottom)
+const now = () => performance.now() + warp;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const dist = (ax, ay, bx, by) => Math.hypot(ax - bx, ay - by);
 const clip = (s, n = 14) => String(s == null ? '' : s).replace(/[\u0000-\u001f]/g, '').trim().slice(0, n);
@@ -292,6 +320,9 @@ const TX = {
       'Bir dolmuşa hızla çarparsan yolcularının yarısı yola düşer. Yerdeki yolcuyu yavaşlamadan kapabilirsin; düşenler kendi şoförlerine bir süre küser.',
       'Korna çal, yakındaki yolcular sana koşsun. Çarpılan dolmuşa bir an kimse dokunamaz.',
       'Süre bitince en çok kazanan birinci olur.',
+      'Yoldaki kutunun üstünden geç: 🥯 simit hız verir, 🧿 nazar boncuğu çarpmalardan korur, 📣 megafon yolcuları koşturur, 🫒 zeytinyağı arkana dökülür, basan kayar.',
+      'Şehirde arada bir şey olur: maç biter, vapur yanaşır, yağmur yağar, mesai biter. Fırsatı kaçırma.',
+      'Takım modunda 2’ye 2 oynanır, kasa ortaktır. Paşa Kapmaca’da Paşa’yı taşıyan, dolmuşu yürüdükçe para kazanır; taşıyana çarpan Paşa’yı düşürür.',
     ],
     keys: 'Dolmuş bastığın yöne döner ve gider, bırakınca durur. Klavye: WASD ya da oklar, korna Space. Aynı ekranda: 1. WASD + Space, 2. oklar + Enter, 3. IJKL + U, 4. Numpad 8-4-5-6 + 0. Oyun kolu ve dokunmatik de olur.',
     connecting: 'Online oyuna bağlanıyor…', offline: 'Online oyun şu an açılamıyor. Bu cihazda oynayabilirsin.',
@@ -319,6 +350,26 @@ const TX = {
     hint_touch: 'Parmağını kaydır, dolmuş o yöne gider. Bırakınca durur, yolcu biner.',
     hint_multi: 'Yolcunun yanında dur, binsin. Durak alanında yavaşla, insin.',
     horn: 'Korna', seats: (n, m) => `${n}/${m}`,
+    mode_set: 'Mod', city_set: 'Şehir', sky_set: 'Saat', team_set: 'Takımlar', auto: n => `oto · ${n}`,
+    modes: {
+      classic: ['🏁', 'Klasik', 'Herkes kendi cebine. Süre bitince en çok kazanan birinci.'],
+      team: ['🤝', 'Takım', '2’ye 2, kasa ortak. Takım arkadaşına çarpınca kimse düşmez. Boş yerlere botlar geçer.'],
+      pasa: ['🎩', 'Paşa Kapmaca', 'Paşa’yı kap ve gezdir: dolmuşun yürüdükçe saniyede ₺4 öder. Taşıyana çarpan Paşa’yı düşürür!'],
+    },
+    obj: { classic: 'Yolcuyu kap, durağına yetiştir', team: 'Kasa ortak: takımca kazanın', pasa: 'Paşa’yı kap ve gezdir' },
+    city: ['Sakin', 'Normal', 'Kaos'], city_note: ['Az trafik, kutu ve olay yok.', 'Trafik, yolda kutular, arada bir şehir olayı.', 'Sıkışık trafik, bol kutu, sık sık olay.'],
+    sky: ['Gündüz', 'Akşam', 'Gece'], team_opt: ['Karışık', 'Biz vs botlar'], teams: ['Mavi Hat', 'Kırmızı Hat'],
+    pu: [['🥯', 'Simit', 'Turbo!'], ['🧿', 'Nazar boncuğu', 'Çarpma işlemez'], ['📣', 'Megafon', 'Herkes sana koşuyor'], ['🫒', 'Zeytinyağı', 'Arkana döküldü']],
+    feed_pu: (n, i, p) => `${i} ${n}: ${p}`,
+    feed_oil: (a, n) => n ? `🫒 ${a} yağda kaydı, ${n} yolcu düştü` : `🫒 ${a} yağda kaydı`,
+    feed_npc: (a, n) => n ? `🚗 ${a} trafiğe daldı, ${n} yolcu düştü` : `🚗 ${a} trafiğe daldı`,
+    feed_pasa: a => `🎩 Paşa’yı kapan: ${a}`,
+    ev: { mac: ['⚽', 'Maç bitti!', 'Stadyumun önü yolcu dolu', 'Maç çıkışı'], vapur: ['⛴️', 'Vapur yanaştı!', 'İskelede kalabalık var', 'Vapur'],
+      yagmur: ['🌧️', 'Yağmur başladı!', 'Yollar kaygan, herkes dolmuş arıyor', 'Yağmur'], mesai: ['💰', 'Mesai bitti!', 'Bir süre ücretler 2 katı', 'Ücret ×2'] },
+    pasa_lines: ['Sür bakalım evladım!', 'Paşa’ya yol açın!', 'Durma, gezdir!', 'Aman yavaş!'],
+    npc_hurt: ['Kör müsün?', 'Sağa çek!', 'Ehliyet nerede?', 'Yavaş be!'],
+    nazar: 'Nazar değmedi!', slip: 'Kaydı!', pasa: 'Paşa',
+    aw_pasa: 'Paşa’nın şoförü', aw_oil: 'Yağcı', stat_pasa: s => ` · ${s} sn Paşa`, you_team_win: 'Kazandınız!',
   },
   en: {
     subtitle: 'grab, ride, earn',
@@ -331,6 +382,9 @@ const TX = {
       'Ram a dolmuş hard and half its passengers fall onto the road. You can grab people off the road without slowing down; for a while they won’t get back in with the driver who spilled them.',
       'Honk and people nearby run to you. A dolmuş that just got hit can’t be hit again for a moment.',
       'When time is up, whoever earned the most wins.',
+      'Drive over a box on the road: 🥯 a simit gives you speed, 🧿 an evil eye bead stops crashes hurting you, 📣 a megaphone makes people run to you, 🫒 olive oil spills behind you and whoever drives over it skids.',
+      'Now and then something happens in town: a match ends, the ferry comes in, it rains, rush hour starts. Make the most of it.',
+      'In Teams it’s 2 vs 2 with a shared purse. In The Pasha, whoever carries the Pasha earns money as long as they keep moving; ram the carrier to make him fall out.',
     ],
     keys: 'Your dolmuş turns to the way you press and drives; let go to stop. Keyboard: WASD or arrows, horn Space. Same screen: 1. WASD + Space, 2. arrows + Enter, 3. IJKL + U, 4. Numpad 8-4-5-6 + 0. Gamepads and touch work too.',
     connecting: 'Connecting to online play…', offline: 'Online play isn’t available right now. You can play on this device.',
@@ -358,6 +412,26 @@ const TX = {
     hint_touch: 'Slide your finger and the dolmuş drives that way. Let go to stop and pick people up.',
     hint_multi: 'Stop next to people to pick them up. Slow down in their STOP to drop them off.',
     horn: 'Horn', seats: (n, m) => `${n}/${m}`,
+    mode_set: 'Mode', city_set: 'City', sky_set: 'Time', team_set: 'Teams', auto: n => `auto · ${n}`,
+    modes: {
+      classic: ['🏁', 'Classic', 'Every driver for themselves. When time is up, the most money wins.'],
+      team: ['🤝', 'Teams', '2 vs 2 with a shared purse. Bumping a teammate spills nobody. Bots take any empty seats.'],
+      pasa: ['🎩', 'The Pasha', 'Grab the Pasha and drive him around: he pays ₺4 a second while you move. Ram the carrier to make him fall out!'],
+    },
+    obj: { classic: 'Grab people, get them to their stop', team: 'Shared purse: win as a team', pasa: 'Grab the Pasha and keep moving' },
+    city: ['Calm', 'Normal', 'Chaos'], city_note: ['Light traffic, no boxes or events.', 'Traffic, boxes on the road, the odd city event.', 'Jammed streets, lots of boxes, events all the time.'],
+    sky: ['Day', 'Dusk', 'Night'], team_opt: ['Mixed', 'Us vs bots'], teams: ['Blue Line', 'Red Line'],
+    pu: [['🥯', 'Simit', 'Turbo!'], ['🧿', 'Evil eye bead', 'Crash-proof'], ['📣', 'Megaphone', 'Everyone runs to you'], ['🫒', 'Olive oil', 'Spilled behind you']],
+    feed_pu: (n, i, p) => `${i} ${n}: ${p}`,
+    feed_oil: (a, n) => n ? `🫒 ${a} skidded on oil: ${n} fell out` : `🫒 ${a} skidded on oil`,
+    feed_npc: (a, n) => n ? `🚗 ${a} hit the traffic: ${n} fell out` : `🚗 ${a} hit the traffic`,
+    feed_pasa: a => `🎩 The Pasha rides with ${a}`,
+    ev: { mac: ['⚽', 'Final whistle!', 'The stadium is pouring out', 'Match crowd'], vapur: ['⛴️', 'The ferry is in!', 'A crowd at the pier', 'Ferry'],
+      yagmur: ['🌧️', 'It’s raining!', 'Slippery roads, everyone wants a ride', 'Rain'], mesai: ['💰', 'Rush hour!', 'Fares are doubled for a while', 'Fares ×2'] },
+    pasa_lines: ['Drive on, my boy!', 'Make way for the Pasha!', 'Don’t stop now!', 'Gently!'],
+    npc_hurt: ['Are you blind?', 'Pull over!', 'Who taught you to drive?', 'Slow down!'],
+    nazar: 'The bead saved you!', slip: 'Skid!', pasa: 'Pasha',
+    aw_pasa: 'Pasha’s driver', aw_oil: 'Oil slick', stat_pasa: s => ` · ${s}s with the Pasha`, you_team_win: 'Your team wins!',
   },
 };
 let LANG = localStorage.getItem('dk-lang') || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en');
@@ -412,9 +486,43 @@ const SFX = {
   whistle: () => { tone(2100, .55, 'sine', .13, 60); tone(2240, .55, 'sine', .07, 40); },
   win: () => { [523, 659, 784, 659, 784, 1046].forEach((f, i) => tone(f, .2, 'triangle', .14, 0, i * .11)); },
   lose: () => { [392, 349, 311, 262].forEach((f, i) => tone(f, .26, 'triangle', .14, 0, i * .14)); },
+  turbo: (k = 1) => { noise(.45, .16 * k, 900, .6); tone(200, .45, 'sawtooth', .05 * k, 500); },
+  shield: (k = 1) => { tone(1320, .4, 'sine', .1 * k); tone(1980, .5, 'sine', .06 * k, 0, .08); },
+  mega: (k = 1) => { for (let i = 0; i < 3; i++) tone(560, .14, 'square', .07 * k, 0, i * .17); },
+  oil: (k = 1) => { noise(.3, .18 * k, 420, .7); tone(320, .3, 'sine', .08 * k, -200); },
+  box: (k = 1) => [660, 880, 1320].forEach((f, i) => tone(f, .12, 'triangle', .11 * k, 0, i * .05)),
+  slip: (k = 1) => { noise(.5, .16 * k, 2600, 2.5); },
+  ferry: () => { tone(98, 1.2, 'sawtooth', .07); tone(147, 1.2, 'sawtooth', .05); },
+  crowd: () => { noise(1.5, .13, 900, .35); SFX.whistle(); },
+  bell: () => { tone(988, .6, 'sine', .12); tone(784, .9, 'sine', .12, 0, .3); },
+  thunder: () => { noise(1.6, .2, 140, .5, 0, 'lowpass'); },
+  pasa: (k = 1) => [392, 523, 659, 784].forEach((f, i) => tone(f, .16, 'square', .07 * k, 0, i * .08)),
+  npcHorn: (k = 1) => { tone(523, .28, 'square', .05 * k); tone(659, .28, 'square', .04 * k); },
 };
+// a low engine note for a lone local driver, and rain on the roof while it rains
+let eng = null, rainSnd = null;
+function engineSound(v) {
+  const a = AC;
+  if (!a || !soundOn || v < 0) { if (eng && a) eng.g.gain.setTargetAtTime(0, a.currentTime, .08); return; }
+  if (!eng) {
+    const o = a.createOscillator(), f = a.createBiquadFilter(), g = a.createGain();
+    o.type = 'sawtooth'; f.type = 'lowpass'; f.frequency.value = 330; g.gain.value = 0;
+    o.connect(f).connect(g).connect(a.destination); o.start(); eng = { o, g };
+  }
+  eng.o.frequency.setTargetAtTime(46 + v * 64, a.currentTime, .08); eng.g.gain.setTargetAtTime(.016 + v * .02, a.currentTime, .12);
+}
+function rainSound(on) {
+  const a = on ? ac() : AC; if (!a) return;
+  if (on && !rainSnd) {
+    const n = a.sampleRate * 2, buf = a.createBuffer(1, n, a.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1;
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    src.buffer = buf; src.loop = true; f.type = 'highpass'; f.frequency.value = 2200; g.gain.value = 0;
+    src.connect(f).connect(g).connect(a.destination); src.start(); g.gain.setTargetAtTime(.05, a.currentTime, .6); rainSnd = { src, g };
+  } else if (!on && rainSnd) { const r = rainSnd; rainSnd = null; r.g.gain.setTargetAtTime(0, a.currentTime, .4); setTimeout(() => { try { r.src.stop(); } catch (e) {} }, 2000); }
+}
 function renderSoundBtns() { const s = soundOn ? t('sound_on') : t('sound_off'); $('#sndBtn').textContent = s; $('#mSound').textContent = s; }
-function toggleSound() { soundOn = !soundOn; localStorage.setItem('dk-snd', soundOn ? '1' : '0'); renderSoundBtns(); SFX.click(); }
+function toggleSound() { soundOn = !soundOn; localStorage.setItem('dk-snd', soundOn ? '1' : '0'); renderSoundBtns(); SFX.click(); if (!soundOn) { engineSound(-1); rainSound(false); } }
 
 /* =====================================================================
    the city: 2-tile roads, blocks of buildings, a park, six places people want to go, the sea
@@ -536,7 +644,46 @@ for (let ty = 0; ty < MH; ty++) for (let tx = 0; tx < MW; tx++) {
   }
 }
 function nearestSpot(x, y) { let best = SPOTS[0], bd = 1e9; for (const s of SPOTS) { const d = dist(x, y, s.x, s.y); if (d < bd) { bd = d; best = s; } } return best; }
-const SPAWNS = [[440, 520, 0], [1160, 520, Math.PI], [920, 160, Math.PI / 2], [920, 640, -Math.PI / 2]];
+const SPAWNS = [[440, 540, 0], [1160, 540, Math.PI], [920, 160, Math.PI / 2], [940, 640, -Math.PI / 2]];
+const PASA_HOME = nearestSpot(760, 476);
+// street lamps on the kerbs, road tiles where boxes can turn up, puddles that show when it rains
+const LAMPS = [];
+for (const sp of SPOTS) { const tt = tAt(Math.floor(sp.x / TS), Math.floor(sp.y / TS)); if ((tt === T_BLD || tt === T_GRASS) && !LAMPS.some(l => dist(l.x, l.y, sp.x, sp.y) < 125)) LAMPS.push({ x: sp.x, y: sp.y }); }
+const ROADT = [];
+for (let i = 0; i < MW * MH; i++) if (tiles[i] === T_ROAD) ROADT.push([(i % MW) * TS + TS / 2, Math.floor(i / MW) * TS + TS / 2]);
+const PUDDLES = (() => { const R = rng(77), out = []; for (let i = 0; i < 22; i++) { const r = ROADT[Math.floor(R() * ROADT.length)]; out.push([r[0] + (R() - .5) * 20, r[1] + (R() - .5) * 20, 9 + R() * 9, 4 + R() * 4]); } return out; })();
+
+/* ---------- traffic: a bus, taxis, a van and some cars drive fixed loops, keeping right. Every screen works out where
+   they are from the round clock, so nothing about them goes over the network. ---------- */
+const LANE = i => i * TS + TS / 2;
+function loopPath(cL, cR, rT, rB, outer) {      // outer: anticlockwise on the outside lanes; inner: clockwise next to the block
+  const P = outer ? [[LANE(cL), LANE(rT)], [LANE(cL), LANE(rB + 1)], [LANE(cR + 1), LANE(rB + 1)], [LANE(cR + 1), LANE(rT)]]
+    : [[LANE(cL + 1), LANE(rT + 1)], [LANE(cR), LANE(rT + 1)], [LANE(cR), LANE(rB)], [LANE(cL + 1), LANE(rB)]];
+  const pts = [], R = 20;
+  for (let i = 0; i < 4; i++) {           // round every corner off
+    const a = P[(i + 3) % 4], m = P[i], b = P[(i + 1) % 4];
+    const sx = m[0] + Math.sign(a[0] - m[0]) * R, sy = m[1] + Math.sign(a[1] - m[1]) * R, ex = m[0] + Math.sign(b[0] - m[0]) * R, ey = m[1] + Math.sign(b[1] - m[1]) * R;
+    for (let k = 0; k <= 8; k++) { const q = k / 8, u = 1 - q; pts.push([u * u * sx + 2 * u * q * m[0] + q * q * ex, u * u * sy + 2 * u * q * m[1] + q * q * ey]); }
+  }
+  const cum = [0];
+  for (let i = 0; i < pts.length; i++) { const p = pts[i], q = pts[(i + 1) % pts.length]; cum.push(cum[i] + Math.hypot(q[0] - p[0], q[1] - p[1])); }
+  return { pts, cum, L: cum[pts.length] };
+}
+function pathAt(P, s) {
+  s = ((s % P.L) + P.L) % P.L;
+  let lo = 0, hi = P.pts.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (P.cum[m] <= s) lo = m; else hi = m - 1; }
+  const a = P.pts[lo], b = P.pts[(lo + 1) % P.pts.length], q = (s - P.cum[lo]) / ((P.cum[lo + 1] - P.cum[lo]) || 1);
+  return { x: a[0] + (b[0] - a[0]) * q, y: a[1] + (b[1] - a[1]) * q, a: Math.atan2(b[1] - a[1], b[0] - a[0]) };
+}
+const LOOPS = [loopPath(0, 34, 0, 17, true), loopPath(8, 22, 6, 12, false), loopPath(15, 22, 12, 17, false), loopPath(0, 8, 0, 6, false), loopPath(29, 34, 0, 6, false)];
+// k: 0 car, 1 taxi, 2 bus, 3 van. lv: the City setting it first shows up at. Vehicles sharing a loop share a speed, so nobody overtakes.
+const NPCS = [
+  { l: 0, o: 0, v: 105, k: 2, lv: 0, col: '#2f6fd6' }, { l: 0, o: .5, v: 105, k: 1, lv: 0, col: '#ffd23f' },
+  { l: 1, o: 0, v: 125, k: 0, lv: 1, col: '#e9eef5' }, { l: 2, o: .4, v: 115, k: 3, lv: 1, col: '#f4f4f4' }, { l: 3, o: .2, v: 130, k: 1, lv: 1, col: '#ffd23f' },
+  { l: 4, o: .6, v: 120, k: 0, lv: 2, col: '#c0392b' }, { l: 0, o: .25, v: 105, k: 0, lv: 2, col: '#34495e' }, { l: 0, o: .75, v: 105, k: 0, lv: 2, col: '#8e9aa6' },
+  { l: 1, o: .5, v: 125, k: 0, lv: 2, col: '#27ae60' },
+];
 
 /* =====================================================================
    rules and tuning
@@ -550,6 +697,10 @@ const SEATPOS = [[4.5, 3.6], [-1.8, -3.6], [-1.8, 3.6], [-8, -3.6], [-8, 3.6], [
 const SKINS = ['#f3c9a0', '#e2ad7f', '#c68a5a', '#8f5c3c'];
 const SHIRTS = ['#e85d75', '#4f86f7', '#f7b733', '#5bc0a8', '#9b6bdf', '#ff8a5b', '#6c7a89', '#f06292'];
 const BOT_NAMES = ['Rıza Abi', 'Nuri Usta', 'Cemil'];
+const PASA_RATE = 4, PASA_COL = '#d4a017';
+const PU_K = ['t', 's', 'm', 'o'], PU_COL = ['#ff9f1c', '#3a86ff', '#e8434f', '#8a9a2b'], PU_MS = [3500, 7000, 5000, 0];
+const EVS = ['mac', 'vapur', 'yagmur', 'mesai'], EV_MS = { mac: 8000, vapur: 8000, yagmur: 24000, mesai: 15000 };
+const MODES = ['classic', 'team', 'pasa'], TEAM_COLS = [['#3a86ff', '#2ec4b6'], ['#ff5a5f', '#ff9f1c']];
 const LIVE = new Set(['count', 'play', 'over']);
 
 /* =====================================================================
@@ -592,15 +743,41 @@ function presentIds() { const s = new Set(humans().map(x => x.id)); if (S) for (
 const rt = () => S && S._st != null ? now() - S._st : 0;     // round time in ms, negative during the countdown
 function carPos(id) { return cars.get(id) || ents.get(id) || null; }
 
-function newState() { return { seq: 0, g: 0, phase: 'lobby', set: { bots: mode === 'local' ? 2 : 0, dur: 3 }, order: [], names: {}, money: {}, stats: {}, pax: [], inv: {}, pid: 1 }; }
-function newHostBook() { return { car: {}, horn: {}, pair: {}, nextSpawn: 0, walkDirty: false }; }
-// every car in a game gets its own colour: people keep theirs unless someone took it first
-function assignNames(hs, nb) {
+function newState() {
+  return { seq: 0, g: 0, phase: 'lobby', set: { bots: mode === 'local' ? 2 : 0, dur: 3, mode: 'classic', city: 1, sky: 1, tm: 0 }, order: [], names: {}, money: {}, stats: {},
+    pax: [], inv: {}, pid: 1, pu: [], eff: {}, oil: [], ev: null, log: [], logN: 0 };
+}
+function newHostBook() { return { car: {}, horn: {}, pair: {}, slip: {}, nextSpawn: 0, nextPu: 4000, nextEv: 26000, lastEv: '', pasaT: 0, walkDirty: false }; }
+// every car in a game gets its own colour: people keep theirs unless someone took it first. In Teams, two blues against two reds.
+function assignNames(hs, nb, tm = -1) {
   const names = {}, used = new Set();
+  if (tm >= 0) {
+    const team = {};
+    hs.forEach((p, i) => { team[p.id] = tm === 1 ? (i < 2 ? 0 : 1) : i % 2; });
+    let c0 = hs.filter(p => team[p.id] === 0).length, c1 = hs.length - c0;
+    for (let i = 0; i < nb; i++) { const id = 'bot' + (i + 1); if (c0 <= c1) { team[id] = 0; c0++; } else { team[id] = 1; c1++; } }
+    const k = [0, 0];
+    for (const p of hs) { const tt = team[p.id]; names[p.id] = { n: p.n, c: TEAM_COLS[tt][k[tt]++ % 2], t: tt }; }
+    for (let i = 0; i < nb; i++) { const id = 'bot' + (i + 1), tt = team[id]; names[id] = { n: BOT_NAMES[i], c: TEAM_COLS[tt][k[tt]++ % 2], b: 1, t: tt }; }
+    return names;
+  }
   for (const p of hs) { let c = p.c; if (used.has(c)) c = COLORS.find(x => !used.has(x)) || c; used.add(c); names[p.id] = { n: p.n, c }; }
   for (let i = 0; i < nb; i++) { const c = COLORS.find(x => !used.has(x)) || COLORS[i]; used.add(c); names['bot' + (i + 1)] = { n: BOT_NAMES[i], c, b: 1 }; }
   return names;
 }
+const isTeam = () => !!S && S.set.mode === 'team';
+const isPasa = () => !!S && S.set.mode === 'pasa';
+const teamOf = id => S && S.names[id] ? S.names[id].t | 0 : 0;
+const sameTeam = (a, b) => isTeam() && !!a && !!b && !!S.names[a] && !!S.names[b] && teamOf(a) === teamOf(b);
+function effOf(id) { const e = S && S.eff && S.eff[id]; return e && e[1] > rt() ? e[0] : null; }
+const effOn = (id, k) => effOf(id) === k;
+function evNow() { if (!S || !S.ev || S.phase !== 'play') return null; const tm = rt(); return tm >= S.ev[1] && tm < S.ev[2] ? S.ev : null; }
+const evOn = k => { const e = evNow(); return !!e && e[0] === k; };
+const pasaPax = () => S ? S.pax.find(p => p.v) : null;
+function pasaCarrier() { const p = pasaPax(); return p && p.st === 1 ? p.o : null; }
+const waitingCount = () => S.pax.filter(p => p.st === 0 && !p.v).length;
+const paxTarget = () => 6 + 3 * S.order.length + (S.set.city === 2 ? 4 : 0) + (evOn('yagmur') ? 5 : 0);
+function teamTotals() { const t2 = [0, 0]; if (S) for (const id of S.order) t2[teamOf(id)] += S.money[id] | 0; return t2; }
 
 /* ---------- host ---------- */
 let lastPush = 0, netTimer = 0, netDirty = false;
@@ -615,28 +792,31 @@ function flushNet(force) {
   if (wait > 0 && !force) { if (!netTimer) netTimer = setTimeout(() => { netTimer = 0; flushNet(); }, wait); return; }
   netDirty = false; lastPush = now(); S.seq++;
   const out = {}; for (const k in S) if (k[0] !== '_' && k !== 'pax') out[k] = S[k];
-  out.pax = S.pax.map(p => [p.id, p.st, Math.round(p.x), Math.round(p.y), p.d, p.f, S.order.indexOf(p.o), S.order.indexOf(p.b), Math.round(p.t), p.sh]);
+  out.pax = S.pax.map(p => [p.id, p.st, Math.round(p.x), Math.round(p.y), p.d, p.f, S.order.indexOf(p.o), S.order.indexOf(p.b), Math.round(p.t), p.sh, p.v ? 1 : 0]);
   out.left = Math.max(0, Math.round((S._dl || 0) - now()));
   out.el = S._st != null ? Math.round(now() - S._st) : 0;
   send('st', out); updateOpenRoom();
 }
 function hostStart() {
   if (!amHost() || !S) return;
-  const hs = humans().slice(0, MAX_CARS), nb = clamp(S.set.bots | 0, 0, MAX_CARS - hs.length);
+  const md = S.set.mode, hs = humans().slice(0, MAX_CARS);
+  const nb = md === 'team' ? MAX_CARS - hs.length : clamp(S.set.bots | 0, 0, MAX_CARS - hs.length);
   if (hs.length + nb < 2) { toast(t('need_two')); return; }
-  S.g++; S.names = assignNames(hs, nb);
+  S.g++; S.names = assignNames(hs, nb, md === 'team' ? S.set.tm : -1);
   S.order = hs.map(p => p.id); for (let i = 0; i < nb; i++) S.order.push('bot' + (i + 1));
-  S.money = {}; S.stats = {}; S.pax = []; S.inv = {};
-  for (const id of S.order) { S.money[id] = 0; S.stats[id] = [0, 0, 0, 0]; }
+  S.money = {}; S.stats = {}; S.pax = []; S.inv = {}; S.pu = []; S.eff = {}; S.oil = []; S.ev = null; S.log = [];
+  for (const id of S.order) { S.money[id] = 0; S.stats[id] = [0, 0, 0, 0, 0, 0, 0]; }
   S.phase = 'count'; S._st = now() + COUNT_MS; S._dl = S._st;
   H = newHostBook(); bots.clear();
-  const target = 6 + 3 * S.order.length;
-  for (let i = 0; i < 40 && S.pax.filter(p => p.st === 0).length < target; i++) spawnPax(rt());
+  if (S.set.city === 2) { H.nextPu = 2500; H.nextEv = 16000; }
+  if (md === 'pasa') addPasha(rt());
+  const target = paxTarget();
+  for (let i = 0; i < 40 && waitingCount() < target; i++) spawnPax(rt());
   pushState();
 }
-function backToLobby() { if (!amHost() || !S) return; S.phase = 'lobby'; S.order = []; S.pax = []; bots.clear(); pushState(); }
+function backToLobby() { if (!amHost() || !S) return; S.phase = 'lobby'; S.order = []; S.pax = []; S.pu = []; S.eff = {}; S.oil = []; S.ev = null; bots.clear(); pushState(); }
 function takeOver() {              // this device just became the host in the middle of things
-  S._mine = true; H = newHostBook();
+  S._mine = true; H = newHostBook(); H.nextPu = rt() + 3000; H.nextEv = rt() + 15000;
   for (const p of S.pax) { if (p.st === 0) { const sp = nearestSpot(p.x, p.y); p.hx = sp.x; p.hy = sp.y; p.n = sp.n; } }
   restoreBots();
 }
@@ -648,25 +828,33 @@ function tickHost(dt) {
   if (!S._mine) takeOver();
   if (paused) return;
   if (S.phase === 'count' && tn >= S._dl) { S.phase = 'play'; S._dl = S._st + S.set.dur * 60000; pushState(); }
-  else if (S.phase === 'play') { hostPlay(dt); if (tn >= S._dl) { S.phase = 'over'; pushState(); } }
+  else if (S.phase === 'play') { hostPlay(dt); if (tn >= S._dl) { S.phase = 'over'; S.ev = null; pushState(); } }
   if (mode === 'online') {
     if (H.walkDirty && tn - lastPush > 120) { H.walkDirty = false; netDirty = true; flushNet(); }
     else if (tn - lastPush > 1000) { netDirty = true; flushNet(); }
   }
 }
-function stat(id, k, n) { (S.stats[id] = S.stats[id] || [0, 0, 0, 0])[k] += n; }
+// stats per driver: 0 carried, 1 grabbed from a rival, 2 spilled, 3 made others spill, 4 seconds with the Paşa, 5 boxes, 6 people who skidded on their oil
+function stat(id, k, n) { if (!id || !S.order.includes(id)) return; (S.stats[id] = S.stats[id] || [0, 0, 0, 0, 0, 0, 0])[k] += n; }
+// a short list of things that happened, so every screen can show them once
+function logEv(k, a, b, x) { S.logN = (S.logN | 0) + 1; S.log.push([S.logN, k, a || null, b || null, x | 0]); if (S.log.length > 8) S.log.shift(); }
 function hostPlay(dt) {
   const tm = rt(), pres = presentIds();
   let changed = false;
   for (let i = S.pax.length - 1; i >= 0; i--) {
     const p = S.pax[i];
-    if (p.st === 0 && tm - p.t > WAIT_MS) { S.pax.splice(i, 1); changed = true; }
+    if (p.st === 0 && !p.v && tm - p.t > WAIT_MS) { S.pax.splice(i, 1); changed = true; }
     else if (p.st === 2 && tm - p.t > SPILL_MS) { const sp = nearestSpot(p.x, p.y); Object.assign(p, { st: 0, t: tm, hx: sp.x, hy: sp.y, n: sp.n, o: null, b: null }); changed = true; }
-    else if (p.st === 1 && !pres.has(p.o)) { S.pax.splice(i, 1); changed = true; }     // their driver left
+    else if (p.st === 1 && !pres.has(p.o)) {     // their driver left: the Paşa goes home, everyone else goes away
+      if (p.v) Object.assign(p, { st: 0, t: tm, x: PASA_HOME.x, y: PASA_HOME.y, hx: PASA_HOME.x, hy: PASA_HOME.y, n: PASA_HOME.n, o: null, b: null });
+      else S.pax.splice(i, 1);
+      changed = true;
+    }
   }
-  const target = 6 + 3 * S.order.length;
-  if (S.pax.filter(p => p.st === 0).length < target && tm >= H.nextSpawn) { if (spawnPax(tm)) changed = true; H.nextSpawn = tm + 500; }
+  for (const id in S.eff) if (S.eff[id][1] <= tm) { delete S.eff[id]; changed = true; }
+  if (waitingCount() < paxTarget() && tm >= H.nextSpawn) { if (spawnPax(tm)) changed = true; H.nextSpawn = tm + 500; }
   const seats = {}; for (const p of S.pax) if (p.st === 1) seats[p.o] = (seats[p.o] || 0) + 1;
+  const mul = evOn('mesai') ? 2 : 1;
   for (const id of S.order) {
     const c = carPos(id); if (!c || !pres.has(id)) continue;
     const sp = Math.hypot(c.vx, c.vy), aux = H.car[id] || (H.car[id] = { next: 0 });
@@ -675,32 +863,39 @@ function hostPlay(dt) {
       const z = zoneAt(c.x, c.y);
       if (z >= 0) {
         let m = 0, k = 0;
-        for (let i = S.pax.length - 1; i >= 0; i--) { const p = S.pax[i]; if (p.st === 1 && p.o === id && p.d === z) { S.pax.splice(i, 1); m += p.f; k++; } }
+        for (let i = S.pax.length - 1; i >= 0; i--) { const p = S.pax[i]; if (p.st === 1 && p.o === id && p.d === z && !p.v) { S.pax.splice(i, 1); m += p.f * mul; k++; } }
         if (k) { S.money[id] = (S.money[id] || 0) + m; stat(id, 0, k); n -= k; changed = true; }
       }
     }
     for (const p of S.pax) {                          // grab people off the road, at any speed
       if (n >= SEATS) break;
-      if (p.st === 2 && tm - p.t > (p.o === id ? SULK : DAZE) && dist(c.x, c.y, p.x, p.y) < GRAB_R) { if (p.o !== id) stat(id, 1, 1); p.st = 1; p.o = id; p.t = tm; n++; changed = true; }
+      if (p.st === 2 && tm - p.t > (p.o === id ? SULK : DAZE) && dist(c.x, c.y, p.x, p.y) < GRAB_R) {
+        if (p.o !== id && !sameTeam(p.o, id)) stat(id, 1, 1);
+        p.st = 1; p.o = id; p.t = tm; n++; changed = true;
+        if (p.v) logEv('pasa', id);
+      }
     }
     if (n < SEATS && sp < PICK_V && tm >= aux.next) {  // people on the pavement get in one by one
       let best = null, bd = PICK_R;
       for (const p of S.pax) if (p.st === 0) { const d = dist(c.x, c.y, p.x, p.y); if (d < bd) { bd = d; best = p; } }
-      if (best) { best.st = 1; best.o = id; best.t = tm; n++; aux.next = tm + 130; changed = true; }
+      if (best) { best.st = 1; best.o = id; best.t = tm; n++; aux.next = tm + 130; changed = true; if (best.v) logEv('pasa', id); }
     }
     seats[id] = n;
   }
-  for (const p of S.pax) {                            // people walk to a slow dolmuş with room, or run to a honk
+  for (const p of S.pax) {                            // people walk to a slow dolmuş with room, run to a honk, sprint to a megaphone
     if (p.st !== 0) continue;
     let tx = p.hx, ty = p.hy, spd = 38, best = 1e9;
     for (const id of S.order) {
       const c = carPos(id); if (!c || (seats[id] || 0) >= SEATS || Math.hypot(c.vx, c.vy) > 150) continue;
-      const honk = tm - (H.horn[id] || -1e9) < 2600, d = dist(c.x, c.y, p.x, p.y);
-      if (d < (honk ? 175 : 66) && d < best) { best = d; tx = c.x; ty = c.y; spd = honk ? 125 : 70; }
+      const mega = effOn(id, 'm'), honk = tm - (H.horn[id] || -1e9) < 2600, d = dist(c.x, c.y, p.x, p.y);
+      if (d < (mega ? 330 : honk ? 175 : 66) && d < best) { best = d; tx = c.x; ty = c.y; spd = mega ? 150 : honk ? 125 : 70; }
     }
     const dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy), stopAt = best < 1e9 ? 12 : 0;
     if (d > stopAt + .5) { const s = Math.min(d - stopAt, spd * dt); p.x += dx / d * s; p.y += dy / d * s; H.walkDirty = true; }
   }
+  if (isPasa() && hostPasha(dt, tm)) changed = true;
+  if (S.set.city > 0) { if (hostBoxes(tm)) changed = true; if (hostEvents(tm)) changed = true; }
+  if (hostOil(tm)) changed = true;
   if (changed) pushState();
 }
 function spawnPax(tm) {
@@ -722,34 +917,117 @@ function spawnPax(tm) {
 }
 function pickDest(sp) { const o = []; for (let z = 0; z < LM.length; z++) if (z !== sp.lm && PD[sp.n * NN + ZN[z]] >= 7) o.push(z); return o.length ? pick(o) : -1; }
 const fareFor = (n, z) => Math.round(6 + PD[n * NN + ZN[z]] * .9);
-function addPax(sp, d, tm) { S.pax.push({ id: S.pid++, st: 0, x: sp.x, y: sp.y, hx: sp.x, hy: sp.y, n: sp.n, d, f: fareFor(sp.n, d), o: null, b: null, t: tm, sh: Math.random() * 32 | 0 }); }
-// v got hit by `by`: some of v's passengers fall out onto the road, away from the hit
-function spill(v, by, imp, mutual) {
+function addPax(sp, d, tm) { S.pax.push({ id: S.pid++, st: 0, x: sp.x, y: sp.y, hx: sp.x, hy: sp.y, n: sp.n, d, f: fareFor(sp.n, d), o: null, b: null, t: tm, sh: Math.random() * 32 | 0, v: 0 }); }
+function addPasha(tm) { const sp = PASA_HOME; S.pax.push({ id: S.pid++, st: 0, x: sp.x, y: sp.y, hx: sp.x, hy: sp.y, n: sp.n, d: 0, f: 0, o: null, b: null, t: tm, sh: 0, v: 1 }); }
+// v got hit by \`by\` (or by traffic, or oil): some of v's passengers fall out onto the road. The Paşa always goes first.
+// Returns how many fell, or -1 when v couldn't be touched (just hit, or the bead).
+function spill(v, by, imp, mutual, force) {
   const tm = rt();
-  if ((S.inv[v] || -1e9) > tm) return false;
+  if ((S.inv[v] || -1e9) > tm) return -1;
+  if (effOn(v, 's')) { S.inv[v] = tm + 700; logEv('nazar', v); return -1; }
   S.inv[v] = tm + INV_MS;
   const riding = S.pax.filter(p => p.st === 1 && p.o === v);
-  if (!riding.length) return true;
-  const k = riding.length, n = Math.min(k, mutual ? Math.ceil(k / 3) : imp > 230 ? Math.ceil(k * 2 / 3) : Math.ceil(k / 2));
+  if (!riding.length) return 0;
+  const k = riding.length, n = Math.min(k, force || (mutual ? Math.ceil(k / 3) : imp > 230 ? Math.ceil(k * 2 / 3) : Math.ceil(k / 2)));
   const cv = carPos(v);
   for (let i = riding.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [riding[i], riding[j]] = [riding[j], riding[i]]; }
+  const pi = riding.findIndex(p => p.v); if (pi > 0) [riding[0], riding[pi]] = [riding[pi], riding[0]];
   const a0 = Math.random() * Math.PI * 2;
   for (let i = 0; i < n; i++) {
     const p = riding[i], base = a0 + i * Math.PI * 2 / n + (Math.random() - .5) * .8;   // they scatter all round the crash
     let x = cv ? cv.x : p.x, y = cv ? cv.y : p.y;
     for (let r = 45 + Math.random() * 40; r > 8; r -= 10) { const x2 = x + Math.cos(base) * r, y2 = y + Math.sin(base) * r; if (!solidPt(x2, y2)) { x = x2; y = y2; break; } }
-    Object.assign(p, { st: 2, x, y, o: v, b: by, t: tm });
+    Object.assign(p, { st: 2, x, y, o: v, b: by || null, t: tm });
   }
-  stat(v, 2, n); stat(by, 3, n);
+  stat(v, 2, n); if (by) stat(by, 3, n);
+  return n;
+}
+// the Paşa pays whoever carries him, a second at a time, as long as the dolmuş keeps moving
+function hostPasha(dt, tm) {
+  const P = pasaPax();
+  if (!P) { addPasha(tm); return true; }
+  if (P.st !== 1) { H.pasaT = 0; return false; }
+  const c = carPos(P.o); if (!c || Math.hypot(c.vx, c.vy) < 40) return false;
+  H.pasaT += dt; if (H.pasaT < 1) return false;
+  H.pasaT -= 1; S.money[P.o] = (S.money[P.o] || 0) + PASA_RATE; stat(P.o, 4, 1);
   return true;
+}
+// boxes on the road: drive over one and it works at once
+function hostBoxes(tm) {
+  let ch = false;
+  const lv = S.set.city, max = lv === 2 ? 4 : 2;
+  if (S.pu.length < max && tm >= H.nextPu) {
+    H.nextPu = tm + (lv === 2 ? 4500 : 8500) + Math.random() * 3000;
+    for (let i = 0; i < 20; i++) {
+      const r = ROADT[Math.random() * ROADT.length | 0], x = r[0], y = r[1];
+      if (S.pu.some(q => dist(q[2], q[3], x, y) < 200) || S.order.some(id => { const c = carPos(id); return c && dist(c.x, c.y, x, y) < 130; })) continue;
+      S.pu.push([S.pid++, Math.random() * 4 | 0, x, y]); ch = true; break;
+    }
+  }
+  for (const id of S.order) {
+    const c = carPos(id); if (!c) continue;
+    for (let i = S.pu.length - 1; i >= 0; i--) {
+      const q = S.pu[i]; if (dist(c.x, c.y, q[2], q[3]) > 26) continue;
+      S.pu.splice(i, 1); usePu(id, q[1], c, tm); ch = true;
+    }
+  }
+  return ch;
+}
+function usePu(id, k, c, tm) {
+  stat(id, 5, 1);
+  if (PU_K[k] === 'o') {
+    const hx = Math.cos(c.a), hy = Math.sin(c.a);
+    let x = c.x - hx * 34, y = c.y - hy * 34; if (solidPt(x, y)) { x = c.x; y = c.y; }
+    S.oil.push([Math.round(x), Math.round(y), Math.round(tm + 18000), S.order.indexOf(id)]); if (S.oil.length > 8) S.oil.shift();
+  } else S.eff[id] = [PU_K[k], Math.round(tm + PU_MS[k])];
+  logEv('pu', id, null, k);
+}
+function hostOil(tm) {
+  let ch = false;
+  for (let i = S.oil.length - 1; i >= 0; i--) if (S.oil[i][2] <= tm) { S.oil.splice(i, 1); ch = true; }
+  if (!S.oil.length) return ch;
+  for (const id of S.order) {
+    const c = carPos(id); if (!c || Math.hypot(c.vx, c.vy) < 90 || effOn(id, 's') || tm - (H.slip[id] || -1e9) < 1800) continue;
+    const o = S.oil.find(q => dist(c.x, c.y, q[0], q[1]) < 24); if (!o) continue;
+    H.slip[id] = tm;
+    const by = S.order[o[3]] || null, n = spill(id, null, 0, false, 1);
+    logEv('oil', id, by, Math.max(0, n));
+    if (by && by !== id && !sameTeam(by, id)) { stat(by, 6, 1); if (n > 0) stat(by, 3, n); }
+    ch = true;
+  }
+  return ch;
+}
+// now and then something happens in town
+function hostEvents(tm) {
+  if (S.ev && tm >= S.ev[2]) { S.ev = null; H.nextEv = tm + (S.set.city === 2 ? 12000 : 28000) + Math.random() * 8000; return true; }
+  if (S.ev || tm < H.nextEv || S._dl - now() < 14000) return false;
+  const k = pick(EVS.filter(e => e !== H.lastEv)); H.lastEv = k;
+  S.ev = [k, Math.round(tm), Math.round(tm + EV_MS[k])];
+  if (k === 'mac') crowd(2, 8, tm); else if (k === 'vapur') crowd(5, 7, tm);
+  return true;
+}
+function crowd(z, n, tm) {      // a crowd pours out of a landmark, all going somewhere else
+  const R = LMR[z], near = SPOTS.filter(sp => (sp.lm === z || dist(sp.x, sp.y, R.cx, R.cy) < 190) && !S.pax.some(p => p.st === 0 && dist(p.x, p.y, sp.x, sp.y) < 22));
+  for (let i = 0; i < n && near.length; i++) { const sp = near.splice(Math.random() * near.length | 0, 1)[0], d = pickDest(sp); if (d >= 0) addPax(sp, d, tm); }
 }
 const HOST = {
   hit(p, d) {
     if (!S || S.phase !== 'play' || !d || d.g !== S.g) return;
-    const a = d.a, b = d.b;
-    if (typeof a !== 'string' || typeof b !== 'string' || a === b || !S.order.includes(a) || !S.order.includes(b)) return;
+    const a = d.a, b = d.b, tm = rt();
+    if (typeof a !== 'string' || !S.order.includes(a)) return;
+    if (b === 'npc') {                   // ran into the traffic
+      if (p != null && p !== a) return;
+      const key = a + '|npc', ca = clamp(+d.ca || 0, 0, 600);
+      if (ca < 170 || tm - (H.pair[key] || -1e9) < 900) return;
+      const c = carPos(a); if (!c || !npcs.some(n => n.on && dist(n.x, n.y, c.x, c.y) < 90)) return;
+      H.pair[key] = tm;
+      const n = spill(a, null, ca, true); if (n >= 0) { logEv('npc', a, null, n); pushState(); }
+      return;
+    }
+    if (typeof b !== 'string' || a === b || !S.order.includes(b)) return;
     if (p != null && p !== a && p !== b) return;
-    const key = a < b ? a + '|' + b : b + '|' + a, tm = rt();
+    if (sameTeam(a, b)) return;
+    const key = a < b ? a + '|' + b : b + '|' + a;
     if (tm - (H.pair[key] || -1e9) < 700) return;
     const ca = clamp(+d.ca || 0, -600, 600), cb = clamp(+d.cb || 0, -600, 600), imp = ca + cb;
     if (imp < SPILL_V) return;
@@ -757,9 +1035,9 @@ const HOST = {
     if (pa && pb && dist(pa.x, pa.y, pb.x, pb.y) > 140) return;
     H.pair[key] = tm;
     let changed = false;
-    if (ca > cb * 1.5 + 30) changed = spill(b, a, imp, false);
-    else if (cb > ca * 1.5 + 30) changed = spill(a, b, imp, false);
-    else { changed = spill(a, b, imp, true); changed = spill(b, a, imp, true) || changed; }
+    if (ca > cb * 1.5 + 30) changed = spill(b, a, imp, false) >= 0;
+    else if (cb > ca * 1.5 + 30) changed = spill(a, b, imp, false) >= 0;
+    else { const r1 = spill(a, b, imp, true), r2 = spill(b, a, imp, true); changed = r1 >= 0 || r2 >= 0; }
     if (changed) pushState();
   },
 };
@@ -774,15 +1052,25 @@ function normState(d) {
   const s = Object.assign(newState(), d);
   const obj = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {};
   s.order = (Array.isArray(s.order) ? s.order : []).filter(x => typeof x === 'string').slice(0, MAX_CARS);
-  s.names = obj(s.names); for (const k in s.names) { const v = obj(s.names[k]); s.names[k] = { n: clip(v.n) || '?', c: okColor(v.c), b: v.b ? 1 : 0 }; }
+  s.names = obj(s.names); for (const k in s.names) { const v = obj(s.names[k]); s.names[k] = { n: clip(v.n) || '?', c: okColor(v.c), b: v.b ? 1 : 0, t: v.t ? 1 : 0 }; }
   s.money = obj(s.money); s.stats = obj(s.stats); s.inv = obj(s.inv);
-  for (const id of s.order) { s.money[id] = Math.max(0, +s.money[id] | 0); const a = Array.isArray(s.stats[id]) ? s.stats[id] : []; s.stats[id] = [0, 1, 2, 3].map(i => Math.max(0, a[i] | 0)); }
+  for (const id of s.order) { s.money[id] = Math.max(0, +s.money[id] | 0); const a = Array.isArray(s.stats[id]) ? s.stats[id] : []; s.stats[id] = [0, 1, 2, 3, 4, 5, 6].map(i => Math.max(0, a[i] | 0)); }
   s.set = obj(s.set); s.set.bots = clamp(s.set.bots | 0, 0, 3); s.set.dur = [2, 3, 5].includes(s.set.dur) ? s.set.dur : 3;
+  s.set.mode = MODES.includes(s.set.mode) ? s.set.mode : 'classic';
+  s.set.city = [0, 1, 2].includes(s.set.city) ? s.set.city : 1; s.set.sky = [0, 1, 2].includes(s.set.sky) ? s.set.sky : 1; s.set.tm = s.set.tm ? 1 : 0;
+  s.pu = (Array.isArray(d.pu) ? d.pu : []).filter(a => Array.isArray(a) && a.length >= 4).slice(0, 8).map(a => [a[0] | 0, clamp(a[1] | 0, 0, 3), +a[2] || 0, +a[3] || 0]);
+  const eff = obj(d.eff); s.eff = {};
+  for (const id of s.order) { const e = eff[id]; if (Array.isArray(e) && PU_K.includes(e[0])) s.eff[id] = [e[0], +e[1] || 0]; }
+  s.oil = (Array.isArray(d.oil) ? d.oil : []).filter(a => Array.isArray(a) && a.length >= 4).slice(0, 10).map(a => [+a[0] || 0, +a[1] || 0, +a[2] || 0, a[3] | 0]);
+  s.ev = Array.isArray(d.ev) && EVS.includes(d.ev[0]) ? [d.ev[0], +d.ev[1] || 0, +d.ev[2] || 0] : null;
+  const str = v => typeof v === 'string' ? v.slice(0, 64) : null;
+  s.log = (Array.isArray(d.log) ? d.log : []).filter(a => Array.isArray(a) && a.length >= 5).slice(-8).map(a => [a[0] | 0, String(a[1]).slice(0, 8), str(a[2]), str(a[3]), a[4] | 0]);
+  s.logN = s.logN | 0;
   s.g = s.g | 0; s.seq = +s.seq || 0;
   if (!['lobby', 'count', 'play', 'over'].includes(s.phase)) s.phase = 'lobby';
   s.pax = (Array.isArray(d.pax) ? d.pax : []).filter(a => Array.isArray(a) && a.length >= 10).slice(0, 80).map(a => ({
     id: a[0] | 0, st: clamp(a[1] | 0, 0, 2), x: +a[2] || 0, y: +a[3] || 0, d: clamp(a[4] | 0, 0, LM.length - 1), f: clamp(a[5] | 0, 0, 999),
-    o: s.order[a[6]] || null, b: s.order[a[7]] || null, t: +a[8] || 0, sh: a[9] & 31 }));
+    o: s.order[a[6]] || null, b: s.order[a[7]] || null, t: +a[8] || 0, sh: a[9] & 31, v: a[10] ? 1 : 0 }));
   return s;
 }
 function onStateMsg(d) {
@@ -797,14 +1085,17 @@ function clientSync() {
   const live = LIVE.has(S.phase);
   if (live && S.g !== curG) { curG = S.g; onNewGame(); }
   else if (live) diffPax();
+  if (live) { readLog(); readEvent(); }
   if (S.phase !== lastPhase) { const prev = lastPhase; lastPhase = S.phase; onPhase(prev, S.phase); }
   if (screen === 'lobby') renderLobby();
   if (S.phase === 'over' && screen === 'over') renderOver();
 }
 function onNewGame() {
-  cars.clear(); ents.clear(); fx.length = 0; ghosts.length = 0; pview.clear(); bubbles.clear(); lastBotSeen.clear();
+  cars.clear(); ents.clear(); fx.length = 0; ghosts.length = 0; pview.clear(); bubbles.clear(); lastBotSeen.clear(); conf.length = 0; skidPrev.clear();
+  kctx.clearRect(0, 0, WW, WH);
   if (!amHost()) bots.clear();
-  prevPax = new Map(S.pax.map(p => [p.id, { ...p }]));
+  prevPax = new Map(S.pax.map(p => [p.id, { ...p }])); prevMoney = { ...S.money };
+  logSeen = S.log.reduce((m, e) => Math.max(m, e[0]), 0); evSeen = S.ev ? S.ev[1] : null; rainSound(false);
   S.order.forEach((id, i) => { if (simulates(id)) { const sp = SPAWNS[i % SPAWNS.length]; cars.set(id, mkCar(id, sp[0], sp[1], sp[2])); } });
   layout();
   if (!S.order.includes(myPeer) && mode === 'online') toast(t('late'));
@@ -812,23 +1103,25 @@ function onNewGame() {
 function onPhase(prev, ph) {
   if (ph === 'lobby') { $('#countOv').hidden = true; showScreen('lobby'); renderLobby(); return; }
   if (ph === 'over') {
-    $('#countOv').hidden = true; SFX.whistle(); showBanner(t('time_up'), 'gold', 1400);
+    $('#countOv').hidden = true; SFX.whistle(); showBanner(t('time_up'), 'gold', 1400); rainSound(false); engineSound(-1);
     setTimeout(() => {
       if (!S || S.phase !== 'over') return;
       showScreen('over'); renderOver();
       const st = standings(), mine = localCars();
-      if (mine.length === 1 && st[0] && st[0].id === mine[0]) SFX.win(); else if (mine.length === 1) SFX.lose(); else SFX.win();
+      if (mine.length === 1 && !iWon()) SFX.lose(); else SFX.win();
+      confetti(winnerIds().map(colorOf));
     }, 1300);
     return;
   }
   if (screen !== 'game') showScreen('game');
+  if (ph === 'count' && prev !== 'count') { const M = t('modes')[S.set.mode]; showBanner(M[0] + ' ' + M[1], '', COUNT_MS - 300, t('obj')[S.set.mode]); }
   if (ph === 'play' && prev === 'count') { SFX.go(); showBanner(t('go'), 'gold', 1100); playStartAt = now(); }
   if (ph === 'play' && prev !== 'count') playStartAt = now();
   last10 = false;
 }
 
 /* ---------- what changed since the last state: drops, pick-ups, crashes ---------- */
-let prevPax = new Map();
+let prevPax = new Map(), prevMoney = {}, logSeen = 0, evSeen = null;
 function diffPax() {
   const cur = new Map(S.pax.map(p => [p.id, p]));
   const drops = {}, spills = {}, steals = {}, boards = {};
@@ -847,8 +1140,12 @@ function diffPax() {
   }
   prevPax = new Map(S.pax.map(p => [p.id, { ...p }]));
   const vol = id => isLocalHuman(id) ? 1 : .35;
+  const dm = {}; for (const id of S.order) dm[id] = (S.money[id] | 0) - (prevMoney[id] | 0);
+  prevMoney = { ...S.money };
+  for (const id in dm) if (dm[id] > 0 && !drops[id]) { const c = carPos(id); if (c) addFx({ k: 'txt', x: c.x, y: c.y - 20, txt: '+₺' + dm[id], col: '#ffe27a', dur: 800, sz: 13 }); }
   for (const id in drops) {
     const D = drops[id], c = carPos(id);
+    if (dm[id] > 0) D.m = dm[id];
     if (c) {
       addFx({ k: 'txt', x: c.x, y: c.y - 22, txt: '+₺' + D.m, col: '#ffd23f', dur: 1300 });
       for (let i = 0; i < Math.min(8, D.n * 2); i++) addFx({ k: 'coin', x: c.x, y: c.y, vx: (Math.random() - .5) * 120, vy: -90 - Math.random() * 90, dur: 700 });
@@ -869,6 +1166,7 @@ function diffPax() {
   for (const key in spills) {
     if (done.has(key)) continue;
     const [v, by] = key.split('|'), back = by + '|' + v;
+    if (by === 'null') { done.add(key); continue; }     // traffic and oil come through the log
     if (spills[back]) { done.add(back); addFeed(t('feed_mutual', nameOf(v), nameOf(by))); }
     else addFeed(t('feed_spill', nameOf(by), nameOf(v), spills[key]));
     done.add(key);
@@ -876,6 +1174,37 @@ function diffPax() {
     say(v, pick(t('hurt')), 1300);
     if (isLocalHuman(v) && localCars().length === 1) shake = .35;
   }
+}
+
+// things the host logged: boxes, skids, traffic, the Paşa changing hands
+function readLog() {
+  for (const e of S.log) {
+    if (e[0] <= logSeen) continue;
+    logSeen = e[0];
+    const [, k, a, b, x] = e, c = carPos(a), loud = isLocalHuman(a) ? 1 : .4;
+    if (k === 'pu') {
+      const P = t('pu')[x] || t('pu')[0];
+      addFeed(t('feed_pu', nameOf(a), P[0], P[1]));
+      if (c) { addFx({ k: 'txt', x: c.x, y: c.y - 26, txt: P[0] + ' ' + P[2], col: '#fff', dur: 1300, sz: 14 }); addFx({ k: 'ring', x: c.x, y: c.y, dur: 500, col: PU_COL[x] }); }
+      SFX.box(loud); (SFX[['turbo', 'shield', 'mega', 'oil'][x]] || SFX.box)(loud);
+    } else if (k === 'oil') { addFeed(t('feed_oil', nameOf(a), x)); if (x > 0) say(a, pick(t('hurt')), 1200); }
+    else if (k === 'npc') { addFeed(t('feed_npc', nameOf(a), x)); if (x > 0) { SFX.spill(loud); say(a, pick(t('hurt')), 1200); } }
+    else if (k === 'nazar') { say(a, t('nazar'), 1300); SFX.shield(loud); if (c) addFx({ k: 'ring', x: c.x, y: c.y, dur: 600, col: '#3a86ff' }); }
+    else if (k === 'pasa') { addFeed(t('feed_pasa', nameOf(a))); SFX.pasa(loud); say(a, pick(t('pasa_lines')), 1600); }
+  }
+}
+function readEvent() {
+  const e = S.ev && S.phase === 'play' ? S.ev : null;
+  if (e && e[1] !== evSeen) {
+    evSeen = e[1];
+    const E = t('ev')[e[0]];
+    showBanner(E[0] + ' ' + E[1], e[0] === 'mesai' ? 'gold' : '', 2400, E[2]);
+    if (e[0] === 'mac') { SFX.crowd(); const R = LMR[2]; for (let i = 0; i < 40; i++) addFx({ k: 'conf', x: R.cx + (Math.random() - .5) * 200, y: R.cy + (Math.random() - .5) * 100, vx: (Math.random() - .5) * 140, vy: -60 - Math.random() * 120, col: pick(['#ffd23f', '#e8434f', '#3fb950', '#fff', '#3a86ff']), dur: 1600 + Math.random() * 800 }); }
+    else if (e[0] === 'vapur') { SFX.ferry(); addFx({ k: 'ring', x: LMR[5].cx + 60, y: LMR[5].cy, dur: 1400, col: '#fff' }); }
+    else if (e[0] === 'yagmur') { SFX.thunder(); rainSound(true); flash = 1; }
+    else if (e[0] === 'mesai') SFX.bell();
+  }
+  if (!evOn('yagmur') && rainSnd) rainSound(false);
 }
 
 /* =====================================================================
@@ -889,6 +1218,7 @@ function goalOk(b) {
   if (g.k === 'pax') { const p = paxById(g.id); return !!p && p.st !== 1 && b.waitT < 3 && S.pax.filter(q => q.st === 1 && q.o === b.id).length < SEATS; }
   if (g.k === 'ram') return tm < g.until && !!carPos(g.id) && (S.inv[g.id] || -1e9) < tm;
   if (g.k === 'roam') { const c = cars.get(b.id); return !!c && dist(c.x, c.y, g.x, g.y) > 70; }
+  if (g.k === 'pu') return S.pu.some(q => q[0] === g.id);
   return false;
 }
 function botThink(b, c) {
@@ -900,18 +1230,25 @@ function botThink(b, c) {
   if (free > 0) for (const p of S.pax) {
     if (p.st === 1 || (p.st === 2 && p.o === id && tm - p.t < SULK)) continue;
     const pn = p.st === 0 && p.n != null ? p.n : nodeAt(p.x, p.y); if (pn < 0) continue;
-    const s = p.f * (p.st === 2 ? 1.6 : 1) * (sum[p.d] ? 1.4 : 1) * (.6 + Math.random() * .3) / (PD[n0 * NN + pn] + 5);
+    const s = p.v ? 75 / (PD[n0 * NN + pn] + 4) : p.f * (p.st === 2 ? 1.6 : 1) * (sum[p.d] ? 1.4 : 1) * (.6 + Math.random() * .3) / (PD[n0 * NN + pn] + 5);
     if (s > bs) { bs = s; best = { k: 'pax', id: p.id, x: p.x, y: p.y, node: pn }; }
   }
+  for (const q of S.pu) {                // boxes on the road are worth a small detour
+    const pn = nodeAt(q[2], q[3]); if (pn < 0) continue;
+    const s = 16 * (.7 + Math.random() * .4) / (PD[n0 * NN + pn] + 4);
+    if (s > bs) { bs = s; best = { k: 'pu', id: q[0], x: q[2], y: q[3], node: pn }; }
+  }
   if (tm > b.ramCd && !(b.goal && b.goal.k === 'ram')) {
+    const carrier = pasaCarrier();
     for (const oid of S.order) {
-      if (oid === id) continue;
+      if (oid === id || sameTeam(oid, id)) continue;
       const o = carPos(oid); if (!o) continue;
-      if (S.pax.filter(p => p.st === 1 && p.o === oid).length < 2 || (S.inv[oid] || -1e9) > tm) continue;
+      const vip = oid === carrier;
+      if ((!vip && S.pax.filter(p => p.st === 1 && p.o === oid).length < 2) || (S.inv[oid] || -1e9) > tm || effOn(oid, 's')) continue;
       const dx = o.x - c.x, dy = o.y - c.y, d = Math.hypot(dx, dy);
-      if (d > 210 || d < 30 || Math.abs(wrapA(Math.atan2(dy, dx) - c.a)) > .8 || !clearLine(c.x, c.y, o.x, o.y, 6)) continue;
-      if (Math.random() < b.aggr) { best = { k: 'ram', id: oid, until: tm + 2000 }; bs = 1e9; }
-      b.ramCd = tm + 5000; break;
+      if (d > (vip ? 330 : 210) || d < 30 || Math.abs(wrapA(Math.atan2(dy, dx) - c.a)) > (vip ? 1.3 : .8) || !clearLine(c.x, c.y, o.x, o.y, 6)) continue;
+      if (Math.random() < (vip ? b.aggr + .45 : b.aggr)) { best = { k: 'ram', id: oid, until: tm + (vip ? 3000 : 2000) }; bs = 1e9; }
+      b.ramCd = tm + (vip ? 2500 : 5000); break;
     }
   }
   const ok = goalOk(b);
@@ -950,6 +1287,12 @@ function botInput(id, c, dt) {
   } else if (g.k === 'zone') {
     if (zoneAt(c.x, c.y) === g.z) m = 0; else if (dg < 110 && sp > 150) m = 0;
   } else if (g.k === 'ram' && dg < 90 && Math.random() < .02) horn = true;
+  if (S.phase === 'play') for (const n of npcs) {      // ease off behind traffic that's in the way
+    if (!n.on) continue;
+    const nx = n.x - c.x, ny = n.y - c.y, nd = Math.hypot(nx, ny);
+    if (nd > 78 || nd < 1) continue;
+    if ((nx * dx + ny * dy) / nd > .7 && ((c.vx - n.vx) * nx + (c.vy - n.vy) * ny) / nd > 25) m = Math.min(m, .15);
+  }
   if (m > .4 && sp < 18) b.stuckT += dt; else b.stuckT = Math.max(0, b.stuckT - dt * 2);
   if (b.stuckT > .9) { const a = c.a + Math.PI + (Math.random() - .5) * 1.2; b.unstick = .7; b.usx = Math.cos(a); b.usy = Math.sin(a); b.stuckT = 0; }
   if (b.unstick > 0) { b.unstick -= dt; return { x: b.usx, y: b.usy, m: 1, horn: false }; }
@@ -968,12 +1311,29 @@ function restoreBots() {      // a new host picks up the bots where the old host
 /* =====================================================================
    driving
    ===================================================================== */
-const NOIN = { x: 0, y: 0, m: 0, horn: false };
-function mkCar(id, x, y, a) { return { id, x, y, a, vx: 0, vy: 0, spin: 0, hn: 0, hornAt: -1e9, brake: false, bot: isBot(id) }; }
+const NOIN = { x: 0, y: 0, m: 0, horn: false }, MOD0 = { v: 1, a: 1, g: 1 }, OFF2 = [CO, -CO];
+function mkCar(id, x, y, a) { return { id, x, y, a, vx: 0, vy: 0, spin: 0, hn: 0, hornAt: -1e9, brake: false, bot: isBot(id), mods: MOD0, slipT: 0, slipAt: -1e9 }; }
+// the traffic, placed from the clock every frame
+const npcs = NPCS.map((n, i) => Object.assign({ id: 'npc', i, x: 0, y: 0, a: 0, vx: 0, vy: 0, on: false, offs: n.k === 2 ? [22, 0, -22] : OFF2, say: null }, n));
+function updateNpcs() {
+  const live = !!S && LIVE.has(S.phase), lv = live ? S.set.city : 1;
+  const s = (live ? (paused ? pausedAt - S._st : rt()) : now()) / 1000;
+  for (const n of npcs) {
+    const was = n.on; n.on = n.lv <= lv; if (!n.on) continue;
+    const P = LOOPS[n.l], p = pathAt(P, n.o * P.L + s * n.v);
+    n.x = p.x; n.y = p.y; n.vx = Math.cos(p.a) * n.v; n.vy = Math.sin(p.a) * n.v;
+    const da = wrapA(p.a - n.a); n.a = was && Math.abs(da) < 1.6 ? wrapA(n.a + da * .35) : p.a;
+  }
+}
+function npcSay(n, loud) {
+  if (n.say && now() - n.say.t0 < 2500) return;
+  n.say = { txt: pick(t('npc_hurt')), t0: now() }; SFX.npcHorn(loud ? 1 : .35);
+}
 // The dolmuş turns toward the way the stick (or keys) point and drives that way; pointing behind it backs up while turning.
 function stepCar(c, inp, dt, seats) {
   const load = seats / SEATS, onGrass = tAt(Math.floor(c.x / TS), Math.floor(c.y / TS)) === T_GRASS;
-  const maxV = MAXV * (1 - .18 * load) * (onGrass ? .55 : 1) * (c.bot ? .87 : 1), acc = ACC * (1 - .25 * load);
+  const md = c.mods || MOD0;
+  const maxV = MAXV * (1 - .18 * load) * (onGrass ? .55 : 1) * (c.bot ? .87 : 1) * md.v, acc = ACC * (1 - .25 * load) * md.a;
   let hx = Math.cos(c.a), hy = Math.sin(c.a);
   const f0 = c.vx * hx + c.vy * hy;
   let thr = 0;
@@ -994,7 +1354,7 @@ function stepCar(c, inp, dt, seats) {
   else { const d = COAST * dt; c.brake = Math.abs(f) > 8; f = Math.abs(f) <= d ? 0 : f - Math.sign(f) * d; }
   if (f > maxV) f = Math.max(maxV, f - 600 * dt);
   if (f < -REVMAX) f = -REVMAX;
-  l *= Math.exp(-GRIP * dt);
+  l *= Math.exp(-GRIP * md.g * dt);
   c.vx = hx * f - hy * l; c.vy = hy * f + hx * l;
   c.x += c.vx * dt; c.y += c.vy * dt;
   collideWalls(c);
@@ -1024,7 +1384,7 @@ const pairLocal = new Map();
 function collideCars(A, B, bSim) {
   const ha = [Math.cos(A.a), Math.sin(A.a)], hb = [Math.cos(B.a), Math.sin(B.a)];
   let best = null;
-  for (const sa of [CO, -CO]) for (const sb of [CO, -CO]) {
+  for (const sa of OFF2) for (const sb of (B.offs || OFF2)) {
     const ax = A.x + ha[0] * sa, ay = A.y + ha[1] * sa, bx = B.x + hb[0] * sb, by = B.y + hb[1] * sb, d = Math.hypot(bx - ax, by - ay);
     if (d < CR * 2 && (!best || d < best.d)) best = { d, dx: bx - ax, dy: by - ay };
   }
@@ -1040,22 +1400,24 @@ function collideCars(A, B, bSim) {
     if (bSim) { B.vx += j * nx; B.vy += j * ny; }
   }
   if (vrel > 60) {
-    const key = A.id < B.id ? A.id + '|' + B.id : B.id + '|' + A.id;
+    const npc = B.id === 'npc', key = npc ? A.id + '|npc' + B.i : A.id < B.id ? A.id + '|' + B.id : B.id + '|' + A.id;
     if (now() - (pairLocal.get(key) || -1e9) < 450) return;
     pairLocal.set(key, now());
     const mid = { x: (A.x + B.x) / 2, y: (A.y + B.y) / 2 };
     for (let i = 0; i < 5; i++) addFx({ k: 'dust', x: mid.x, y: mid.y, vx: (Math.random() - .5) * 90, vy: (Math.random() - .5) * 90, dur: 450 });
-    const mine = isLocalHuman(A.id) || isLocalHuman(B.id);
-    if (vrel > SPILL_V) {
+    const mine = isLocalHuman(A.id) || isLocalHuman(B.id), friendly = !npc && sameTeam(A.id, B.id);
+    if (npc ? ca > 170 : vrel > SPILL_V && !friendly) {
       addFx({ k: 'bang', x: mid.x, y: mid.y, dur: 420 });
       SFX.crash(mine ? 1 : .35);
       const spinOf = (C, sx, sy) => { const cross = Math.cos(C.a) * sy - Math.sin(C.a) * sx; C.spin = (cross >= 0 ? 1 : -1) * (2.5 + vrel / 70); };
-      if (cb > ca * 1.5 + 30) spinOf(A, -nx, -ny); else if (ca > cb * 1.5 + 30) { if (bSim) spinOf(B, nx, ny); } else { spinOf(A, -nx, -ny); if (bSim) spinOf(B, nx, ny); }
+      if (npc) spinOf(A, -nx, -ny);
+      else if (cb > ca * 1.5 + 30) spinOf(A, -nx, -ny); else if (ca > cb * 1.5 + 30) { if (bSim) spinOf(B, nx, ny); } else { spinOf(A, -nx, -ny); if (bSim) spinOf(B, nx, ny); }
       if (S && S.phase === 'play') {
-        const d = { g: S.g, a: A.id, b: B.id, ca: Math.round(ca), cb: Math.round(cb) };
+        const d = npc ? { g: S.g, a: A.id, b: 'npc', ca: Math.round(ca) } : { g: S.g, a: A.id, b: B.id, ca: Math.round(ca), cb: Math.round(cb) };
         if (amHost()) HOST.hit(null, d); else send('hit', d);
       }
-    } else SFX.bump(mine ? 1 : .3);
+      if (npc) npcSay(B, mine);
+    } else { SFX.bump(mine ? 1 : .3); if (npc && vrel > 100) npcSay(B, mine); }
   }
 }
 function honk(c) {
@@ -1071,7 +1433,7 @@ function hornFx(id, c) {
 let testInput = null;
 function simulate(dt) {
   if (!S || !LIVE.has(S.phase) || paused) return;
-  const frozen = S.phase !== 'play', seats = {};
+  const frozen = S.phase !== 'play', seats = {}, tm = rt(), rain = evOn('yagmur'), carrier = pasaCarrier();
   for (const p of S.pax) if (p.st === 1) seats[p.o] = (seats[p.o] || 0) + 1;
   const inputs = new Map();
   for (const [id, c] of cars) {
@@ -1082,14 +1444,26 @@ function simulate(dt) {
     }
     if (inp.horn) honk(c);
     inputs.set(id, inp);
+    // how this dolmuş handles right now: simit turbo, wet roads, oil under the wheels, the Paşa's weight
+    const m = { v: 1, a: 1, g: rain ? .45 : 1 };
+    if (effOn(id, 't')) { m.v = 1.42; m.a = 1.9; }
+    if (carrier === id) m.v *= .93;
+    if (c.slipT > 0) { c.slipT -= dt; m.g *= .12; }
+    c.mods = m;
+    if (!frozen && S.oil.length && now() - c.slipAt > 1500 && !effOn(id, 's') && Math.hypot(c.vx, c.vy) > 90 && S.oil.some(o => o[2] > tm && dist(c.x, c.y, o[0], o[1]) < 24)) {
+      c.slipAt = now(); c.slipT = .9; c.spin = (Math.random() < .5 ? -1 : 1) * 7;
+      SFX.slip(isLocalHuman(id) ? 1 : .35); addFx({ k: 'txt', x: c.x, y: c.y - 24, txt: t('slip'), col: '#e9f08a', dur: 900, sz: 14 });
+    }
   }
   const list = [...cars.values()], others = [...ents.values()].filter(e => S.order.includes(e.id));
+  const traffic = S.phase === 'play' ? npcs.filter(x => x.on) : [];
   const n = Math.max(1, Math.ceil(dt * 120)), hdt = dt / n;
   for (let k = 0; k < n; k++) {
     for (const c of list) stepCar(c, inputs.get(c.id), hdt, seats[c.id] || 0);
     for (let i = 0; i < list.length; i++) {
       for (let j = i + 1; j < list.length; j++) collideCars(list[i], list[j], true);
       for (const e of others) collideCars(list[i], e, false);
+      for (const v of traffic) collideCars(list[i], v, false);
     }
   }
   for (const c of list) if (c.wallHit) { if (isLocalHuman(c.id)) SFX.bump(Math.min(1, c.wallHit / 250)); c.wallHit = 0; }
@@ -1281,7 +1655,7 @@ function buildStatic() {
   RS = Math.min(2.5, Math.max(1, Z * DPR));
   staticCv.width = Math.ceil(WW * RS); staticCv.height = Math.ceil(WH * RS);
   const c = sctx; c.setTransform(RS, 0, 0, RS, 0, 0);
-  const R = rng(20261208);
+  const R = rng(20261208), collect = !WIN.length;
   c.fillStyle = C_PAVE; c.fillRect(0, 0, WW, WH);
   c.strokeStyle = 'rgba(120,100,70,.10)'; c.lineWidth = 1; c.beginPath();
   for (let x = 0; x <= WW; x += 10) { c.moveTo(x, 0); c.lineTo(x, WH); } for (let y = 0; y <= WH; y += 10) { c.moveTo(0, y); c.lineTo(WW, y); } c.stroke();
@@ -1365,7 +1739,7 @@ function buildStatic() {
     const X = tx * TS + l, Y = ty * TS + tp, W = w * TS - l - r, Hh = hh * TS - tp - bt;
     const roof = ROOFS[Math.floor(R() * ROOFS.length)], wh = 5 + R() * 6;
     block(c, X, Y, W, Hh, roof, shade(roof, -.33), wh);
-    c.fillStyle = 'rgba(255,240,190,.8)'; for (let wx = X + 4; wx < X + W - 6; wx += 8) c.fillRect(wx, Y + Hh - wh + 1.6, 4, wh - 3.6);
+    c.fillStyle = 'rgba(255,240,190,.8)'; for (let wx = X + 4; wx < X + W - 6; wx += 8) { c.fillRect(wx, Y + Hh - wh + 1.6, 4, wh - 3.6); if (collect) WIN.push([wx, Y + Hh - wh + 1.6, 4, wh - 3.6]); }
     c.strokeStyle = shade(roof, .25); c.lineWidth = 1; c.strokeRect(X + 3, Y + 3, W - 6, Hh - wh - 6);
     const nd = 1 + Math.floor(R() * 3);
     for (let i = 0; i < nd; i++) {
@@ -1385,6 +1759,8 @@ function buildStatic() {
       ell(c, x + 2, y + 3, 7, 6, 'rgba(30,50,20,.22)'); ell(c, x, y, 7, 7, '#4f9e45', '#2f6b2a', 1); ell(c, x - 2, y - 2, 3, 3, '#6fc25f');
     }
   }
+  // street lamps
+  for (const L of LAMPS) { ell(c, L.x + 1.6, L.y + 2.2, 3, 2.2, 'rgba(30,30,30,.22)'); ell(c, L.x, L.y, 2.7, 2.7, '#5d6470', '#3a3f49', 1); ell(c, L.x, L.y, 1.2, 1.2, '#fff3c4'); }
   // landmarks and their names
   LM.forEach((L, k) => { const r = lmRect(k); LMDRAW[L.k](c, r.x, r.y, r.w, r.h); });
   LM.forEach((L, k) => {
@@ -1432,15 +1808,22 @@ function updateCam(dt, tn) {
 }
 
 /* ---------- things that move ---------- */
-const fx = [], ghosts = [], pview = new Map(), bubbles = new Map();
-function addFx(f) { f.t0 = now(); fx.push(f); if (fx.length > 160) fx.shift(); }
+const fx = [], ghosts = [], pview = new Map(), bubbles = new Map(), conf = [];
+function addFx(f) { f.t0 = now(); fx.push(f); if (fx.length > 260) fx.shift(); }
 function say(id, txt, ms) { bubbles.set(id, { txt, t0: now(), dur: ms || 1200 }); }
+const paxCol = d => d < 0 ? PASA_COL : LM[d].col;
 function head(c, x, y, col) { ell(c, x, y, 2.9, 2.9, col, 'rgba(255,255,255,.95)', 1); }
+function nazar(c, x, y, r) { ell(c, x, y, r, r, '#1f4fd1', '#fff', 1); ell(c, x, y, r * .64, r * .64, '#fff'); ell(c, x, y, r * .44, r * .44, '#6ec6ff'); ell(c, x, y, r * .2, r * .2, OUT); }
 function drawCar(c, v, tn) {
   c.save(); c.translate(v.x, v.y);
+  if (v.vip) { const q = .5 + .5 * Math.sin(tn / 150); c.globalAlpha = .26 + .22 * q; ell(c, 0, 0, 29 + q * 5, 29 + q * 5, '#ffd23f'); c.globalAlpha = 1; }
   c.save(); c.translate(3, 4); c.rotate(v.a); rr(c, -19, -10, 38, 20, 6, 'rgba(15,20,35,.28)'); c.restore();
   c.rotate(v.a);
   if (v.inv && Math.floor(tn / 90) % 2 === 0) c.globalAlpha = .5;
+  if (v.eff === 't') {            // simit turbo: flames out of the back
+    const fl = 7 + Math.random() * 8;
+    for (const [col, k] of [['#ff7a1a', 1], ['#ffe066', .55]]) { c.fillStyle = col; for (const oy of [-5, 5]) { c.beginPath(); c.moveTo(-18, oy - 3.2 * k); c.lineTo(-18 - fl * k, oy); c.lineTo(-18, oy + 3.2 * k); c.closePath(); c.fill(); } }
+  }
   c.fillStyle = '#1b1e27'; for (const [wx, wy] of [[11, -10.3], [11, 10.3], [-11, -10.3], [-11, 10.3]]) c.fillRect(wx - 3.5, wy - 1.6, 7, 3.2);
   rr(c, -19, -10, 38, 20, 5, v.col, OUT, 1.4);
   for (let i = 0; i < 10; i++) { c.fillStyle = i % 2 ? '#fff' : OUT; c.fillRect(-16 + i * 2.6, -9.3, 2.6, 1.8); c.fillStyle = i % 2 ? OUT : '#fff'; c.fillRect(-16 + i * 2.6, 7.5, 2.6, 1.8); }
@@ -1449,15 +1832,25 @@ function drawCar(c, v, tn) {
   c.fillStyle = '#2c3d5c'; c.fillRect(-18.2, -6, 2.2, 12);
   rr(c, -15.5, -7, 25, 14, 3, shade(v.col, .5), shade(v.col, -.15), 1);
   head(c, 5.5, -3.6, '#3a2a22');
-  for (let i = 0; i < SEATPOS.length && i < v.heads.length; i++) head(c, SEATPOS[i][0], SEATPOS[i][1], LM[v.heads[i]].col);
+  for (let i = 0; i < SEATPOS.length && i < v.heads.length; i++) {
+    const [hx, hy] = SEATPOS[i];
+    if (v.heads[i] < 0) {      // the Paşa: bigger, gold-rimmed, red fez with a black tassel
+      ell(c, hx, hy, 4, 4, '#f3c9a0', PASA_COL, 1.6); ell(c, hx, hy, 2.5, 2.5, '#c0392b');
+      c.strokeStyle = '#1b1e27'; c.lineWidth = 1; c.beginPath(); c.moveTo(hx, hy); c.lineTo(hx - 2.6, hy + 2.2); c.stroke();
+    } else head(c, hx, hy, paxCol(v.heads[i]));
+  }
   ell(c, 18.4, -6.2, 1.4, 2.2, '#fff6c4'); ell(c, 18.4, 6.2, 1.4, 2.2, '#fff6c4');
   c.fillStyle = v.brake ? '#ff3b3b' : '#8a1f25'; c.fillRect(-19.4, -8, 1.6, 3.4); c.fillRect(-19.4, 4.6, 1.6, 3.4);
+  c.globalAlpha = 1;
+  if (v.eff === 's') { const q = .5 + .5 * Math.sin(tn / 120); ell(c, 0, 0, 25 + q * 1.5, 25 + q * 1.5, 'rgba(58,134,255,.12)', 'rgba(70,150,255,.85)', 2); nazar(c, -4, 0, 4.4); }
+  if (v.eff === 'm') { const q = (tn % 650) / 650; c.globalAlpha = (1 - q) * .8; c.strokeStyle = '#e8434f'; c.lineWidth = 2.5; c.beginPath(); c.arc(0, 0, 22 + q * 46, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1; }
   c.restore();
 }
 function drawTag(c, v) {
-  c.font = `700 10px ${FONT}`; const txt = `${v.name} ${v.heads.length}/${SEATS}`, tw = c.measureText(txt).width + 16;
+  c.font = `700 10px ${FONT}`; const txt = `${v.vip ? '🎩 ' : ''}${v.name} ${v.heads.length}/${SEATS}`, tw = c.measureText(txt).width + 16;
   const x = v.x - tw / 2, y = v.y - 34;
-  rr(c, x, y, tw, 15, 7.5, 'rgba(30,36,51,.82)'); ell(c, x + 7.5, y + 7.5, 3.6, 3.6, v.col);
+  rr(c, x, y, tw, 15, 7.5, v.team === 0 ? 'rgba(28,72,180,.9)' : v.team === 1 ? 'rgba(178,36,48,.9)' : 'rgba(30,36,51,.82)');
+  ell(c, x + 7.5, y + 7.5, 3.6, 3.6, v.col, v.team >= 0 ? '#fff' : null, 1);
   c.fillStyle = v.heads.length >= SEATS ? '#ffd23f' : '#fff'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(txt, x + 13, y + 8);
 }
 function drawPerson(c, x, y, sh, pose, tn, ph) {      // pose: 0 waving, 1 walking, 2 lying down, 3 standing
@@ -1475,11 +1868,32 @@ function drawPerson(c, x, y, sh, pose, tn, ph) {      // pose: 0 waving, 1 walki
   ell(c, x, y - 8.5 - bob, 3.9, 3.9, skin, OUT, 1.1);
   ell(c, x, y - 10.2 - bob, 3.6, 2, '#3b2a20');
 }
-function destTag(c, x, y, d, sc = 1) {
-  const L = LM[d]; c.save(); c.translate(x, y); c.scale(sc, sc);
-  c.fillStyle = L.col; c.beginPath(); c.moveTo(-3, 6); c.lineTo(0, 10.5); c.lineTo(3, 6); c.closePath(); c.fill();
-  ell(c, 0, 0, 8.5, 8.5, L.col, '#fff', 1.8);
-  c.font = `10px ${EMO}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(L.icon, 0, .8);
+// the Paşa: a dark coat, a gold sash, a red fez and a fine moustache
+function drawPasha(c, x, y, pose, tn, ph) {
+  const skin = SKINS[1];
+  ell(c, x, y + 5, 7.5, 3, 'rgba(15,20,35,.3)');
+  if (pose === 2) { c.save(); c.translate(x, y); c.rotate(.9); ell(c, 0, 0, 8.5, 5, '#2b2f4a', OUT, 1.1); ell(c, 8.5, 0, 4.2, 4.2, skin, OUT, 1); rr(c, 11.5, -3, 4, 6, 1, '#c0392b', OUT, .8); c.restore(); return; }
+  const bob = pose === 1 ? Math.abs(Math.sin(tn / 90 + ph)) * 1.6 : 0, yb = y - bob;
+  if (pose === 0) {
+    const sw = Math.sin(tn / 160 + ph) * 2.5, hx = x + 8 + sw, hy = y - 14;
+    c.lineCap = 'round'; c.strokeStyle = OUT; c.lineWidth = 3.4; c.beginPath(); c.moveTo(x + 4, y - 3); c.lineTo(hx, hy); c.stroke();
+    c.strokeStyle = '#2b2f4a'; c.lineWidth = 2; c.beginPath(); c.moveTo(x + 4, y - 3); c.lineTo(hx, hy); c.stroke();
+    ell(c, hx, hy, 2.1, 2.1, skin, OUT, .9);
+  }
+  ell(c, x, yb, 6.2, 7, '#2b2f4a', OUT, 1.2);
+  c.strokeStyle = '#ffd23f'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(x - 4.6, yb - 4.5); c.lineTo(x + 4.2, yb + 3.5); c.stroke();
+  ell(c, x, yb - 10, 4.4, 4.4, skin, OUT, 1.1);
+  c.strokeStyle = OUT; c.lineWidth = 1.3; c.beginPath(); c.moveTo(x - 3.2, yb - 8.2); c.quadraticCurveTo(x, yb - 9.8, x + 3.2, yb - 8.2); c.stroke();
+  c.fillStyle = '#c0392b'; c.beginPath(); c.moveTo(x - 3.5, yb - 12.6); c.lineTo(x - 2.7, yb - 18); c.lineTo(x + 2.7, yb - 18); c.lineTo(x + 3.5, yb - 12.6); c.closePath(); c.fill();
+  c.strokeStyle = OUT; c.lineWidth = 1; c.stroke();
+  c.strokeStyle = '#1d2130'; c.beginPath(); c.moveTo(x, yb - 18); c.lineTo(x + 3.6, yb - 14.5); c.stroke();
+}
+function destTag(c, x, y, d, sc = 1, vip = false, gold = false) {
+  const col = vip ? PASA_COL : LM[d].col; c.save(); c.translate(x, y); c.scale(sc, sc);
+  if (gold && !vip) { const q = .5 + .5 * Math.sin(now() / 140); c.globalAlpha = .45 + .55 * q; ell(c, 0, 0, 12.5, 12.5, null, '#ffd23f', 2.6); c.globalAlpha = 1; }
+  c.fillStyle = col; c.beginPath(); c.moveTo(-3, 6); c.lineTo(0, 10.5); c.lineTo(3, 6); c.closePath(); c.fill();
+  ell(c, 0, 0, vip ? 10 : 8.5, vip ? 10 : 8.5, col, '#fff', 1.8);
+  c.font = `${vip ? 12 : 10}px ${EMO}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(vip ? '🎩' : LM[d].icon, 0, .8);
   c.restore();
 }
 function star(c, x, y, r) { c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r2 = i % 2 ? r * .45 : r; c.lineTo(x + Math.cos(a) * r2, y + Math.sin(a) * r2); } c.closePath(); c.fill(); }
@@ -1489,53 +1903,238 @@ function bubble(c, x, y, txt) {
   c.fillStyle = '#fff'; c.beginPath(); c.moveTo(x - 4, y - 1); c.lineTo(x, y + 5); c.lineTo(x + 4, y - 1); c.fill();
   c.fillStyle = OUT; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, x, y - 8.5);
 }
-function seatLists() { const m = {}; if (S) for (const p of S.pax) if (p.st === 1) (m[p.o] = m[p.o] || []).push(p.d); return m; }
+// the traffic: cars, taxis with a roof light, a white van, a long city bus
+function drawNpc(c, n) {
+  const bus = n.k === 2, L = bus ? 32 : n.k === 3 ? 19 : 17, W = bus ? 11 : n.k === 3 ? 9.5 : 9;
+  c.save(); c.translate(n.x, n.y);
+  c.save(); c.translate(3, 4); c.rotate(n.a); rr(c, -L, -W, L * 2, W * 2, 5, 'rgba(15,20,35,.28)'); c.restore();
+  c.rotate(n.a);
+  c.fillStyle = '#1b1e27'; for (const wx of bus ? [L - 9, -L + 9, -L + 18] : [L - 6, -L + 6]) for (const s of [-1, 1]) c.fillRect(wx - 3.5, s * (W + .3) - 1.6, 7, 3.2);
+  if (bus) {
+    rr(c, -L, -W, L * 2, W * 2, 4, n.col, OUT, 1.4);
+    rr(c, -L + 3, -W + 2.6, L * 2 - 8, W * 2 - 5.2, 3, '#eef3fa');
+    for (let x2 = -L + 7; x2 < L - 12; x2 += 11) rr(c, x2, -3.6, 7, 7.2, 2, '#c9d6e6', '#9fb4cf', 1);
+    c.fillStyle = '#2c3d5c'; c.fillRect(L - 4.2, -W + 2, 2.6, W * 2 - 4);
+    c.fillStyle = '#ffd23f'; c.fillRect(L - 8, -2.5, 3, 5);
+  } else if (n.k === 3) {
+    rr(c, -L, -W, L * 2, W * 2, 3, n.col, OUT, 1.4);
+    rr(c, -L + 3, -W + 2.5, L * 2 - 14, W * 2 - 5, 2, '#e3e6ea', '#c2c7ce', 1);
+    c.fillStyle = '#2c3d5c'; c.fillRect(L - 9, -W + 2, 4, W * 2 - 4);
+  } else {
+    rr(c, -L, -W, L * 2, W * 2, 6, n.col, OUT, 1.4);
+    c.fillStyle = '#2c3d5c'; c.beginPath(); c.moveTo(4, -6.5); c.lineTo(9, -5.6); c.lineTo(9, 5.6); c.lineTo(4, 6.5); c.closePath(); c.fill();
+    c.fillRect(-12, -5.5, 3, 11);
+    rr(c, -9, -6.5, 13, 13, 3, shade(n.col, .18), shade(n.col, -.22), 1);
+    if (n.k === 1) rr(c, -5, -2.6, 6, 5.2, 1.5, '#fff', OUT, 1);
+  }
+  ell(c, L - .6, -W + 3, 1.3, 2, '#fff6c4'); ell(c, L - .6, W - 3, 1.3, 2, '#fff6c4');
+  c.fillStyle = '#8a1f25'; c.fillRect(-L - .4, -W + 2, 1.6, 3); c.fillRect(-L - .4, W - 5, 1.6, 3);
+  c.restore();
+}
+function drawPu(c, q, tn) {      // a box on the road, bobbing, showing what's inside
+  const x = q[2], y = q[3], k = q[1], bob = Math.sin(tn / 260 + q[0]) * 2.4, p = .5 + .5 * Math.sin(tn / 220 + q[0]);
+  ell(c, x, y + 9, 10, 3.6, 'rgba(15,20,35,.25)');
+  c.globalAlpha = .22 + .25 * p; ell(c, x, y + bob, 18 + p * 3, 18 + p * 3, PU_COL[k]); c.globalAlpha = 1;
+  c.save(); c.translate(x, y + bob); c.rotate(Math.sin(tn / 500 + q[0]) * .15);
+  rr(c, -11, -11, 22, 22, 6, '#fff', PU_COL[k], 2.6);
+  c.font = `15px ${EMO}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t('pu')[k][0], 0, 1);
+  c.restore();
+}
+function drawOil(c, o, tm) {
+  const a = clamp((o[2] - tm) / 2500, 0, 1), x = o[0], y = o[1];
+  c.globalAlpha = .8 * a;
+  ell(c, x, y, 19, 12, '#6b6a1f'); ell(c, x + 9, y - 5, 10, 7, '#7a7924'); ell(c, x - 10, y + 5, 9, 6, '#5d5c1a'); ell(c, x + 3, y + 8, 6, 4, '#6b6a1f');
+  c.globalAlpha = .55 * a; ell(c, x - 4, y - 4, 7, 2.6, '#eee68a'); ell(c, x + 8, y - 6, 3, 1.4, '#fffbd0');
+  c.globalAlpha = 1;
+}
+// pigeons in the park and on the pier: they take off when a car comes close and drift back later; gulls over the sea
+const birds = [];
+for (const [hx, hy, n] of [[1068, 342, 7], [1000, 150, 5], [1122, 812, 5]]) for (let i = 0; i < n; i++) {
+  const a = Math.random() * 6.28, r = Math.random() * 22;
+  birds.push({ hx: hx + Math.cos(a) * r, hy: hy + Math.sin(a) * r * .7, x: hx + Math.cos(a) * r, y: hy + Math.sin(a) * r * .7, z: 0, fly: 0, vx: 0, vy: 0, ph: Math.random() * 6, back: 0 });
+}
+function updateBirds(dt, tn, movers) {
+  for (const b of birds) {
+    if (b.fly) {
+      if (tn > b.back) {
+        const dx = b.hx - b.x, dy = b.hy - b.y, d = Math.hypot(dx, dy);
+        if (d < 2) { b.fly = 0; b.z = 0; b.x = b.hx; b.y = b.hy; continue; }
+        const s = Math.min(d, 110 * dt); b.x += dx / d * s; b.y += dy / d * s; b.z = Math.min(b.z, clamp(d / 50, .1, 1));
+      } else { b.x += b.vx * dt; b.y += b.vy * dt; b.z = Math.min(1, b.z + dt * 2.5); }
+      continue;
+    }
+    for (const m of movers) {
+      if (Math.abs(m.x - b.x) > 62 || Math.abs(m.y - b.y) > 62 || Math.hypot(m.vx || 0, m.vy || 0) < 20) continue;
+      const a = Math.atan2(b.y - m.y, b.x - m.x) + (Math.random() - .5), sp = 130 + Math.random() * 60;
+      b.fly = 1; b.vx = Math.cos(a) * sp; b.vy = Math.sin(a) * sp; b.back = tn + 2200 + Math.random() * 2600; break;
+    }
+  }
+}
+function drawBird(c, b, tn) {
+  if (!b.fly) { const peck = Math.sin(tn / 300 + b.ph) > .75 ? 1.4 : 0; ell(c, b.x, b.y + 1.5, 3, 1.3, 'rgba(15,20,35,.2)'); ell(c, b.x, b.y, 3.4, 2.4, '#8d93a0', '#5d6370', .8); ell(c, b.x + 2.6, b.y - 1 + peck, 1.6, 1.6, '#6d7380'); return; }
+  const s = 1 + b.z * .6, w = Math.sin(tn / 45 + b.ph) * 4 * s, y = b.y - b.z * 14;
+  ell(c, b.x + b.z * 10, b.y + 6, 3, 1.3, 'rgba(15,20,35,.15)');
+  c.strokeStyle = '#7d8390'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(b.x - 5 * s, y - w); c.lineTo(b.x, y); c.lineTo(b.x + 5 * s, y - w); c.stroke();
+}
+function drawGulls(c, tn) {
+  c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 1.8; c.beginPath();
+  for (let i = 0; i < 3; i++) {
+    const a = tn / (3200 + i * 700) + i * 2, x = 300 + i * 420 + Math.cos(a) * 70, y = 812 + Math.sin(a) * 24, w = Math.sin(tn / 160 + i) * 3;
+    c.moveTo(x - 6, y - w); c.quadraticCurveTo(x - 3, y - 3, x, y); c.quadraticCurveTo(x + 3, y - 3, x + 6, y - w);
+  }
+  c.stroke();
+}
+// skid marks stay on the road for a while; wet roads spray, grass kicks up bits
+const skidCv = document.createElement('canvas'); skidCv.width = WW; skidCv.height = WH;
+const kctx = skidCv.getContext('2d'), skidPrev = new Map();
+let skidFadeAt = 0;
+function updateSkids(views, tn, rainAmt) {
+  const c = kctx;
+  if (tn - skidFadeAt > 700) { skidFadeAt = tn; c.globalCompositeOperation = 'destination-out'; c.fillStyle = 'rgba(0,0,0,.06)'; c.fillRect(0, 0, WW, WH); c.globalCompositeOperation = 'source-over'; }
+  c.lineCap = 'round'; c.lineWidth = 2.6; c.strokeStyle = 'rgba(22,24,30,.34)';
+  for (const v of views) {
+    const hx = Math.cos(v.a), hy = Math.sin(v.a), lat = Math.abs(-v.vx * hy + v.vy * hx), sp = Math.hypot(v.vx, v.vy);
+    const grass = tAt(Math.floor(v.x / TS), Math.floor(v.y / TS)) === T_GRASS;
+    const on = !grass && (lat > 60 || (v.brake && sp > 150) || Math.abs(v.spin || 0) > 1);
+    const pts = [[-12, -8.5], [-12, 8.5]].map(([ox, oy]) => [v.x + hx * ox - hy * oy, v.y + hy * ox + hx * oy]);
+    const pr = skidPrev.get(v.id);
+    if (on && pr && Math.hypot(pr[0][0] - pts[0][0], pr[0][1] - pts[0][1]) < 30) { c.beginPath(); for (let i = 0; i < 2; i++) { c.moveTo(pr[i][0], pr[i][1]); c.lineTo(pts[i][0], pts[i][1]); } c.stroke(); }
+    skidPrev.set(v.id, pts);
+    if (grass && sp > 80 && Math.random() < .35) addFx({ k: 'dust', x: pts[0][0], y: pts[0][1], vx: -hx * 30 + (Math.random() - .5) * 30, vy: -hy * 30 + (Math.random() - .5) * 30, dur: 420, col: '#b9d98f' });
+    if (rainAmt > 0 && sp > 140 && Math.random() < .5 * rainAmt) addFx({ k: 'dust', x: pts[1][0], y: pts[1][1], vx: -hx * 40 + (Math.random() - .5) * 40, vy: -hy * 40 + (Math.random() - .5) * 40, dur: 360, col: '#dfeaff' });
+    if (v.eff === 't' && Math.random() < .6) addFx({ k: 'dust', x: v.x - hx * 22, y: v.y - hy * 22, vx: -hx * 60, vy: -hy * 60, dur: 300, col: '#ffcf7a' });
+  }
+}
+function seatLists() { const m = {}; if (S) for (const p of S.pax) if (p.st === 1) { const l = m[p.o] = m[p.o] || []; if (p.v) l.unshift(-1); else l.push(p.d); } return m; }   // the Paşa rides up front
 function carViews(seats, tn) {
   const out = []; if (!S || !LIVE.has(S.phase)) return out;
-  const tm = rt();
+  const tm = rt(), carrier = pasaCarrier(), team = isTeam();
   for (const id of S.order) {
     const c = carPos(id); if (!c) continue;
-    out.push({ id, x: c.x, y: c.y, a: c.a, vx: c.vx, vy: c.vy, col: colorOf(id), name: nameOf(id), heads: seats[id] || [], brake: c.brake, inv: (S.inv[id] || -1e9) > tm, mine: isLocalHuman(id) });
+    out.push({ id, x: c.x, y: c.y, a: c.a, vx: c.vx, vy: c.vy, spin: c.spin || 0, col: colorOf(id), name: nameOf(id), heads: seats[id] || [], brake: c.brake, inv: (S.inv[id] || -1e9) > tm,
+      mine: isLocalHuman(id), eff: effOf(id), vip: carrier === id, team: team ? teamOf(id) : -1 });
   }
   out.sort((a, b) => (a.mine ? 1 : 0) - (b.mine ? 1 : 0));
   return out;
 }
 // where a local driver should head next: the nearest stop for the people on board, a few tiles along the road
 function guideFor(v) {
-  if (!v.heads.length) return null;
+  const hs = v.heads.filter(d => d >= 0); if (!hs.length) return null;
   const n0 = nodeAt(v.x, v.y); if (n0 < 0) return null;
-  let bz = -1, bd = 1e9; for (const z of new Set(v.heads)) { const d = PD[n0 * NN + ZN[z]]; if (d < bd) { bd = d; bz = z; } }
+  let bz = -1, bd = 1e9; for (const z of new Set(hs)) { const d = PD[n0 * NN + ZN[z]]; if (d < bd) { bd = d; bz = z; } }
   if (bz < 0) return null;
   if (zoneAt(v.x, v.y) === bz) return { z: bz, here: true };
   let n = n0, px = ZR[bz].cx, py = ZR[bz].cy;
   for (let i = 0; i < 3 && n !== ZN[bz]; i++) { n = nextStep(n, ZN[bz]); if (n < 0) break; px = NX[n] * TS + TS / 2; py = NY[n] * TS + TS / 2; }
   return { z: bz, a: Math.atan2(py - v.y, px - v.x) };
 }
+
+/* ---------- dusk, night and rain ---------- */
+const darkCv = document.createElement('canvas'), dctx = darkCv.getContext('2d');
+const WIN = [];            // lit windows, filled in while the city is drawn
+let lampCv = null, flash = 0;
+const glowSpr = (() => { const g = document.createElement('canvas'); g.width = g.height = 64; const c = g.getContext('2d'), gr = c.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,214,140,1)'); gr.addColorStop(.35, 'rgba(255,190,110,.45)'); gr.addColorStop(1, 'rgba(255,170,90,0)'); c.fillStyle = gr; c.fillRect(0, 0, 64, 64); return g; })();
+function buildLamps() {    // where light falls at night, worked out once
+  lampCv = document.createElement('canvas'); lampCv.width = WW / 2; lampCv.height = WH / 2;
+  const c = lampCv.getContext('2d'); c.scale(.5, .5);
+  const glow = (x, y, r, a) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); };
+  for (const L of LAMPS) glow(L.x, L.y, 84, .82);
+  for (const r of ZR) glow(r.cx, r.cy, 74, .55);
+  LM.forEach((_, k) => { const r = LMR[k]; glow(r.cx, r.cy, Math.max(r.x1 - r.x0, r.y1 - r.y0) * .5, .32); });
+  c.fillStyle = 'rgba(0,0,0,.92)'; for (const w of WIN) c.fillRect(w[0] - .6, w[1] - .6, w[2] + 1.2, w[3] + 1.2);
+}
+function skyNow(tm) {      // how dark it is (0 day … 1 night) and how much sunset there is in the light
+  if (!S || !LIVE.has(S.phase) || S.set.sky === 0) return { n: 0, warm: 0 };
+  if (S.set.sky === 2) return { n: 1, warm: 0 };
+  const p = clamp(tm / (S.set.dur * 60000), 0, 1), q = clamp((p - .08) / .72, 0, 1);
+  return { n: q * q * (3 - 2 * q), warm: Math.sin(clamp(p / .8, 0, 1) * Math.PI) };
+}
+function drawSky(c, sky, tn, camX, camY, views, people) {
+  const k = DPR * Z;
+  if (sky.warm > .01) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(255,120,50,${.13 * sky.warm})`; c.fillRect(0, 0, cv.width, cv.height); c.restore(); }
+  const dark = .66 * sky.n; if (dark < .02) return;
+  if (!lampCv) buildLamps();
+  const w = Math.ceil(cv.width / 2), hh = Math.ceil(cv.height / 2);
+  if (darkCv.width !== w || darkCv.height !== hh) { darkCv.width = w; darkCv.height = hh; }
+  const d = dctx, kk = k / 2;
+  d.setTransform(1, 0, 0, 1, 0, 0); d.globalCompositeOperation = 'source-over'; d.clearRect(0, 0, w, hh);
+  d.fillStyle = `rgba(${Math.round(58 - 48 * sky.n)},${Math.round(32 - 16 * sky.n)},${Math.round(84 - 38 * sky.n)},${dark})`; d.fillRect(0, 0, w, hh);
+  d.globalCompositeOperation = 'destination-out';
+  d.setTransform(kk, 0, 0, kk, -camX * kk, -camY * kk);
+  const lamps = clamp((sky.n - .22) / .3, 0, 1);
+  if (lamps > 0) { d.globalAlpha = lamps; d.drawImage(lampCv, 0, 0, WW, WH); d.globalAlpha = 1; }
+  const cone = (x, y, a, len) => { const g = d.createRadialGradient(x, y, 6, x, y, len); g.addColorStop(0, 'rgba(0,0,0,.95)'); g.addColorStop(1, 'rgba(0,0,0,0)'); d.fillStyle = g; d.beginPath(); d.moveTo(x, y); d.arc(x, y, len, a - .42, a + .42); d.closePath(); d.fill(); };
+  const spot = (x, y, r, al) => { const g = d.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(0,0,0,${al})`); g.addColorStop(1, 'rgba(0,0,0,0)'); d.fillStyle = g; d.fillRect(x - r, y - r, r * 2, r * 2); };
+  for (const v of views) { cone(v.x + Math.cos(v.a) * 14, v.y + Math.sin(v.a) * 14, v.a, 115); spot(v.x, v.y, 30, .7); }
+  for (const n of npcs) if (n.on) { const L = n.k === 2 ? 30 : 15; cone(n.x + Math.cos(n.a) * L, n.y + Math.sin(n.a) * L, n.a, 90); }
+  for (const p of people) spot(p.x, p.y, 22, .6);
+  if (S) for (const q of S.pu) spot(q[2], q[3], 32, .9);
+  d.globalCompositeOperation = 'source-over';
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(darkCv, 0, 0, cv.width, cv.height); c.restore();
+  // a warm glow on top: lamp heads and headlights
+  c.globalCompositeOperation = 'lighter';
+  const x0 = camX - 60, y0 = camY - 60, x1 = camX + SW / Z + 60, y1 = camY + SH / Z + 60;
+  if (lamps > 0) { c.globalAlpha = .55 * lamps; for (const L of LAMPS) if (L.x > x0 && L.x < x1 && L.y > y0 && L.y < y1) c.drawImage(glowSpr, L.x - 22, L.y - 22, 44, 44); }
+  c.globalAlpha = .5 * sky.n;
+  for (const v of [...views, ...npcs.filter(n => n.on)]) {
+    const L = v.k === 2 ? 32 : v.id === 'npc' ? 17 : 19, hx = Math.cos(v.a), hy = Math.sin(v.a);
+    for (const s of [-6, 6]) c.drawImage(glowSpr, v.x + hx * L - hy * s - 9, v.y + hy * L + hx * s - 9, 18, 18);
+  }
+  c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+}
+function rainAmount(tm) { const e = evNow(); if (!e || e[0] !== 'yagmur') return 0; return clamp((tm - e[1]) / 2500, 0, 1) * clamp((e[2] - tm) / 2500, 0, 1); }
+function drawRainScreen(c, tn, amt) {
+  c.save(); c.setTransform(DPR, 0, 0, DPR, 0, 0);
+  c.fillStyle = `rgba(30,60,100,${.17 * amt})`; c.fillRect(0, 0, SW, SH);
+  const n = Math.round(Math.min(220, SW * SH / 6500) * amt);
+  c.strokeStyle = `rgba(210,225,255,${.5 * amt})`; c.lineWidth = 1.1; c.beginPath();
+  for (let i = 0; i < n; i++) { const sp = .55 + (i * 7919 % 100) / 260, x = ((i * 137.7 + tn * .1 * sp) % (SW + 80)) - 40, y = ((i * 263.1 + tn * sp) % (SH + 60)) - 30; c.moveTo(x, y); c.lineTo(x - 3.5, y + 13); }
+  c.stroke(); c.restore();
+}
+// confetti over the podium at the end
+function confetti(cols) {
+  if (!cols.length) cols = ['#ffd23f'];
+  for (let i = 0; i < 90; i++) conf.push({ x: Math.random() * 520, y: -10 - Math.random() * 160, vx: (Math.random() - .5) * 50, vy: 50 + Math.random() * 70, r: Math.random() * 6, vr: (Math.random() - .5) * 8,
+    col: Math.random() < .6 ? pick(cols) : pick(['#fff', '#ffd23f', '#ff6fc8', '#3a86ff']), w: 5 + Math.random() * 5, h: 3 + Math.random() * 3 });
+}
+
 const sayCooldown = new Map();
 function draw(tn, dt) {
   const c = ctx;
   c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#20283a'; c.fillRect(0, 0, cv.width, cv.height);
   const k = DPR * Z, sx = shake > 0 ? (Math.random() - .5) * 10 * shake : 0, sy = shake > 0 ? (Math.random() - .5) * 10 * shake : 0;
-  c.setTransform(k, 0, 0, k, (-cam.x + sx) * k, (-cam.y + sy) * k);
+  const camX = cam.x - sx, camY = cam.y - sy, toWorld = () => c.setTransform(k, 0, 0, k, -camX * k, -camY * k);
+  toWorld();
   c.drawImage(staticCv, 0, 0, WW, WH);
-  // the sea: glints and a little boat
+  // the sea: glints, a little boat, gulls
   c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1.4; c.beginPath();
   for (let i = 0; i < 36; i++) { const x = (i * 131 + tn * .012 * (1 + i % 3)) % (WW + 40) - 20, y = 772 + (i * 53) % 100; if (x > 990 && x < 1310 && y < 840) continue; c.moveTo(x, y); c.lineTo(x + 7, y); }
   c.stroke();
   const bx = ((tn * .018) % (WW + 300)) - 150; if (bx < 980 || bx > 1320) { c.save(); c.translate(bx, 858); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(-14, 0); c.lineTo(14, 0); c.lineTo(9, 6); c.lineTo(-10, 6); c.fill(); c.fillStyle = '#e8434f'; c.beginPath(); c.moveTo(0, -1); c.lineTo(0, -18); c.lineTo(11, -2); c.fill(); c.restore(); }
-  const seats = seatLists(), views = carViews(seats, tn), live = S && LIVE.has(S.phase);
+  drawGulls(c, tn);
+  const seats = seatLists(), views = carViews(seats, tn), live = S && LIVE.has(S.phase), tm = live ? rt() : 0, rainAmt = live ? rainAmount(tm) : 0;
+  if (rainAmt > 0) {
+    for (const p of PUDDLES) { c.globalAlpha = rainAmt; ell(c, p[0], p[1], p[2], p[3], 'rgba(110,150,200,.35)'); ell(c, p[0] - p[2] * .3, p[1] - p[3] * .3, p[2] * .4, p[3] * .3, 'rgba(230,240,255,.35)'); c.globalAlpha = 1; }
+    for (let i = 0; i < 3 * rainAmt; i++) addFx({ k: 'splash', x: camX + Math.random() * SW / Z, y: camY + Math.random() * SH / Z, dur: 420 });
+  }
+  updateSkids(views, tn, rainAmt);
+  c.drawImage(skidCv, 0, 0, WW, WH);
+  if (live) for (const o of S.oil) drawOil(c, o, tm);
   // stops that someone on this screen needs: pulse them
   const need = new Map();
-  for (const v of views) if (v.mine) for (const d of v.heads) { if (!need.has(d)) need.set(d, []); if (!need.get(d).includes(v.col)) need.get(d).push(v.col); }
+  for (const v of views) if (v.mine) for (const d of v.heads) { if (d < 0) continue; if (!need.has(d)) need.set(d, []); if (!need.get(d).includes(v.col)) need.get(d).push(v.col); }
   for (const [z, cols] of need) {
     const r = ZR[z], p = .5 + .5 * Math.sin(tn / 180);
     c.lineWidth = 4 + p * 2; c.strokeStyle = LM[z].col; c.globalAlpha = .55 + p * .45; c.strokeRect(r.x0 + 1, r.y0 + 1, r.x1 - r.x0 - 2, r.y1 - r.y0 - 2); c.globalAlpha = 1;
     const ay = r.y0 - 14 - p * 6; c.fillStyle = LM[z].col; c.beginPath(); c.moveTo(r.cx - 9, ay - 8); c.lineTo(r.cx + 9, ay - 8); c.lineTo(r.cx, ay + 4); c.closePath(); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke();
     cols.forEach((col, i) => ell(c, r.cx - (cols.length - 1) * 6 + i * 12, ay - 18, 4.5, 4.5, col, '#fff', 1.5));
   }
+  updateBirds(dt, tn, [...views, ...npcs.filter(n => n.on)]);
+  for (const b of birds) if (!b.fly) drawBird(c, b, tn);
   // people
+  const tags = [];
   if (live) {
-    const tm = rt(), kk = 1 - Math.exp(-dt * 12);
+    const kk = 1 - Math.exp(-dt * 12);
     for (const p of S.pax) {
       if (p.st === 1) continue;
       let v = pview.get(p.id);
@@ -1547,16 +2146,18 @@ function draw(tn, dt) {
       } else { const ox = v.x, oy = v.y; v.x += (p.x - v.x) * kk; v.y += (p.y - v.y) * kk; v.mv = Math.hypot(v.x - ox, v.y - oy) > .15; x = v.x; y = v.y; }
       const ph = p.id * 1.7, sc = clamp((tn - v.born) / 250, 0, 1);
       c.save(); c.translate(x, y - lift); c.scale(sc, sc);
+      const fig = p.v ? drawPasha : drawPerson;
+      if (p.v && p.st === 0) { const q = .5 + .5 * Math.sin(tn / 180); c.globalAlpha = .5 + .4 * q; ell(c, 0, 4, 15 + q * 3, 7 + q, null, '#ffd23f', 2.6); c.globalAlpha = 1; }
       if (p.st === 2 && tm - p.t < DAZE) {
-        drawPerson(c, 0, 0, p.sh, 2, tn, ph);
+        fig(c, 0, 0, p.sh, 2, tn, ph);
         c.fillStyle = '#ffd23f'; for (let i = 0; i < 3; i++) { const a = tn / 160 + i * 2.1; star(c, 6 + Math.cos(a) * 8, -6 + Math.sin(a) * 3, 2.6); }
       } else {
         if (p.st === 2) { const q = .5 + .5 * Math.sin(tn / 120 + ph); c.strokeStyle = `rgba(255,210,63,${.5 + q * .5})`; c.lineWidth = 2; c.beginPath(); c.ellipse(0, 3, 11 + q * 3, 5.5 + q * 1.5, 0, 0, Math.PI * 2); c.stroke(); }
-        drawPerson(c, 0, 0, p.sh, v.mv ? 1 : p.st === 2 ? 3 : 0, tn, ph);
+        if (p.v) drawPasha(c, 0, 0, v.mv ? 1 : p.st === 2 ? 3 : 0, tn, ph); else drawPerson(c, 0, 0, p.sh, v.mv ? 1 : p.st === 2 ? 3 : 0, tn, ph);
         if (p.st === 2 && tm - p.t < SULK) { c.font = `9px ${EMO}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('💢', 7, -15); }
       }
-      destTag(c, 0, -26, p.d);
       c.restore();
+      tags.push({ x, y: y - lift - (p.v ? 30 : 26) * sc, d: p.d, sc, v: !!p.v, px: x, py: y });
     }
     for (const id of [...pview.keys()]) if (!S.pax.some(p => p.id === id && p.st !== 1)) pview.delete(id);
   }
@@ -1565,8 +2166,17 @@ function draw(tn, dt) {
     if (q >= 1) { ghosts.splice(i, 1); continue; } if (q < 0) continue;
     c.globalAlpha = 1 - q; drawPerson(c, g.x + g.vx * q, g.y + g.vy * q, g.sh, g.walk ? 1 : 3, tn, i); c.globalAlpha = 1;
   }
-  // cars
+  // traffic and dolmuşes
+  for (const n of npcs) if (n.on) drawNpc(c, n);
   for (const v of views) drawCar(c, v, tn);
+  // night falls over everything on the ground; signs and labels stay readable on top of it
+  drawSky(c, skyNow(tm), tn, camX, camY, views, tags.map(q => ({ x: q.px, y: q.py })));
+  if (rainAmt > 0) drawRainScreen(c, tn, rainAmt);
+  if (flash > 0) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(235,240,255,${flash * .55})`; c.fillRect(0, 0, cv.width, cv.height); c.restore(); flash = Math.max(0, flash - dt * 2.2); }
+  toWorld();
+  if (live) for (const q of S.pu) drawPu(c, q, tn);
+  const gold = evOn('mesai');
+  for (const q of tags) destTag(c, q.x, q.y, q.d, q.sc, q.v, gold);
   for (const v of views) {
     if (v.mine && live && S.phase === 'play') {
       const gd = guideFor(v);
@@ -1587,35 +2197,42 @@ function draw(tn, dt) {
     if (tn - b.t0 > b.dur) { bubbles.delete(v.id); continue; }
     bubble(c, v.x, v.y - 38, b.txt);
   }
+  for (const n of npcs) if (n.on && n.say && tn - n.say.t0 < 1300) bubble(c, n.x, n.y - 24, n.say.txt);
   // effects
   for (let i = fx.length - 1; i >= 0; i--) {
     const f = fx[i], q = (tn - f.t0) / f.dur;
     if (q >= 1) { fx.splice(i, 1); continue; }
+    if (q < 0) continue;
     if (f.k === 'ring') { c.strokeStyle = f.col; c.globalAlpha = 1 - q; c.lineWidth = 3; for (const o of [0, .3]) { const r = 14 + (q + o) * 60; c.beginPath(); c.arc(f.x, f.y, r, 0, Math.PI * 2); c.stroke(); } c.globalAlpha = 1; }
-    else if (f.k === 'txt') { c.font = `700 ${18}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalAlpha = q > .7 ? (1 - q) / .3 : 1; c.lineWidth = 4; c.strokeStyle = OUT; const y = f.y - q * 34; c.strokeText(f.txt, f.x, y); c.fillStyle = f.col; c.fillText(f.txt, f.x, y); c.globalAlpha = 1; }
+    else if (f.k === 'txt') { c.font = `700 ${f.sz || 18}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalAlpha = q > .7 ? (1 - q) / .3 : 1; c.lineWidth = 4; c.strokeStyle = OUT; const y = f.y - q * 34; c.strokeText(f.txt, f.x, y); c.fillStyle = f.col; c.fillText(f.txt, f.x, y); c.globalAlpha = 1; }
     else if (f.k === 'coin') { const s = q * f.dur / 1000, x = f.x + f.vx * s, y = f.y + f.vy * s + 260 * s * s; c.globalAlpha = 1 - q; ell(c, x, y, 3.6, 3.6, '#ffd23f', '#b98400', 1.2); c.globalAlpha = 1; }
-    else if (f.k === 'dust') { const s = q * f.dur / 1000; c.globalAlpha = .5 * (1 - q); ell(c, f.x + f.vx * s, f.y + f.vy * s, 4 + q * 7, 4 + q * 7, '#e9e2d4'); c.globalAlpha = 1; }
+    else if (f.k === 'dust') { const s = q * f.dur / 1000; c.globalAlpha = .5 * (1 - q); ell(c, f.x + f.vx * s, f.y + f.vy * s, 4 + q * 7, 4 + q * 7, f.col || '#e9e2d4'); c.globalAlpha = 1; }
+    else if (f.k === 'splash') { c.strokeStyle = `rgba(215,230,255,${.75 * (1 - q)})`; c.lineWidth = 1; c.beginPath(); c.ellipse(f.x, f.y, 1.5 + q * 6, (1.5 + q * 6) * .5, 0, 0, Math.PI * 2); c.stroke(); }
+    else if (f.k === 'conf') { const s = q * f.dur / 1000; c.save(); c.translate(f.x + f.vx * s, f.y + f.vy * s + 110 * s * s); c.rotate(s * 9 + i); c.globalAlpha = 1 - q * q; c.fillStyle = f.col; c.fillRect(-3, -1.6, 6, 3.2); c.restore(); c.globalAlpha = 1; }
     else if (f.k === 'bang') {
       c.save(); c.translate(f.x, f.y); c.scale(.6 + q * .8, .6 + q * .8); c.globalAlpha = 1 - q;
       c.fillStyle = '#ffd23f'; star(c, 0, 0, 22); c.fillStyle = '#ff7a3d'; star(c, 0, 0, 13);
       c.font = `700 11px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = OUT; c.fillText(LANG === 'tr' ? 'GÜM!' : 'BAM!', 0, 1); c.restore(); c.globalAlpha = 1;
     }
   }
-  // off-screen stops for a lone driver with a following camera
+  for (const b of birds) if (b.fly) drawBird(c, b, tn);
+  // off-screen pointers for a lone driver with a following camera: their stops, and the Paşa
   c.setTransform(DPR, 0, 0, DPR, 0, 0);
   if (follow && live && S.phase === 'play') {
     const v = views.find(x => x.mine);
-    if (v) for (const z of new Set(v.heads)) {
-      const r = ZR[z], px = (r.cx - cam.x) * Z, py = (r.cy - cam.y) * Z;
-      if (px > 0 && py > 0 && px < SW && py < SH) continue;
+    const pointAt = (wx, wy, col, icon) => {
+      const px = (wx - cam.x) * Z, py = (wy - cam.y) * Z;
+      if (px > 0 && py > 0 && px < SW && py < SH) return;
       const cx = SW / 2, cy = SH / 2, a = Math.atan2(py - cy, px - cx), m = 34;
       const s = Math.min(Math.abs((SW / 2 - m) / (Math.cos(a) || 1e-6)), Math.abs((SH / 2 - m) / (Math.sin(a) || 1e-6)));
-      const ex = cx + Math.cos(a) * s, ey = cy + Math.sin(a) * s;
-      c.save(); c.translate(ex, ey);
-      c.save(); c.rotate(a); c.fillStyle = LM[z].col; c.beginPath(); c.moveTo(28, 0); c.lineTo(14, -9); c.lineTo(14, 9); c.closePath(); c.fill(); c.restore();
-      ell(c, 0, 0, 16, 16, LM[z].col, '#fff', 2.5); c.font = `16px ${EMO}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(LM[z].icon, 0, 1);
+      c.save(); c.translate(cx + Math.cos(a) * s, cy + Math.sin(a) * s);
+      c.save(); c.rotate(a); c.fillStyle = col; c.beginPath(); c.moveTo(28, 0); c.lineTo(14, -9); c.lineTo(14, 9); c.closePath(); c.fill(); c.restore();
+      ell(c, 0, 0, 16, 16, col, '#fff', 2.5); c.font = `16px ${EMO}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(icon, 0, 1);
       c.restore();
-    }
+    };
+    if (v) for (const z of new Set(v.heads)) if (z >= 0) pointAt(ZR[z].cx, ZR[z].cy, LM[z].col, LM[z].icon);
+    const P = isPasa() && pasaPax();
+    if (P && !(v && v.vip)) { const cc = P.st === 1 ? carPos(P.o) : P; if (cc) pointAt(cc.x, cc.y, PASA_COL, '🎩'); }
   }
 }
 
@@ -1626,25 +2243,36 @@ let hudSig = '', playStartAt = 0, last10 = false, lastCount = -1;
 function renderHUD() {
   if (screen !== 'game' || !S) return;
   const seats = seatLists(), left = S.phase === 'count' ? S.set.dur * 60000 : S.phase === 'play' ? S._dl - now() : 0;
-  const rows = standings();
+  const rows = standings(), team = isTeam(), carrier = pasaCarrier();
   const mine = localCars(), one = mine.length === 1 ? mine[0] : null;
   const showHint = S.phase === 'count' || (S.phase === 'play' && now() - playStartAt < 9000);
   const hint = !mine.length ? t('watching') : showHint ? (mine.length > 1 ? t('hint_multi') : touchUsed ? t('hint_touch') : t('hint_kb')) : '';
-  const sig = JSON.stringify([fmtTime(left), left < 10000 && S.phase === 'play', rows.map(r => [r.id, r.m, (seats[r.id] || []).join('')]), one && (seats[one] || []).join(''), hint, touchUsed, LANG]);
+  const ev = evNow(), evTxt = ev ? `${t('ev')[ev[0]][0]} ${t('ev')[ev[0]][3]} · ${Math.max(0, Math.ceil((ev[2] - rt()) / 1000))}` : '';
+  const ef = one ? effOf(one) : null, efLeft = ef ? Math.ceil((S.eff[one][1] - rt()) / 1000) : 0;
+  const sig = JSON.stringify([fmtTime(left), left < 10000 && S.phase === 'play', rows.map(r => [r.id, r.m, (seats[r.id] || []).join('')]), one && (seats[one] || []).join(''), hint, touchUsed, LANG, evTxt, ef, efLeft, carrier, team]);
   if (sig === hudSig) return; hudSig = sig;
   $('#timeTxt').textContent = fmtTime(left);
   $('#timePill').classList.toggle('hot', left < 10000 && S.phase === 'play');
-  $('#board').replaceChildren(...rows.map((r, i) => h('div', { class: 'brow' + (one === r.id ? ' me' : '') },
-    h('span', { class: 'dot', style: `background:${colorOf(r.id)}` }), h('span', { class: 'nm' }, (i === 0 && r.m > 0 ? '👑 ' : '') + nameOf(r.id)),
-    h('span', { class: 'st' }, Array.from({ length: SEATS }, (_, k) => { const d = (seats[r.id] || [])[k]; return h('i', { style: d != null ? `background:${LM[d].col}` : '' }); })),
-    h('span', { class: 'mn' }, '₺' + r.m))));
+  const ep = $('#evPill'); ep.hidden = !ev; if (ev) { ep.textContent = evTxt; ep.className = 'pill ' + ev[0]; }
+  const rowEl = (r, crown, cls) => h('div', { class: 'brow' + (one === r.id ? ' me' : '') + (cls ? ' ' + cls : '') },
+    h('span', { class: 'dot', style: `background:${colorOf(r.id)}` }), h('span', { class: 'nm' }, (crown ? '👑 ' : '') + (carrier === r.id ? '🎩 ' : '') + nameOf(r.id)),
+    h('span', { class: 'st' }, Array.from({ length: SEATS }, (_, k) => { const d = (seats[r.id] || [])[k]; return h('i', { style: d != null ? `background:${paxCol(d)}` : '' }); })),
+    h('span', { class: 'mn' }, '₺' + r.m));
+  if (team) {
+    const tt = teamTotals(), lead = tt[0] === tt[1] ? -1 : tt[0] > tt[1] ? 0 : 1, kids = [];
+    for (const k of [0, 1]) {
+      kids.push(h('div', { class: 'brow th t' + k }, h('span', { class: 'nm' }, (lead === k ? '👑 ' : '') + t('teams')[k]), h('span', { class: 'mn' }, '₺' + tt[k])));
+      for (const r of rows) if (teamOf(r.id) === k) kids.push(rowEl(r, false, 'sub'));
+    }
+    $('#board').replaceChildren(...kids);
+  } else $('#board').replaceChildren(...rows.map((r, i) => rowEl(r, i === 0 && r.m > 0)));
   const bar = $('#seatBar');
   bar.hidden = !one;
   if (one) {
     const list = seats[one] || [];
     bar.classList.toggle('full', list.length >= SEATS);
-    bar.replaceChildren(...Array.from({ length: SEATS }, (_, k) => { const d = list[k]; return h('i', { class: d != null ? 'on' : '', style: d != null ? `background:${LM[d].col}` : '' }, d != null ? LM[d].icon : ''); }),
-      h('span', {}, t('seats', list.length, SEATS)));
+    bar.replaceChildren(...Array.from({ length: SEATS }, (_, k) => { const d = list[k]; return h('i', { class: d != null ? 'on' : '', style: d != null ? `background:${paxCol(d)}` : '' }, d != null ? (d < 0 ? '🎩' : LM[d].icon) : ''); }),
+      h('span', {}, t('seats', list.length, SEATS)), ...(ef ? [h('span', { class: 'eff' }, `${t('pu')[PU_K.indexOf(ef)][0]} ${efLeft}`)] : []));
   }
   $('#hintTxt').textContent = hint;
   $('#actions').hidden = !(touchUsed && mine.length >= 1);
@@ -1724,20 +2352,28 @@ function renderLobby() {
   const local = mode === 'local', hs = humans().slice(0, MAX_CARS), isHost = amHost();
   $('#lobTitle').textContent = local ? t('local_title') : t('online', roomCode);
   $('#lobCodeBox').hidden = local; $('#lobCode').textContent = roomCode;
-  const set = S ? S.set : { bots: 0, dur: 3 };
-  const maxB = MAX_CARS - hs.length, nb = clamp(set.bots, 0, maxB), total = hs.length + nb, names = assignNames(hs, nb);
+  const set = S ? S.set : { bots: 0, dur: 3, mode: 'classic', city: 1, sky: 1, tm: 0 }, md = set.mode, team = md === 'team';
+  const maxB = MAX_CARS - hs.length, nb = team ? maxB : clamp(set.bots, 0, maxB), total = hs.length + nb, names = assignNames(hs, nb, team ? set.tm : -1);
   $('#pcount').textContent = `${total}/${MAX_CARS}`;
+  const teamTag = id => team ? h('span', { class: 'tag tm t' + names[id].t }, t('teams')[names[id].t]) : null;
   const items = hs.map((p, i) => local
-    ? h('li', {}, h('button', { class: 'dot', type: 'button', style: `background:${names[p.id].c}`, 'aria-label': 'renk', onclick: () => cycleColor(i) }), h('span', {}, p.n),
+    ? h('li', {}, h('button', { class: 'dot', type: 'button', style: `background:${names[p.id].c}`, 'aria-label': 'renk', disabled: team, onclick: () => cycleColor(i) }), h('span', {}, p.n), teamTag(p.id),
       h('span', { class: 'ctl' }, ctlLabel(i)), i > 0 ? h('button', { class: 'xbtn', type: 'button', 'aria-label': '✕', onclick: () => removeLocal(i) }, '✕') : null)
-    : h('li', {}, h('span', { class: 'dot', style: `background:${names[p.id].c}` }), p.n,
+    : h('li', {}, h('span', { class: 'dot', style: `background:${names[p.id].c}` }), p.n, teamTag(p.id),
       p.id === myPeer ? h('span', { class: 'tag me' }, t('you')) : null, p.id === hostId() ? h('span', { class: 'tag' }, t('host')) : null));
-  for (let i = 0; i < nb; i++) items.push(h('li', {}, h('span', { class: 'dot', style: `background:${names['bot' + (i + 1)].c}` }), BOT_NAMES[i], h('span', { class: 'tag bot' }, t('bot'))));
+  for (let i = 0; i < nb; i++) items.push(h('li', {}, h('span', { class: 'dot', style: `background:${names['bot' + (i + 1)].c}` }), BOT_NAMES[i], teamTag('bot' + (i + 1)), h('span', { class: 'tag bot' }, t('bot'))));
   $('#lobPlayers').replaceChildren(...items);
   $('#addLocal').hidden = !local || hs.length >= MAX_CARS;
   $('#padNote').hidden = !local;
-  $('#segBots').replaceChildren(...[0, 1, 2, 3].map(v => h('button', { type: 'button', 'aria-pressed': String(nb === v), disabled: !isHost || v > maxB, onclick: () => setSetting('bots', v) }, String(v))));
+  $('#modeCards').replaceChildren(...MODES.map(k => { const M = t('modes')[k]; return h('button', { class: 'mode', type: 'button', 'aria-pressed': String(md === k), disabled: !isHost, onclick: () => setSetting('mode', k) }, h('i', {}, M[0]), M[1]); }));
+  $('#modeNote').textContent = t('modes')[md][2];
+  $('#segBots').replaceChildren(...(team ? [h('button', { type: 'button', 'aria-pressed': 'true', disabled: true }, t('auto', nb))]
+    : [0, 1, 2, 3].map(v => h('button', { type: 'button', 'aria-pressed': String(nb === v), disabled: !isHost || v > maxB, onclick: () => setSetting('bots', v) }, String(v)))));
+  $('#setTeam').hidden = !team;
+  $('#segTeam').replaceChildren(...[0, 1].map(v => h('button', { type: 'button', 'aria-pressed': String(set.tm === v), disabled: !isHost, onclick: () => setSetting('tm', v) }, t('team_opt')[v])));
   $('#segDur').replaceChildren(...[2, 3, 5].map(v => h('button', { type: 'button', 'aria-pressed': String(set.dur === v), disabled: !isHost, onclick: () => setSetting('dur', v) }, t('min', v))));
+  $('#segCity').replaceChildren(...[0, 1, 2].map(v => h('button', { type: 'button', 'aria-pressed': String(set.city === v), disabled: !isHost, title: t('city_note')[v], onclick: () => setSetting('city', v) }, t('city')[v])));
+  $('#segSky').replaceChildren(...[0, 1, 2].map(v => h('button', { type: 'button', 'aria-pressed': String(set.sky === v), disabled: !isHost, onclick: () => setSetting('sky', v) }, t('sky')[v])));
   $('#lobNote').textContent = total < 2 ? t('need_two') : isHost ? t('host_note') : t('waiting_host', nameOf(hostId()));
   $('#lobStart').hidden = !isHost; $('#lobStart').disabled = total < 2 || !S;
   $('#lobLeave').textContent = local ? t('back') : t('leave');
@@ -1760,29 +2396,76 @@ function cycleColor(i) {
 }
 
 /* ---------- game over ---------- */
-function standings() { return S ? S.order.map(id => ({ id, m: S.money[id] | 0, s: S.stats[id] || [0, 0, 0, 0] })).sort((a, b) => b.m - a.m || b.s[0] - a.s[0]) : []; }
+function standings() { return S ? S.order.map(id => ({ id, m: S.money[id] | 0, s: S.stats[id] || [0, 0, 0, 0, 0, 0, 0] })).sort((a, b) => b.m - a.m || b.s[0] - a.s[0]) : []; }
+function winnerIds() {
+  const st = standings(); if (!st.length) return [];
+  if (isTeam()) { const tt = teamTotals(); if (tt[0] === tt[1]) return []; const w = tt[0] > tt[1] ? 0 : 1; return st.filter(x => teamOf(x.id) === w).map(x => x.id); }
+  return st.length > 1 && st[1].m === st[0].m ? [] : [st[0].id];
+}
+function iWon() { const mine = localCars(), w = winnerIds(); return mine.length > 0 && mine.every(id => w.includes(id)); }
 function renderOver() {
-  const st = standings(), top = st[0];
-  const tie = st.length > 1 && st[1].m === top.m;
+  const st = standings(), top = st[0], team = isTeam(), pasa = isPasa(), wins = winnerIds();
   const mine = localCars();
-  const title = !top ? t('over') : tie ? t('tie') : (mine.length === 1 && top.id === mine[0]) ? t('you_win') : t('wins', nameOf(top.id));
+  let title;
+  if (!top) title = t('over');
+  else if (!wins.length) title = t('tie');
+  else if (team) { const w = teamOf(wins[0]); title = mine.length && mine.every(id => teamOf(id) === w) ? t('you_team_win') : t('wins', t('teams')[w]); }
+  else title = mine.length === 1 && top.id === mine[0] ? t('you_win') : t('wins', nameOf(top.id));
   const medal = ['🥇', '🥈', '🥉', '4.'];
   const best = k => { const s = st.slice().sort((a, b) => b.s[k] - a.s[k])[0]; return s && s.s[k] > 0 && st.filter(x => x.s[k] === s.s[k]).length === 1 ? s : null; };
   const aw = [];
   const steal = best(1); if (steal) aw.push(`🫳 ${t('aw_steal')}: ${nameOf(steal.id)} (${steal.s[1]})`);
   const ram = best(3); if (ram) aw.push(`💥 ${t('aw_ram')}: ${nameOf(ram.id)} (${ram.s[3]})`);
+  if (pasa) { const pb = best(4); if (pb) aw.push(`🎩 ${t('aw_pasa')}: ${nameOf(pb.id)} (${pb.s[4]}s)`); }
+  const oil = best(6); if (oil) aw.push(`🫒 ${t('aw_oil')}: ${nameOf(oil.id)} (${oil.s[6]})`);
   const safe = st.filter(x => x.s[2] === 0 && x.s[0] > 0)[0]; if (safe) aw.push(`🧘 ${t('aw_safe')}: ${nameOf(safe.id)}`);
   const btns = [];
   if (amHost()) { btns.push(h('button', { class: 'btn', type: 'button', onclick: () => { SFX.click(); hostStart(); } }, t('again'))); btns.push(h('button', { class: 'btn ghost', type: 'button', onclick: () => { SFX.click(); backToLobby(); } }, t('to_lobby'))); }
   btns.push(h('button', { class: 'btn ghost', type: 'button', onclick: () => leaveRoom() }, t('main_menu')));
+  podiumCv = h('canvas', { class: 'podium', width: 520, height: 190 });
+  const rows = [];
+  if (team) {
+    const tt = teamTotals();
+    [0, 1].sort((a, b) => tt[b] - tt[a]).forEach(k => rows.push(h('li', { class: 'teamhead t' + k }, h('span', { class: 'medal' }, wins.length && teamOf(wins[0]) === k ? '🏆' : ''), h('span', {}, t('teams')[k]), h('span', { class: 'tot' }, '₺' + tt[k]))));
+  }
+  st.forEach((s, i) => rows.push(h('li', { class: (mine.length === 1 && s.id === mine[0] ? 'me' : '') + (!team && i === 0 && wins.length ? ' first' : '') },
+    h('span', { class: 'medal' }, team ? '' : medal[i] || ''), h('span', { class: 'dot', style: `background:${colorOf(s.id)}` }),
+    h('span', { class: 'who' }, h('span', {}, nameOf(s.id)), h('small', {}, t('stat', s.s[0], s.s[1], s.s[2]) + (pasa && s.s[4] ? t('stat_pasa', s.s[4]) : ''))), h('span', { class: 'tot' }, '₺' + s.m))));
   $('#overCard').replaceChildren(...[
-    h('h3', {}, t('over')), h('h2', {}, '🏆 ' + title),
-    h('ul', { class: 'res' }, st.map((s, i) => h('li', { class: (mine.length === 1 && s.id === mine[0] ? 'me' : '') + (i === 0 && !tie ? ' first' : '') },
-      h('span', { class: 'medal' }, medal[i] || ''), h('span', { class: 'dot', style: `background:${colorOf(s.id)}` }),
-      h('span', { class: 'who' }, h('span', {}, nameOf(s.id)), h('small', {}, t('stat', s.s[0], s.s[1], s.s[2]))), h('span', { class: 'tot' }, '₺' + s.m)))),
+    h('h3', {}, t('over')), h('h2', {}, '🏆 ' + title), podiumCv,
+    h('ul', { class: 'res' }, rows),
     aw.length ? h('div', { class: 'awards' }, aw.map(a => h('span', {}, a))) : null,
     amHost() ? null : h('p', { class: 'note' }, t('wait_again', nameOf(hostId()))),
     h('div', { class: btns.length === 3 ? 'menubtns' : btns.length > 1 ? 'row2' : 'settings' }, btns)].filter(Boolean));
+  drawPodium(now());
+}
+// the podium: the winners' dolmuşes on the steps, bouncing, with confetti coming down
+let podiumCv = null, podT = 0;
+function drawPodium(tn) {
+  const el = podiumCv; if (!el || !el.isConnected || !S) return;
+  const c = el.getContext('2d'), W = el.width, Hh = el.height, dt = Math.min(.05, Math.max(0, (tn - podT) / 1000)); podT = tn;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, Hh);
+  const st = standings();
+  let groups;
+  if (isTeam()) { const tt = teamTotals(), w = tt[1] > tt[0] ? 1 : 0; groups = [st.filter(x => teamOf(x.id) === w), st.filter(x => teamOf(x.id) !== w)]; }
+  else groups = st.slice(0, 3).map(x => [x]);
+  const steps = [{ x: W / 2, h: 70, col: '#ffd23f', n: '1' }, { x: W / 2 - 165, h: 48, col: '#d9dee6', n: '2' }, { x: W / 2 + 165, h: 32, col: '#e8b07a', n: '3' }];
+  groups.forEach((g, i) => {
+    const s = steps[i]; if (!s || !g.length) return;
+    const top = Hh - s.h, w = g.length > 1 ? 150 : 118;
+    rr(c, s.x - w / 2, top, w, s.h + 10, 10, s.col, OUT, 2);
+    c.fillStyle = 'rgba(29,33,48,.5)'; c.font = `700 22px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s.n, s.x, top + Math.min(s.h, 40) / 2 + 3);
+    g.forEach((p, j) => {
+      const x = s.x + (j - (g.length - 1) / 2) * 58, y = top - 30 - (i === 0 ? Math.abs(Math.sin(tn / 260 + j * 1.3)) * 7 : 0);
+      c.save(); c.translate(x, y); c.scale(1.45, 1.45); drawCar(c, { x: 0, y: 0, a: -Math.PI / 2, col: colorOf(p.id), heads: [0, 2, 4, 1], brake: false, inv: false }, tn); c.restore();
+      c.font = `700 13px ${FONT}`; c.fillStyle = OUT; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(nameOf(p.id), x, y - 39);
+    });
+  });
+  for (let i = conf.length - 1; i >= 0; i--) {
+    const p = conf[i]; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.vx += Math.sin(p.y / 30) * 30 * dt;
+    if (p.y > Hh + 10) { conf.splice(i, 1); continue; }
+    c.save(); c.translate(p.x, p.y); c.rotate(p.r); const k = Math.abs(Math.cos(p.r * 1.3)); c.fillStyle = p.col; c.fillRect(-p.w / 2, -p.h * k / 2, p.w, p.h * k + .6); c.restore();
+  }
 }
 
 /* ---------- menu ---------- */
@@ -1912,20 +2595,24 @@ function sendPres() {
   if (sig === lastPresSig) return;
   lastPresSig = sig; lastPresAt = now(); setPres(patch);
 }
-function frame() {
+function frame() { tickFrame(); requestAnimationFrame(frame); }
+function tickFrame() {
   const tn = now(), dt = Math.min(.05, (tn - lastT) / 1000); lastT = tn;
   try {
     pollPads();
     if (S && !amHost()) for (const id of [...cars.keys()]) if (isBot(id)) cars.delete(id);
     updateRemotes(dt);
+    updateNpcs();
     simulate(dt);
     tickHost(dt);
     sendPres();
     updateCam(dt, tn);
     draw(tn, dt);
     renderHUD(); countdown(); timeCues();
+    const mine = localCars(), mc = mine.length === 1 && S && S.phase === 'play' && screen === 'game' && !paused ? cars.get(mine[0]) : null;
+    engineSound(mc ? clamp(Math.hypot(mc.vx, mc.vy) / MAXV, 0, 1.3) : -1);
+    if (screen === 'over') drawPodium(tn);
   } catch (err) { console.error(err); }
-  requestAnimationFrame(frame);
 }
 
 /* ---------- hooks for tests and the arcade thumbnail ---------- */
@@ -1933,8 +2620,17 @@ window.DolmusKapmaca = {
   info: () => ({ screen, mode, phase: S && S.phase, host: amHost(), me: myPeer, follow, Z: +Z.toFixed(3),
     cars: S ? S.order.map(id => { const c = carPos(id); return { id, name: nameOf(id), x: c && Math.round(c.x), y: c && Math.round(c.y), a: c && +c.a.toFixed(2), v: c && Math.round(Math.hypot(c.vx, c.vy)), seats: S.pax.filter(p => p.st === 1 && p.o === id).length, money: S.money[id] | 0, stats: S.stats[id] }; }) : [],
     pax: S ? { wait: S.pax.filter(p => p.st === 0).length, ride: S.pax.filter(p => p.st === 1).length, spill: S.pax.filter(p => p.st === 2).length } : null,
-    left: S ? Math.round((S._dl || 0) - now()) : 0, ents: ents.size, simCars: cars.size, nodes: NN, spots: SPOTS.length }),
-  pax: () => S ? S.pax.map(p => ({ id: p.id, st: p.st, x: Math.round(p.x), y: p.y | 0, d: LM[p.d].k, f: p.f, o: p.o })) : [],
+    left: S ? Math.round((S._dl || 0) - now()) : 0, ents: ents.size, simCars: cars.size, nodes: NN, spots: SPOTS.length,
+    set: S && S.set, pu: S ? S.pu.length : 0, oil: S ? S.oil.length : 0, ev: S && S.ev, eff: S && S.eff, carrier: pasaCarrier(), teams: isTeam() ? teamTotals() : null,
+    npcs: npcs.filter(n => n.on).length, lamps: LAMPS.length, log: S ? S.log.slice(-4) : [] }),
+  pax: () => S ? S.pax.map(p => ({ id: p.id, st: p.st, x: Math.round(p.x), y: p.y | 0, d: LM[p.d].k, f: p.f, o: p.o, v: p.v })) : [],
+  set: (k, v) => setSetting(k, v),
+  // run the game for ms of game time right now, frame by frame (for tests in a page that isn't being drawn)
+  advance: (ms, step = 1000 / 60) => { for (let i = 0, n = Math.round(ms / step); i < n; i++) { warp += step; tickFrame(); } },
+  traffic: () => npcs.filter(n => n.on).map(n => ({ i: n.i, k: n.k, x: Math.round(n.x), y: Math.round(n.y), a: +n.a.toFixed(2) })),
+  box: (k, x, y) => { if (typeof k === 'string') k = PU_K.indexOf(k); if (amHost() && S && k >= 0 && k < PU_K.length) { S.pu.push([S.pid++, k, x, y]); pushState(); } },
+  event: k => { if (amHost() && S && H) { H.nextEv = 0; H.lastEv = ''; S.ev = null; const e = EVS.indexOf(k); if (e >= 0) { const tm = rt(); S.ev = [k, Math.round(tm), Math.round(tm + EV_MS[k])]; if (k === 'mac') crowd(2, 8, tm); if (k === 'vapur') crowd(5, 7, tm); pushState(); } } },
+  sky: (v, f) => { if (S) { S.set.sky = v; if (f != null) S._st = now() - f * S.set.dur * 60000; } },
   skip: () => { if (amHost() && S) S._dl = now(); },
   tp: (x, y, a) => { const c = cars.get(myPeer); if (c) { c.x = x; c.y = y; if (a != null) c.a = a; c.vx = c.vy = 0; } },
   drive: (x, y, ms = 1000, id = myPeer) => { testInput = { id, x, y, m: Math.min(1, Math.hypot(x, y)), horn: false, until: now() + ms }; },
