@@ -160,6 +160,25 @@ button.pill{border:0;cursor:pointer;pointer-events:auto;font-size:18px;padding:5
 .pips i{width:16px;height:6px;border-radius:3px;background:#d6e1d0}
 .pips i.on{background:var(--green)}
 .sc-card .btn{min-width:72px}
+.sc-card.hot{box-shadow:inset 0 0 0 2px #ff4d5e}
+.deal{display:inline-block;background:#ff4d5e;color:#fff;border-radius:7px;padding:1px 6px;font-size:11px;font-weight:700;margin-left:6px;vertical-align:2px}
+.tg{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tg>span{font-size:13px;color:var(--muted);font-weight:600}
+.tg button{border:0;border-radius:999px;padding:5px 11px;background:#eef3ea;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.tg button .dot{width:12px;height:12px}
+.tg button[aria-pressed="true"]{background:var(--gold);color:#3b2a00;box-shadow:0 2px 0 var(--gold-d)}
+.tg button:disabled{opacity:.5;cursor:default}
+.tg button.stake{background:#ffd54a;box-shadow:0 2px 0 var(--gold-d);padding:6px 14px}
+.betbox{background:#fff7e6;border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.betbox small{color:var(--muted);font-size:12.5px}
+.earn .neg{color:#c2412c}
+.earn .plus{color:#1f8a46}
+.item.passive:disabled{opacity:.85}
+.awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px}
+.aw{display:grid;grid-template-columns:30px 1fr;gap:2px 8px;align-items:center;background:#f3ecfa;border-radius:14px;padding:8px 10px}
+.aw .ic{grid-row:span 2;font-size:24px;text-align:center}
+.aw b{font-size:14px}
+.aw small{color:var(--muted);font-size:12.5px}
 .readybar{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:-22px;margin:0 -22px -22px;padding:12px 22px 22px;
   background:linear-gradient(#fffdf600,var(--card) 14px);border-radius:0 0 26px 26px}
 
@@ -331,16 +350,31 @@ const TX = {
     hole_done: i => `${i}. delik bitti`, standings: 'Genel sıralama', results: 'Bu delik', not_finished: 'bitiremedi',
     upgrades: 'Geliştirmeler', items: 'Eşyalar', sabotage: 'Sabotaj', bag: (a, b) => `Çanta ${a}/${b}`,
     ready: 'Hazırım', waiting: 'Bekleniyor…', ready_n: (a, b) => `${a}/${b} hazır`, next_in: s => `Sonraki delik ${s} sn`,
-    buy: 'Al', maxed: 'Tamam', bag_full: 'Çanta dolu', sab_once: 'Bu turda sabotajını attın', sab_note: 'Sonraki delikte herkese etki eder.',
-    earn_hole: 'Delik', earn_first: n => `Delikte ${n}. en iyi skor`, earn_luck: n => `Şans ×${n}`, earn_picked: 'Yolda toplanan', earn_total: 'Kazandın',
+    buy: 'Al', maxed: 'Tamam', bag_full: 'Çanta dolu', sab_once: 'Bu turda sabotajını attın', sab_note: 'Sonraki delikte seçtiğin kişiye. Lidere 10 para ucuz.',
+    sab_to: 'Hedef', leader: 'lider', deal: '%40 indirim', shop_note: 'Vitrin her delikte değişir.',
+    sb_shield: 'Kalkan', sbd_shield: 'Sonraki delikte sana atılan sabotajlar atana geri döner.', shield_on: 'Kalkanın sonraki delikte açık',
+    shield_saved: (n, k) => `Kalkan! ${n} ${k} attı, kendine döndü`, shield_back: (n, k) => `${n} kalkan almış! ${k} sana döndü`, sab_seen: (a, b, k) => `${a} → ${b}: ${k}`,
+    bet_title: 'İddia', bet_put: 'Koy:', bet_par: 'Par ya da daha iyi', bet_vs: 'Kapışma', bet_note: 'Tutarsa koyduğunun 2 katı döner. Kapışmada berabere biterse paran iade.',
+    bet_mine_par: n => `İddian: sonraki delikte par ya da daha iyisi · ${n}`, bet_mine_vs: (p, n) => `İddian: sonraki delikte ${p} ile kapışma · ${n}`,
+    bet_seen: (a, b, n) => `⚔️ ${a} vs ${b} · ${n} para iddia`, bet_won: 'İddia tuttu', bet_tie: 'İddia berabere, iade', bet_lost: 'İddia tutmadı',
+    earn_hole: 'Delik', earn_first: n => `Delikte ${n}. en iyi skor`, earn_picked: 'Yolda toplanan', earn_total: 'Kazandın',
+    earn_last: 'Sondakine destek', earn_last2: 'Sondan ikinciye destek', earn_bounty: n => `Lideri geçtin (${n})`, earn_len: m => (m > 1 ? 'Kısa oyun ×' : 'Uzun oyun ×') + m,
+    earn_bank: 'Kumbara faizi', earn_sweep: 'Bütün paraları topladın!', combo: n => `Kombo ×${n}!`,
+    aw_title: 'Ödüller', aw_rich: 'Para Babası', awd_rich: n => `toplam ${n} para kazandı`, aw_hunter: 'Para Avcısı', awd_hunter: n => `yoldan ${n} para topladı`,
+    aw_saboteur: 'Sabotaj Kralı', awd_saboteur: n => `${n} sabotaj attı`, aw_gambler: 'Kumarbaz', awd_gambler: n => `${n} iddia kazandı`,
+    aw_miser: 'Cimri', awd_miser: n => `${n} parayla bitirdi`, aw_proud: 'Fakir ama Gururlu', awd_proud: 'hiç geliştirme almadı',
     up_power: 'Güç', upd_power: 'Daha uzağa vurursun.', up_aim: 'Nişangâh', upd_aim: 'Topun gideceği yolu ve sekmeleri görürsün.',
     up_magnet: 'Mıknatıs', upd_magnet: 'Çukur topu çeker, hızlı gelen top da girer.', up_grip: 'Tutuş', upd_grip: 'Kum, buz ve tepeler seni daha az etkiler.',
-    up_luck: 'Şans', upd_luck: 'Her delikte %20 daha çok para.',
+    up_bank: 'Kumbara', upd_bank: 'Harcamadığın paranın her delikte %10’u faiz gelir; her seviye +%5 (en çok 25).',
     it_undo: 'Geri al', itd_undo: 'Topun yuvarlanırken bas: vuruş silinir, yeniden vurursun.', it_hop: 'Zıpla', itd_hop: 'Sonraki vuruşta top havalanır; su, kum ve boşluğun üstünden geçer.',
     it_brake: 'Fren', itd_brake: 'Yuvarlanan topunu anında durdur.',
-    sb_fog: 'Sis', sbd_fog: 'Diğerleri kendi sırasında sadece topunun etrafını görür.', sb_slick: 'Yağ', sbd_slick: 'Diğerlerinin topu kayıp gider.',
-    sb_tiny: 'Minik çukur', sbd_tiny: 'Diğerlerinin vuruşunda çukur küçülür.',
-    sab_hit: (n, k) => `${n} sana ${k} attı!`, hop_armed: 'Zıplama hazır!', undone: 'Geri alındı', braked: 'Fren!',
+    it_flask: 'Su testisi', itd_flask: 'Kendiliğinden çalışır: topun bir kez suya ya da boşluğa düşerse ceza vuruşu yazılmaz.',
+    it_anchor: 'Çapa', itd_anchor: 'Vuruştan önce aç: tepeler, kara delikler, eğimler ve bantlar topunu itmez, yerçekimi normal olur.',
+    it_mask: 'Gaz maskesi', itd_mask: 'Vuruştan önce aç: topun suyun ve zehirli çamurun içinden yavaşlayarak geçer.',
+    sb_fog: 'Sis', sbd_fog: 'Hedef kendi sırasında sadece topunun etrafını görür.', sb_slick: 'Yağ', sbd_slick: 'Hedefin topu kayıp gider.',
+    sb_tiny: 'Minik çukur', sbd_tiny: 'Hedefin vuruşunda çukur küçülür.',
+    sab_hit: (n, k) => `${n} sana ${k} attı!`, hop_armed: 'Zıplama hazır!', anchor_armed: 'Çapa atıldı!', mask_armed: 'Maske takıldı!', flask_saved: 'Testi kurtardı!',
+    undone: 'Geri alındı', braked: 'Fren!',
     over: 'Oyun bitti', wins: n => `${n} kazandı!`, you_win: 'Kazandın!', again: 'Tekrar oyna', to_lobby: 'Lobiye dön', main_menu: 'Ana menü',
     wait_again: n => `${n} yeni oyunu başlatabilir.`, total: 'Toplam', best: n => `En iyi: ${n}`, new_best: 'Yeni rekor!',
     menu: 'Menü', resume: 'Devam et', sound_on: 'Ses: açık', sound_off: 'Ses: kapalı', leave_room: 'Odadan çık', leave_solo: 'Ana menüye dön',
@@ -370,16 +404,31 @@ const TX = {
     hole_done: i => `Hole ${i} done`, standings: 'Standings', results: 'This hole', not_finished: 'didn’t finish',
     upgrades: 'Upgrades', items: 'Items', sabotage: 'Sabotage', bag: (a, b) => `Bag ${a}/${b}`,
     ready: 'Ready', waiting: 'Waiting…', ready_n: (a, b) => `${a}/${b} ready`, next_in: s => `Next hole in ${s}s`,
-    buy: 'Buy', maxed: 'Max', bag_full: 'Bag full', sab_once: 'You’ve thrown your sabotage', sab_note: 'Hits everyone else on the next hole.',
-    earn_hole: 'Hole', earn_first: n => `${n}${['st', 'nd', 'rd'][n - 1] || 'th'} best on the hole`, earn_luck: n => `Luck ×${n}`, earn_picked: 'Picked up', earn_total: 'You earned',
+    buy: 'Buy', maxed: 'Max', bag_full: 'Bag full', sab_once: 'You’ve thrown your sabotage', sab_note: 'Hits the player you pick on the next hole. 10 off on the leader.',
+    sab_to: 'Target', leader: 'leader', deal: '40% off', shop_note: 'The stock changes every hole.',
+    sb_shield: 'Shield', sbd_shield: 'Sabotage thrown at you on the next hole goes back to the thrower.', shield_on: 'Your shield is up for the next hole',
+    shield_saved: (n, k) => `Shield! ${n}’s ${k} bounced back`, shield_back: (n, k) => `${n} had a shield! Your ${k} came back`, sab_seen: (a, b, k) => `${a} → ${b}: ${k}`,
+    bet_title: 'Bet', bet_put: 'Stake:', bet_par: 'Par or better', bet_vs: 'Duel', bet_note: 'Win and you get double back. A tied duel returns your stake.',
+    bet_mine_par: n => `Your bet: par or better next hole · ${n}`, bet_mine_vs: (p, n) => `Your bet: beat ${p} next hole · ${n}`,
+    bet_seen: (a, b, n) => `⚔️ ${a} vs ${b} · ${n} coin bet`, bet_won: 'Bet won', bet_tie: 'Bet tied, refunded', bet_lost: 'Bet lost',
+    earn_hole: 'Hole', earn_first: n => `${n}${['st', 'nd', 'rd'][n - 1] || 'th'} best on the hole`, earn_picked: 'Picked up', earn_total: 'You earned',
+    earn_last: 'Catch-up for last place', earn_last2: 'Catch-up for second last', earn_bounty: n => `Beat the leader (${n})`, earn_len: m => (m > 1 ? 'Short game ×' : 'Long game ×') + m,
+    earn_bank: 'Piggy bank interest', earn_sweep: 'You got every coin!', combo: n => `Combo ×${n}!`,
+    aw_title: 'Awards', aw_rich: 'Moneybags', awd_rich: n => `earned ${n} coins`, aw_hunter: 'Coin Hunter', awd_hunter: n => `picked up ${n} coins`,
+    aw_saboteur: 'Saboteur', awd_saboteur: n => `threw ${n} sabotages`, aw_gambler: 'Gambler', awd_gambler: n => `won ${n} bets`,
+    aw_miser: 'Miser', awd_miser: n => `finished with ${n} coins`, aw_proud: 'Poor but Proud', awd_proud: 'bought no upgrades',
     up_power: 'Power', upd_power: 'Hit the ball further.', up_aim: 'Sight', upd_aim: 'See where the ball goes and how it bounces.',
     up_magnet: 'Magnet', upd_magnet: 'The cup pulls the ball in, even fast ones.', up_grip: 'Grip', upd_grip: 'Sand, ice and hills bother you less.',
-    up_luck: 'Luck', upd_luck: '20% more coins every hole.',
+    up_bank: 'Piggy bank', upd_bank: 'Coins you don’t spend earn 10% interest every hole, +5% a level (25 at most).',
     it_undo: 'Mulligan', itd_undo: 'Tap while your ball rolls: the putt is wiped and you go again.', it_hop: 'Hop', itd_hop: 'Your next putt flies over water, sand and pits.',
     it_brake: 'Brake', itd_brake: 'Stop your rolling ball dead.',
-    sb_fog: 'Fog', sbd_fog: 'On their turn, everyone else only sees around their ball.', sb_slick: 'Grease', sbd_slick: 'Everyone else’s ball slides much further.',
-    sb_tiny: 'Tiny cup', sbd_tiny: 'The cup shrinks on everyone else’s turns.',
-    sab_hit: (n, k) => `${n} hit you with ${k}!`, hop_armed: 'Hop ready!', undone: 'Taken back', braked: 'Brake!',
+    it_flask: 'Water jug', itd_flask: 'Works by itself: the first time your ball ends in water or a pit, no penalty stroke.',
+    it_anchor: 'Anchor', itd_anchor: 'Switch on before a putt: hills, black holes, slopes and belts don’t push your ball, and gravity is normal.',
+    it_mask: 'Gas mask', itd_mask: 'Switch on before a putt: your ball rolls slowly through water and toxic sludge.',
+    sb_fog: 'Fog', sbd_fog: 'On their turn, the target only sees around their ball.', sb_slick: 'Grease', sbd_slick: 'The target’s ball slides much further.',
+    sb_tiny: 'Tiny cup', sbd_tiny: 'The cup shrinks on the target’s turns.',
+    sab_hit: (n, k) => `${n} hit you with ${k}!`, hop_armed: 'Hop ready!', anchor_armed: 'Anchor down!', mask_armed: 'Mask on!', flask_saved: 'Saved by the jug!',
+    undone: 'Taken back', braked: 'Brake!',
     over: 'Game over', wins: n => `${n} wins!`, you_win: 'You win!', again: 'Play again', to_lobby: 'Back to lobby', main_menu: 'Main menu',
     wait_again: n => `${n} can start a new game.`, total: 'Total', best: n => `Best: ${n}`, new_best: 'New record!',
     menu: 'Menu', resume: 'Resume', sound_on: 'Sound: on', sound_off: 'Sound: off', leave_room: 'Leave room', leave_solo: 'Main menu',
@@ -435,7 +484,7 @@ const SFX = {
   splash: () => { noise(0.5, 0.35, 900, 0.7); tone(520, 0.22, 'sine', 0.08, 120); },
   fall: () => { tone(620, 0.55, 'sine', 0.14, 70); },
   lava: () => { noise(0.6, 0.3, 500, 0.7); tone(160, 0.4, 'sawtooth', 0.06, 60); },
-  coin: () => { tone(988, 0.07, 'square', 0.06); tone(1319, 0.16, 'square', 0.06, 0, 0.06); },
+  coin: (k = 1) => { const f = 1 + 0.12 * (k - 1); tone(988 * f, 0.07, 'square', 0.06); tone(1319 * f, 0.16, 'square', 0.06, 0, 0.06); if (k > 1) tone(1760 * f, 0.18, 'triangle', 0.05, 0, 0.13); },
   buy: () => { tone(660, 0.07, 'triangle', 0.12); tone(880, 0.07, 'triangle', 0.12, 0, 0.07); tone(1320, 0.18, 'triangle', 0.12, 0, 0.14); },
   jump: () => { noise(0.25, 0.14, 900, 1, 'bandpass'); tone(300, 0.25, 'sine', 0.1, 720); },
   land: () => { tone(150, 0.08, 'triangle', 0.16); },
@@ -674,12 +723,22 @@ const UPS = [
   { k: 'aim', ic: '🎯', cost: [30, 60, 100] },
   { k: 'magnet', ic: '🧲', cost: [40, 80, 125] },
   { k: 'grip', ic: '👟', cost: [30, 60, 95] },
-  { k: 'luck', ic: '🍀', cost: [40, 80, 120] },
+  { k: 'bank', ic: '🐷', cost: [35, 70, 110] },
 ];
-const ITEMS = [{ k: 'undo', ic: '↩️', cost: 20 }, { k: 'hop', ic: '🦘', cost: 25 }, { k: 'brake', ic: '✋', cost: 15 }];
+// The shop shows three items a hole. The themed ones turn up for sure before a hole of their pack, and work on any course.
+const ITEMS = [{ k: 'undo', ic: '↩️', cost: 20 }, { k: 'hop', ic: '🦘', cost: 25 }, { k: 'brake', ic: '✋', cost: 15 },
+  { k: 'flask', ic: '🏺', cost: 25, pk: 'desert' }, { k: 'anchor', ic: '⚓', cost: 25, pk: 'space' }, { k: 'mask', ic: '😷', cost: 25, pk: 'waste' }];
+const ARMS = ['hop', 'anchor', 'mask'];   // switched on before a putt; the flask works by itself
 const SABS = [{ k: 'fog', ic: '🌫️', cost: 30 }, { k: 'slick', ic: '🧈', cost: 25 }, { k: 'tiny', ic: '🐜', cost: 35 }];
 const SAB_KEYS = SABS.map(s => s.k);
-const BAG_MAX = 3, START_COINS = 20, PICK = 6, SHOP_MS = 25000, MAX_PLAYERS = 10;
+const SHIELD = { k: 'shield', ic: '🛡️', cost: 20 }, LEADER_OFF = 10, DEAL = 0.6, BETS = [10, 20, 30];
+const BAG_MAX = 3, START_COINS = 20, SHOP_MS = 25000, MAX_PLAYERS = 10;
+// coins on the course: the 2nd, 3rd and 4th coin one ball picks up in a single putt are worth more, and taking every coin on a hole pays extra
+const PICK = 10, COMBO = 5, SWEEP = 15;
+const coinVal = n => PICK + COMBO * (clamp(n | 0, 1, 4) - 1);
+// piggy bank interest, help for whoever is behind, a bounty on the leader; short games pay more per hole so the shop still matters
+const BANK_RATE = [0, 0.1, 0.15, 0.2], BANK_MAX = 25, LAST_BONUS = [10, 5], BOUNTY = 15;
+const lenMul = n => n <= 6 ? 1.5 : n <= 9 ? 1.25 : n <= 12 ? 1 : 0.8;
 // turns: 20 s to aim, a short pause between putts, a pause before the first putt of a hole and after the last
 const TURN_MS = 20000, GAP_MS = 800, INTRO_MS = 2400, SHOT_MS = 22000, END_MS = 1800;
 // watching: other screens replay a putt 0.16 s behind, from about 16 position updates a second
@@ -692,10 +751,12 @@ let me = { n: '', c: COLORS[1] };
 try { const s = JSON.parse(localStorage.getItem('ag-me') || 'null'); if (s) me = { n: clip(s.n), c: okColor(s.c) }; } catch (e) {}
 
 let H = null, T = 0, demo = true;
-let up = { power: 0, aim: 0, magnet: 0, grip: 0, luck: 0 }, bag = [], wallet = 0, earned = new Set(), credited = new Set(), myG = -1, holeKey = '';
-let hopArmed = false, appliedSabs = new Set(), sabSentFor = -1, lastEarn = null, pickedThisHole = 0, bestSaved = new Set();
+let up = { power: 0, aim: 0, magnet: 0, grip: 0, bank: 0 }, bag = [], wallet = 0, earned = new Set(), credited = new Set(), myG = -1, holeKey = '';
+let armed = new Set(), appliedSabs = new Set(), sabSentFor = -1, lastEarn = null, pickedThisHole = 0, bestSaved = new Set();
+// shop choices: sabotage target, bet target ('' = par), my bet, the hole my shield is for; stats feed the awards at the end
+let sabTo = null, betTo = '', myBet = null, shieldFor = -1, offerCache = null, stats = { earned: 0, sabs: 0, picks: 0, bets: 0 };
 let parts = [], floats = [];
-let pend = { end: null, endAt: 0, rdy: null, rdyAt: 0, sab: null, sabAt: 0 };
+let pend = { end: null, endAt: 0, rdy: null, rdyAt: 0, sab: null, sabAt: 0, shield: null, shieldAt: 0, bet: null, betAt: 0 };
 let paused = false, menuOpen = false;
 let screen = 'home';
 // the course on this screen: vis = how each ball is drawn, shot = my own putt (simulated here), watch = someone else's putt (replayed here)
@@ -705,37 +766,50 @@ let room, G = null, solo = false, myPeer = null, joinedAt = 0, iCreated = false,
 let myPres = {}, known = new Map(), cannotSend = false;
 
 function resetRun() {
-  up = { power: 0, aim: 0, magnet: 0, grip: 0, luck: 0 }; bag = []; wallet = START_COINS; earned = new Set(); credited = new Set(); holeKey = '';
-  sabSentFor = -1; lastEarn = null; pend = { end: null, endAt: 0, rdy: null, rdyAt: 0, sab: null, sabAt: 0 };
-  setPres({ u: [0, 0, 0, 0, 0] });
+  up = { power: 0, aim: 0, magnet: 0, grip: 0, bank: 0 }; bag = []; wallet = START_COINS; earned = new Set(); credited = new Set(); holeKey = '';
+  sabSentFor = -1; lastEarn = null; pend = { end: null, endAt: 0, rdy: null, rdyAt: 0, sab: null, sabAt: 0, shield: null, shieldAt: 0, bet: null, betAt: 0 };
+  sabTo = null; betTo = ''; myBet = null; shieldFor = -1; offerCache = null; stats = { earned: 0, sabs: 0, picks: 0, bets: 0 };
+  setPres({ u: [0, 0, 0, 0, 0], st: statArr() });
 }
 function modsOf(u, hit) {
   return {
     power: 1 + 0.12 * u[0], aim: u[1],
     magR: [0, 16, 30, 46][u[2]], magA: [220, 420, 560, 700][u[2]], capV: [380, 450, 530, 620][u[2]],
-    sand: 1 - 0.27 * u[3], slope: 1 - 0.24 * u[3], ice: 0.22 + 0.13 * u[3], luck: 1 + 0.2 * u[4],
+    sand: 1 - 0.27 * u[3], slope: 1 - 0.24 * u[3], ice: 0.22 + 0.13 * u[3], bank: u[4],
     fric: hit.has('slick') ? 0.45 : 1, cupMul: hit.has('tiny') ? 0.62 : 1, fog: hit.has('fog'),
   };
 }
 // balls that only get knocked about use the plain ball
 const BASE = modsOf([0, 0, 0, 0, 0], new Set());
 function upsOfPeer(peer) {
-  if (peer === myPeer) return [up.power, up.aim, up.magnet, up.grip, up.luck];
+  if (peer === myPeer) return myUps();
   const pr = presOf(peer);
   return pr && Array.isArray(pr.u) ? UPS.map((_, i) => clamp(Math.round(+pr.u[i] || 0), 0, 3)) : [0, 0, 0, 0, 0];
 }
-// A player's ball on their own turn: their upgrades plus any sabotage thrown at them for this hole.
+const myUps = () => [up.power, up.aim, up.magnet, up.grip, up.bank];
+const statArr = () => [stats.earned, stats.sabs, stats.picks, stats.bets, wallet];
+// sabotage is [from, kind, hole, target]; a shield on the target sends it back to whoever threw it
+const shielded = (p, hi) => !!(S && S.shields && S.shields.some(x => x[0] === p && x[1] === hi));
+const sabTarget = s => shielded(s[3], s[2]) ? s[0] : s[3];
+// A player's ball on their own turn: their upgrades plus any sabotage that lands on them this hole.
 function modsFor(peer) {
   const hit = new Set();
-  if (S && S.sabs && S.phase === 'play') for (const s of S.sabs) if (s[2] === S.hi && s[0] !== peer) hit.add(s[1]);
+  if (S && S.sabs && S.phase === 'play') for (const s of S.sabs) if (s[2] === S.hi && sabTarget(s) === peer) hit.add(s[1]);
   return modsOf(upsOfPeer(peer), hit);
 }
-// mods: whoever is putting (their cup size and magnet are drawn); myMods: mine (fog, luck, the aiming line)
+// a ball that stopped in water (thanks to a gas mask) wades out on its next putt instead of sinking again and again
+function inWater(x, y) { return H.zones.some(z => z.t === 'water' && inZone(z, x, y)) && !H.bridges.some(z => inZone(z, x, y)); }
+// items switched on for my next putt
+const withArmed = (M, x, y) => {
+  const mask = armed.has('mask') || (x != null && inWater(x, y));
+  return armed.has('anchor') || mask ? Object.assign({}, M, { anchor: armed.has('anchor'), mask }) : M;
+};
+// mods: whoever is putting (their cup size and magnet are drawn); myMods: mine (fog, the aiming line)
 let mods = BASE, myMods = BASE;
 function computeMods() { mods = S && S.phase === 'play' && S.turn ? modsFor(S.turn) : BASE; myMods = modsFor(myPeer); }
 function newBall(p, peer, strokes) {
   return { peer, x: p[0], y: p[1], z: 0, vx: 0, vy: 0, vz: 0, rest: true, strokes: strokes || 0, done: 0, hid: 0, hidT: 0, from: [p[0], p[1]],
-    slowT: 0, rollT: 0, lipCd: 0, warpCd: 0, force: false, inBoost: false, bounces: 0, cut: false };
+    slowT: 0, rollT: 0, lipCd: 0, warpCd: 0, force: false, inBoost: false, bounces: 0, cut: false, combo: 0, saved: false };
 }
 
 /* =====================================================================
@@ -755,7 +829,7 @@ function sliderPos(s) {
 // Something happened in a real putt: show it here and, when it is my putt, send it along with the ball positions.
 function fx(...e) {
   playFx(e);
-  if (shot && !shot.done) { shot.out.push([Math.round(T * 1000) / 1000, ...e]); if (e[0] === 'k') shot.pick.push([e[1], e[2]]); }
+  if (shot && !shot.done) { shot.out.push([Math.round(T * 1000) / 1000, ...e]); if (e[0] === 'k') shot.pick.push([e[1], e[2], e[3]]); }
 }
 let lastWallT = -1;
 function wallFx(imp) { if (Math.abs(T - lastWallT) < 0.045) return; lastWallT = T; fx('w', Math.round(imp)); }
@@ -820,7 +894,7 @@ function collideAll(b, sim) {
 // One fixed step of one ball with the given mods. Returns 'water' | 'void' | 'cup' when something ends its roll.
 function physStep(b, dt, sim, M) {
   if (b.z > 0 || b.vz > 0) {
-    b.vz -= GRAV * H.grav * dt; b.z += b.vz * dt;
+    b.vz -= GRAV * (M.anchor ? 1 : H.grav) * dt; b.z += b.vz * dt;
     if (b.z <= 0) { b.z = 0; b.vz = 0; b.vx *= 0.72; b.vy *= 0.72; if (!sim) fx('ld', Math.round(b.x), Math.round(b.y)); }
   }
   const air = b.z > 0;
@@ -833,8 +907,9 @@ function physStep(b, dt, sim, M) {
       switch (z.t) {
         case 'sand': fa *= 1 + 3.4 * M.sand; fb *= 1 + 2.4 * M.sand; break;
         case 'ice': fa *= M.ice; fb *= M.ice; break;
-        case 'slope': b.vx += z.f[0] * M.slope * dt; b.vy += z.f[1] * M.slope * dt; force = true; break;
+        case 'slope': if (M.anchor) break; b.vx += z.f[0] * M.slope * dt; b.vy += z.f[1] * M.slope * dt; force = true; break;
         case 'hill': {
+          if (M.anchor) break;
           const dx = b.x - z.cx, dy = b.y - z.cy, d = hyp(dx, dy) || 1, a = z.k * Math.sin(Math.PI * d / z.r) * M.slope;
           b.vx += dx / d * a * dt; b.vy += dy / d * a * dt; force = true; break;
         }
@@ -848,7 +923,8 @@ function physStep(b, dt, sim, M) {
           if (al > 140) { b.vz = Math.min(al * 0.5, 420); b.z = 0.01; if (!sim) fx('j', Math.round(b.x), Math.round(b.y)); }
           break;
         }
-        case 'water': case 'void': if (!bridge) return z.t; break;
+        case 'water': if (bridge) break; if (M.mask) { fa *= 3.2; fb *= 2.6; break; } return z.t;
+        case 'void': if (!bridge) return z.t; break;
       }
     }
   }
@@ -884,7 +960,7 @@ function physStep(b, dt, sim, M) {
   // coins: whoever's ball rolls over one gets it
   if (!sim) for (let i = 0; i < H.coins.length; i++) {
     const c = H.coins[i];
-    if (!c.got && hyp(b.x - c.x, b.y - c.y) < 15 + b.z * 0.1) { c.got = true; fx('k', i, b.peer); }
+    if (!c.got && hyp(b.x - c.x, b.y - c.y) < 15 + b.z * 0.1) { c.got = true; b.combo++; fx('k', i, b.peer, b.combo); }
   }
   return null;
 }
@@ -1511,9 +1587,11 @@ function drawDynamic(c) {
   for (const k of H.coins) {
     if (k.got) continue;
     const bob = Math.sin(T * 3 + k.x * 0.05) * 1.5, sq = Math.abs(Math.cos(T * 2.2 + k.y * 0.03)), o = offPx(2, 4 + bob);
-    c.fillStyle = 'rgba(0,0,0,.2)'; c.beginPath(); c.ellipse(k.x + o[0], k.y + o[1], 6 * Math.max(0.25, sq), 6, 0, 0, TAU); c.fill();
-    const lift = offPx(0, -bob - 2); c.fillStyle = '#e8a514'; c.beginPath(); c.ellipse(k.x + lift[0], k.y + lift[1], 7 * Math.max(0.2, sq), 7, 0, 0, TAU); c.fill();
-    c.fillStyle = '#ffd54a'; c.beginPath(); c.ellipse(k.x + lift[0], k.y + lift[1], 5.4 * Math.max(0.15, sq), 5.4, 0, 0, TAU); c.fill();
+    // a soft pulsing glow so the coin lines read from across the course
+    c.fillStyle = `rgba(255,220,90,${0.16 + 0.08 * Math.sin(T * 4 + k.x)})`; circ(c, k.x, k.y, 13); c.fill();
+    c.fillStyle = 'rgba(0,0,0,.2)'; c.beginPath(); c.ellipse(k.x + o[0], k.y + o[1], 7 * Math.max(0.25, sq), 7, 0, 0, TAU); c.fill();
+    const lift = offPx(0, -bob - 2); c.fillStyle = '#e8a514'; c.beginPath(); c.ellipse(k.x + lift[0], k.y + lift[1], 8 * Math.max(0.2, sq), 8, 0, 0, TAU); c.fill();
+    c.fillStyle = '#ffd54a'; c.beginPath(); c.ellipse(k.x + lift[0], k.y + lift[1], 6.2 * Math.max(0.15, sq), 6.2, 0, 0, TAU); c.fill();
   }
   // bumpers
   const bc = th.bump || (th.glow ? ['#ff4fd8', '#ffd1f4'] : ['#e83b4c', '#ff8a95']);
@@ -1654,12 +1732,12 @@ function drawArrow(c, x, y, dir, pw, alpha) {
 function drawAim(c) {
   if (!canShoot()) return;
   const A = aimNow(), v = vis.get(myPeer); if (!A || !v || A.pw < 0.04) return;
-  const M = myMods, x = v.x, y = v.y;
+  const M = withArmed(myMods, v.x, v.y), x = v.x, y = v.y, hop = armed.has('hop');
   // predicted path (Sight upgrade); it ignores the other balls
   if (M.aim > 0) {
     const maxB = [0, 0, 1, 3][M.aim], maxL = [0, 230, 480, 900][M.aim];
     const sp = MAXV * M.power * Math.pow(A.pw, 1.3);
-    const b = Object.assign(newBall([x, y], myPeer, 0), { vx: A.dir[0] * sp, vy: A.dir[1] * sp, z: hopArmed ? 0.01 : 0, vz: hopArmed ? 330 : 0 });
+    const b = Object.assign(newBall([x, y], myPeer, 0), { vx: A.dir[0] * sp, vy: A.dir[1] * sp, z: hop ? 0.01 : 0, vz: hop ? 330 : 0 });
     let dist = 0, px = x, py = y, end = null;
     c.fillStyle = 'rgba(255,255,255,.85)';
     for (let i = 0; i < 900; i++) {
@@ -1706,7 +1784,10 @@ function teeSpot(peer) {
 function shoot(dir, pw) {
   if (!canShoot() || pw < 0.04) return;
   ac();
-  const M = modsFor(myPeer), sp = MAXV * M.power * Math.pow(clamp(pw, 0, 1), 1.3);
+  const e0 = S.b[myPeer], from = e0 && e0[3] === 1 ? [e0[0], e0[1]] : null;
+  const M = withArmed(modsFor(myPeer), from && from[0], from && from[1]), sp = MAXV * M.power * Math.pow(clamp(pw, 0, 1), 1.3), hop = armed.has('hop');
+  for (const k of armed) { const i = bag.indexOf(k); if (i >= 0) bag.splice(i, 1); }
+  armed.clear();
   const balls = [], live = new Set(players().map(p => p.peer));   // a player who left takes their ball off the course
   for (const p of S.order) { const e = S.b[p]; if (e && e[3] === 1 && (live.has(p) || p === myPeer)) balls.push(newBall([e[0], e[1]], p, e[2])); }
   let b = balls.find(x => x.peer === myPeer);
@@ -1715,7 +1796,7 @@ function shoot(dir, pw) {
   goTn = S.tn; aim.on = false;
   b.vx = dir[0] * sp; b.vy = dir[1] * sp; b.rest = false; b.strokes++;
   fx('pt', Math.round(pw * 100) / 100);
-  if (hopArmed) { hopArmed = false; const i = bag.indexOf('hop'); if (i >= 0) bag.splice(i, 1); b.vz = 330; b.z = 0.01; fx('j', Math.round(b.x), Math.round(b.y)); }
+  if (hop) { b.vz = 330; b.z = 0.01; fx('j', Math.round(b.x), Math.round(b.y)); }
   send('go', { g: S.g, h: S.hi, tn: S.tn });
   sendFrame(true); renderHUD();
 }
@@ -1723,13 +1804,16 @@ function settle(b) { b.rest = true; b.vx = b.vy = 0; }
 function stepBall(b, dt) {
   if (b.hid) {
     b.hidT -= dt;
-    if (b.hidT <= 0) { b.hid = 0; b.x = b.from[0]; b.y = b.from[1]; b.z = b.vz = 0; b.cut = true; if (b === shot.me) b.strokes++; settle(b); }
+    if (b.hidT <= 0) { b.hid = 0; b.x = b.from[0]; b.y = b.from[1]; b.z = b.vz = 0; b.cut = true; if (b === shot.me && !b.saved) b.strokes++; settle(b); }
     return;
   }
   if (b.done || b.rest) return;
   b.rollT += dt;
   const r = physStep(b, dt, false, b === shot.me ? shot.M : BASE);
-  if (r === 'water' || r === 'void') { b.hid = 1; b.hidT = 0.9; b.vx = b.vy = 0; b.z = b.vz = 0; fx('hz', b.peer, r, Math.round(b.x), Math.round(b.y)); return; }
+  if (r === 'water' || r === 'void') {
+    if (b === shot.me && bag.includes('flask')) { bag.splice(bag.indexOf('flask'), 1); b.saved = true; }
+    b.hid = 1; b.hidT = 0.9; b.vx = b.vy = 0; b.z = b.vz = 0; fx('hz', b.peer, r, Math.round(b.x), Math.round(b.y), b.saved ? 1 : 0); return;
+  }
   if (r === 'cup') { b.done = 2; settle(b); fx('c', b.peer, b.strokes, Math.round(b.x), Math.round(b.y)); return; }
   if (inSolid(H, b.x, b.y)) { b.x = b.from[0]; b.y = b.from[1]; b.z = b.vz = 0; b.cut = true; settle(b); return; }
   const sp = hyp(b.vx, b.vy);
@@ -1785,9 +1869,10 @@ function useItem(i) {
     fx('u', myPeer, Math.round(shot.me.x), Math.round(shot.me.y));
     shot.pick = [];
     finishShot(true);
-  } else if (k === 'hop') {
+  } else if (ARMS.includes(k)) {
     if (!canShoot()) return;
-    hopArmed = !hopArmed; SFX.click(); const v = vis.get(myPeer); if (hopArmed && v) addFloat(v.x, v.y, t('hop_armed'), '#ffe24a');
+    if (armed.has(k)) armed.delete(k); else armed.add(k);
+    SFX.click(); const v = vis.get(myPeer); if (armed.has(k) && v) addFloat(v.x, v.y, t(k + '_armed'), '#ffe24a');
   } else if (k === 'brake') {
     const b = shot && !shot.done ? shot.me : null;
     if (!b || b.rest || b.z > 0 || b.done || b.hid) return;
@@ -1810,14 +1895,19 @@ function playFx(e) {
     case 'bo': SFX.boost(); break;
     case 'lp': SFX.lip(); break;
     case 'zp': SFX.zap(); burst(n(1), n(2), H.TH.gate || '#ff3b5c', 7, 90); break;
-    case 'k': { const c = H.coins[e[1]]; if (c) { c.got = true; SFX.coin(); burst(c.x, c.y, '#ffd54a', 10, 90); addFloat(c.x, c.y, '+' + PICK, '#ffd54a'); } break; }
+    case 'k': {
+      const c = H.coins[e[1]], k = clamp(n(3) || 1, 1, 4);
+      if (c) { c.got = true; SFX.coin(k); burst(c.x, c.y, '#ffd54a', 8 + k * 4, 80 + k * 20); addFloat(c.x, c.y, '+' + coinVal(k) + (k > 1 ? ' · ' + t('combo', k) : ''), k > 1 ? '#ffe24a' : '#ffd54a', k > 2); }
+      break;
+    }
     case 'hz': {
       const x = n(3), y = n(4), th = H.TH, lava = e[2] === 'void' && th.lava, wet = e[2] === 'water';
       if (wet && th.pool === 'toxic') { SFX.lava(); burst(x, y, '#b6ff7a', 16, 110); }
       else if (wet) { SFX.splash(); burst(x, y, th.pool === 'plasma' ? '#ffc2ec' : '#bfe9ff', 16, 120); }
       else if (lava) { SFX.lava(); burst(x, y, '#ffb13b', 16, 110); }
       else { SFX.fall(); burst(x, y, 'rgba(255,255,255,.6)', 8, 50); }
-      addFloat(x, y, t(wet ? (th.hzW || 'hz_water') : lava ? 'hz_lava' : (th.hzV || 'hz_void')) + (e[1] === sh ? ' +1' : ''), '#ffb3b3');
+      addFloat(x, y, t(wet ? (th.hzW || 'hz_water') : lava ? 'hz_lava' : (th.hzV || 'hz_void')) + (e[1] === sh && !n(5) ? ' +1' : ''), '#ffb3b3');
+      if (n(5)) addFloat(x, y - 16, '🏺 ' + t('flask_saved'), '#bff0ff', true);
       break;
     }
     case 'c': {
@@ -1846,7 +1936,7 @@ function scoreLabel(s, par, ord) {
 }
 function startLocalHole() {
   demo = false; H = buildHole(S.list[S.hi]); T = 0;
-  hopArmed = false; pend.end = null; parts = []; floats = []; vis = new Map(); shot = null; watch = null; otherAim = null; goTn = -1; turnSeen = ''; aimSig = '';
+  armed.clear(); pend.end = null; parts = []; floats = []; vis = new Map(); shot = null; watch = null; otherAim = null; goTn = -1; turnSeen = ''; aimSig = '';
   appliedSabs = new Set(); pickedThisHole = 0;
   computeMods();
   kb.ang = Math.atan2(H.cup[1] - H.tee[1], H.cup[0] - H.tee[0]); kb.pw = 0.5;
@@ -1866,20 +1956,30 @@ function onTurn() {
   renderHUD();
 }
 function applySabs() {
-  if (!S || !S.sabs) return;
-  for (const s of S.sabs) {
-    if (s[2] !== S.hi || s[0] === myPeer) continue;
-    const key = s[0] + ':' + s[1]; if (appliedSabs.has(key)) continue;
+  if (!S) return;
+  const seen = [];
+  for (const s of S.sabs || []) {
+    if (s[2] !== S.hi || typeof s[3] !== 'string') continue;
+    const key = 's:' + s.join(':'); if (appliedSabs.has(key)) continue;
     appliedSabs.add(key);
-    const it = SABS.find(x => x.k === s[1]);
-    showBanner(`${it ? it.ic : ''} ${t('sab_hit', nameOf(s[0]), t('sb_' + s[1]))}`, 'sab', 3200); SFX.sab();
+    const it = SABS.find(x => x.k === s[1]), ic = it ? it.ic : '', nm = t('sb_' + s[1]), back = sabTarget(s) !== s[3];
+    if (back && s[3] === myPeer) showBanner(`${SHIELD.ic} ${t('shield_saved', nameOf(s[0]), nm)}`, 'sab', 3200);
+    else if (back && s[0] === myPeer) { showBanner(`${SHIELD.ic} ${t('shield_back', nameOf(s[3]), nm)}`, 'sab', 3200); SFX.sab(); }
+    else if (s[3] === myPeer) { showBanner(`${ic} ${t('sab_hit', nameOf(s[0]), nm)}`, 'sab', 3200); SFX.sab(); }
+    else seen.push(`${ic} ${t('sab_seen', nameOf(s[0]), nameOf(s[3]), nm)}${back ? ' ' + SHIELD.ic : ''}`);
   }
+  for (const b of S.bets || []) {
+    if (b[3] !== S.hi) continue;
+    const key = 'b:' + b.join(':'); if (appliedSabs.has(key)) continue;
+    appliedSabs.add(key); seen.push(t('bet_seen', nameOf(b[0]), nameOf(b[1]), b[2]));
+  }
+  if (seen.length) toast(seen.join(' · '));
 }
 function creditCoins() {
-  for (const [i, who] of S.pick) {
+  for (const [i, who, n] of S.pick) {
     const key = S.g + ':' + S.hi + ':' + i;
     if (who !== myPeer || credited.has(key)) continue;
-    credited.add(key); wallet += PICK; pickedThisHole += PICK;
+    const v = coinVal(n); credited.add(key); wallet += v; pickedThisHole += v; stats.picks += v; stats.earned += v;
   }
 }
 function earn() {
@@ -1887,13 +1987,44 @@ function earn() {
   const key = S.g + ':' + S.hi; if (earned.has(key) || holeKey !== key) return;
   const res = S.res[S.hi] || {}, r = res[myPeer]; if (!r) return;
   earned.add(key);
-  const par = HOLES[S.list[S.hi]].par, s = r[0], ok = r[1];
-  const base = ok ? baseCoins(s, s - par) : 6;
-  let rank = 0, bonus = 0;
-  if (!solo && ok && S.order.length > 1) { rank = 1 + Object.values(res).filter(x => x[1] && x[0] < s).length; bonus = RANK_BONUS[rank - 1] || 0; }
-  const luck = modsFor(myPeer).luck, total = Math.round((base + bonus) * luck);
-  wallet += total;
-  lastEarn = { base, bonus, rank, luck, total, picked: pickedThisHole, label: scoreLabel(s, par, ok), s };
+  const d = HOLES[S.list[S.hi]], par = d.par, s = r[0], ok = r[1], online = !solo && S.order.length > 1;
+  const lines = [], add = (label, v, info) => { if (v) lines.push([label, v, info]); return v || 0; };
+  // interest on what was left over from the last shop, before this hole's pay
+  const interest = Math.min(BANK_MAX, Math.floor(wallet * BANK_RATE[up.bank]));
+  let hole = add(`${t('earn_hole')} (${scoreLabel(s, par, ok)})`, ok ? baseCoins(s, s - par) : 6);
+  if (online && ok) { const rank = 1 + Object.values(res).filter(x => x[1] && x[0] < s).length; hole += add(t('earn_first', rank), RANK_BONUS[rank - 1] || 0); }
+  if (online) {
+    // whoever is at the back of the standings gets a little help
+    const tt = totals(S.hi + 1), mine = tt.find(x => x.p === myPeer);
+    if (mine) {
+      const better = tt.filter(x => x.tot < mine.tot).length, worse = tt.filter(x => x.tot > mine.tot).length;
+      if (better && !worse) hole += add(t('earn_last'), LAST_BONUS[0]);
+      else if (better && worse === 1 && tt.length >= 4) hole += add(t('earn_last2'), LAST_BONUS[1]);
+    }
+    // a bounty for beating the leader (as they stood before this hole) on this hole
+    if (S.hi > 0 && ok) {
+      const before = totals(S.hi), top = before.length ? before[0].tot : 0, leads = before.filter(x => x.tot === top).map(x => x.p);
+      if (leads.length < before.length && !leads.includes(myPeer) && leads.every(p => !res[p] || res[p][0] > s)) hole += add(t('earn_bounty', leads.map(nameOf).join(', ')), BOUNTY);
+    }
+  }
+  const mul = lenMul(S.list.length), pay = Math.round(hole * mul);
+  if (pay !== hole) add(t('earn_len', mul), pay - hole);
+  let gain = pay;
+  gain += add(t('earn_bank'), interest);
+  const nc = (d.coins || []).length;
+  if (nc >= 2 && S.pick.filter(x => x[1] === myPeer).length === nc) gain += add(t('earn_sweep'), SWEEP);
+  add(t('earn_picked'), pickedThisHole, true);
+  if (myBet && myBet.g === S.g && myBet.h === S.hi) {
+    const o = myBet.to ? res[myBet.to] : null, tie = !!(myBet.to && ok && o && o[1] && o[0] === s);
+    const win = !tie && (myBet.to ? ok && (!o || !o[1] || s < o[0]) : ok && s <= par);
+    if (win) { gain += add(t('bet_won'), myBet.amt * 2); stats.bets++; }
+    else if (tie) gain += add(t('bet_tie'), myBet.amt);
+    else add(t('bet_lost'), -myBet.amt, true);
+    myBet = null;
+  }
+  wallet += gain; stats.earned += gain;
+  lastEarn = { lines, total: gain + pickedThisHole };
+  setPres({ st: statArr() });
 }
 
 /* ---------- replaying someone else's putt ---------- */
@@ -2016,8 +2147,9 @@ function send(topic, data) {
 
 /* ---------- host ---------- */
 // b: each player's ball as [x, y, strokes, st]; st 0 = not putted yet, 1 = on the course, 2 = in the cup, 3 = out of strokes
-// rot: putting order for this hole; turn/tn: whose turn and a counter that goes up every turn; pick: coins taken as [index, player]
-function newState() { return { seq: 0, g: 0, phase: 'lobby', set: { n: 9, sab: true, pk: 'classic' }, list: [], hi: 0, order: [], names: {}, res: [], sabs: [], ready: [], tot: 0, b: {}, rot: [], turn: null, last: null, tn: 0, shot: 0, pick: [], skip: null }; }
+// rot: putting order for this hole; turn/tn: whose turn and a counter that goes up every turn; pick: coins taken as [index, player, combo]
+// sabs: [from, kind, hole, target]; shields: [player, hole]; bets: [from, rival, coins, hole] (bets on par stay private); seed: the shop stock
+function newState() { return { seq: 0, g: 0, phase: 'lobby', set: { n: 9, sab: true, pk: 'classic' }, list: [], hi: 0, order: [], names: {}, res: [], sabs: [], shields: [], bets: [], seed: 0, ready: [], tot: 0, b: {}, rot: [], turn: null, last: null, tn: 0, shot: 0, pick: [], skip: null }; }
 function refreshNames() {
   const live = players();
   for (const p of live) {
@@ -2068,10 +2200,12 @@ function hostStart() {
   const ps = players().slice().sort((a, b) => ((+a.presence.t || 0) - (+b.presence.t || 0)) || (a.peer < b.peer ? -1 : 1)).slice(0, MAX_PLAYERS);
   S.g = (S.g || 0) + 1; S.order = ps.map(p => p.peer);
   S.list = pickList(S.set);
-  S.res = []; S.sabs = []; S.hi = 0; S.rot = [];
+  S.res = []; S.sabs = []; S.shields = []; S.bets = []; S.seed = Math.floor(Math.random() * 1e9); S.hi = 0; S.rot = [];
   startHole();
 }
-function hostToLobby() { if (!amHost() || !S) return; S.phase = 'lobby'; S.tot = 0; S.res = []; S.sabs = []; S.ready = []; S.hi = 0; S.b = {}; S.turn = null; S.shot = 0; pushState(); }
+function hostToLobby() { if (!amHost() || !S) return; S.phase = 'lobby'; S.tot = 0; S.res = []; S.sabs = []; S.shields = []; S.bets = []; S.ready = []; S.hi = 0; S.b = {}; S.turn = null; S.shot = 0; pushState(); }
+// something bought in the shop for the next hole
+const shopMsg = (p, d) => !!(S && !solo && S.phase === 'shop' && d && d.g === S.g && d.h === S.hi + 1 && S.order.includes(p));
 const HOST = {
   go(p, d) {
     if (!S || S.phase !== 'play' || !d || d.g !== S.g || d.h !== S.hi || p !== S.turn || d.tn !== S.tn || S.shot) return;
@@ -2092,7 +2226,7 @@ const HOST = {
     }
     if (Array.isArray(d.pick)) for (const k of d.pick) {
       if (!Array.isArray(k)) continue; const i = k[0] | 0, who = k[1];
-      if (i >= 0 && i < (H0.coins || []).length && S.b[who] && !S.pick.some(x => x[0] === i)) S.pick.push([i, who]);
+      if (i >= 0 && i < (H0.coins || []).length && S.b[who] && !S.pick.some(x => x[0] === i)) S.pick.push([i, who, clamp(k[2] | 0, 1, 4)]);
     }
     S.shot = 0; S.last = p;
     if (d.again && S.b[p] && S.b[p][3] < 2) { S.tn++; S.tot = solo ? 0 : TURN_MS; S._dl = now() + (solo ? 1e9 : TURN_MS); pushState(); return; }
@@ -2103,9 +2237,17 @@ const HOST = {
     S.ready.push(p); pushState();
   },
   sab(p, d) {
-    if (!S || solo || !S.set.sab || S.phase !== 'shop' || !d || d.g !== S.g || d.h !== S.hi + 1 || !SAB_KEYS.includes(d.k) || !S.order.includes(p)) return;
+    if (!shopMsg(p, d) || !S.set.sab || !SAB_KEYS.includes(d.k) || typeof d.to !== 'string' || d.to === p || !S.order.includes(d.to)) return;
     if (S.sabs.some(s => s[0] === p && s[2] === d.h)) return;
-    S.sabs.push([p, d.k, d.h]); S.sabs = S.sabs.filter(s => s[2] >= S.hi); pushState();
+    S.sabs.push([p, d.k, d.h, d.to]); S.sabs = S.sabs.filter(s => s[2] >= S.hi); pushState();
+  },
+  shield(p, d) {
+    if (!shopMsg(p, d) || !S.set.sab || S.shields.some(x => x[0] === p && x[1] === d.h)) return;
+    S.shields.push([p, d.h]); S.shields = S.shields.filter(x => x[1] >= S.hi); pushState();
+  },
+  bet(p, d) {
+    if (!shopMsg(p, d) || typeof d.to !== 'string' || d.to === p || !S.order.includes(d.to) || !BETS.includes(d.amt) || S.bets.some(b => b[0] === p && b[3] === d.h)) return;
+    S.bets.push([p, d.to, d.amt, d.h]); S.bets = S.bets.filter(b => b[3] >= S.hi); pushState();
   },
 };
 function tickHost() {
@@ -2152,6 +2294,8 @@ function normState(d) {
   const s = Object.assign(newState(), d);
   if (!Array.isArray(s.list)) s.list = []; s.list = s.list.filter(i => Number.isInteger(i) && i >= 0 && i < HOLES.length);
   if (!Array.isArray(s.order)) s.order = []; if (!Array.isArray(s.res)) s.res = []; if (!Array.isArray(s.sabs)) s.sabs = []; if (!Array.isArray(s.ready)) s.ready = [];
+  for (const k of ['shields', 'bets']) s[k] = Array.isArray(s[k]) ? s[k].filter(Array.isArray) : [];
+  s.sabs = s.sabs.filter(Array.isArray); s.seed = +s.seed || 0;
   if (!Array.isArray(s.rot)) s.rot = []; if (!Array.isArray(s.pick)) s.pick = [];
   if (!s.names || typeof s.names !== 'object') s.names = {};
   if (!s.set || typeof s.set !== 'object') s.set = { n: 9, sab: true, pk: 'classic' };
@@ -2201,6 +2345,8 @@ function tickPlayer() {
   if (pend.end && S.phase === 'play' && S.g === pend.end.g && S.hi === pend.end.h && S.tn === pend.end.tn && S.turn === myPeer && tn - pend.endAt > 1500) { pend.endAt = tn; send('end', pend.end); }
   if (pend.rdy && S.phase === 'shop' && S.g === pend.rdy.g && S.hi === pend.rdy.h && !S.ready.includes(myPeer) && tn - pend.rdyAt > 1500) { pend.rdyAt = tn; send('rdy', pend.rdy); }
   if (pend.sab && S.phase === 'shop' && S.g === pend.sab.g && S.hi + 1 === pend.sab.h && !S.sabs.some(s => s[0] === myPeer && s[2] === pend.sab.h) && tn - pend.sabAt > 1500) { pend.sabAt = tn; send('sab', pend.sab); }
+  if (pend.shield && S.phase === 'shop' && S.g === pend.shield.g && S.hi + 1 === pend.shield.h && !shielded(myPeer, pend.shield.h) && tn - pend.shieldAt > 1500) { pend.shieldAt = tn; send('shield', pend.shield); }
+  if (pend.bet && S.phase === 'shop' && S.g === pend.bet.g && S.hi + 1 === pend.bet.h && !S.bets.some(b => b[0] === myPeer && b[3] === pend.bet.h) && tn - pend.betAt > 1500) { pend.betAt = tn; send('bet', pend.bet); }
 }
 async function enterRoom(code) {
   if (!readName()) return;
@@ -2332,7 +2478,7 @@ function renderHUD() {
     const live = new Set(players().map(p => p.peer)), list = S.rot.length ? S.rot.filter(p => S.order.includes(p)) : S.order;
     chips = list.map(p => { const b = S.b[p] || [0, 0, 0, 0]; return { p, n: nameOf(p), c: colorOf(p), s: b[2], st: b[3], turn: p === S.turn, gone: !live.has(p) }; });
   }
-  const items = bag.map((k, i) => ({ k, i, armed: k === 'hop' && hopArmed }));
+  const items = bag.map((k, i) => ({ k, i, armed: armed.has(k) && bag.indexOf(k) === i }));
   const can = canShoot(), rolling = !!(shot && !shot.done), done = !!(e && e[3] >= 2);
   const hint = !e ? (S.turn ? t('turn_of', nameOf(S.turn)) : t('hint_watch'))
     : can ? (kb.active ? t('hint_kb') : t('hint_drag'))
@@ -2346,8 +2492,8 @@ function renderHUD() {
       h('span', { class: 'dot', style: `background:${x.c}` }), x.n, ' ', h('b', {}, x.st === 2 ? '✓' + x.s : x.st === 3 ? '✗' : String(x.s)))));
     $('#hItems').replaceChildren(...items.map(x => {
       const it = ITEMS.find(z => z.k === x.k);
-      const usable = x.k === 'hop' ? can : x.k === 'undo' ? rolling && !shot.me.done : rolling && !shot.me.rest && !shot.me.done;
-      return h('button', { class: 'item' + (x.armed ? ' armed' : ''), type: 'button', disabled: !usable, title: t('itd_' + x.k), onclick: () => useItem(x.i) }, it.ic, h('small', {}, (x.i + 1) + ' · ' + t('it_' + x.k)));
+      const usable = ARMS.includes(x.k) ? can : x.k === 'undo' ? rolling && !shot.me.done : x.k === 'brake' ? rolling && !shot.me.rest && !shot.me.done : false;
+      return h('button', { class: 'item' + (x.armed ? ' armed' : '') + (x.k === 'flask' ? ' passive' : ''), type: 'button', disabled: !usable, title: t('itd_' + x.k), onclick: () => useItem(x.i) }, it.ic, h('small', {}, (x.i + 1) + ' · ' + t('it_' + x.k)));
     }));
     $('#hHint').textContent = hint;
     requestAnimationFrame(() => { if (screen === 'game' && VIEW) { const top = $('#hudTop').getBoundingClientRect().bottom + 6, bot = SH - $('#hudBot').getBoundingClientRect().top + 6; if (Math.abs(top - VIEW.top) > 2 || Math.abs(bot - VIEW.bot) > 2) layoutView(); } });
@@ -2361,7 +2507,7 @@ function updateTimer() {
 }
 
 /* ---------- shop ---------- */
-function upsOf(peer) { const pr = peer === myPeer ? { u: [up.power, up.aim, up.magnet, up.grip, up.luck] } : presOf(peer); const u = pr && Array.isArray(pr.u) ? pr.u : null; if (!u) return ''; return UPS.map((x, i) => (+u[i] > 0 ? x.ic + (+u[i] > 1 ? u[i] : '') : '')).join(''); }
+function upsOf(peer) { const pr = peer === myPeer ? { u: myUps() } : presOf(peer); const u = pr && Array.isArray(pr.u) ? pr.u : null; if (!u) return ''; return UPS.map((x, i) => (+u[i] > 0 ? x.ic + (+u[i] > 1 ? u[i] : '') : '')).join(''); }
 function totals(upto) {
   const out = [];
   for (const p of S.order) {
@@ -2374,20 +2520,69 @@ function totals(upto) {
   return out;
 }
 const diffTxt = d => d === 0 ? 'E' : d > 0 ? '+' + d : String(d);
-function buyUp(k) {
-  const u = UPS.find(x => x.k === k), lv = up[k]; if (lv >= 3) return; const c = u.cost[lv];
-  if (wallet < c) return; wallet -= c; up[k]++; SFX.buy(); computeMods(); setPres({ u: [up.power, up.aim, up.magnet, up.grip, up.luck] }); renderShop();
+// The stock for this shop: every upgrade, three items (the next hole's themed one for sure), two of the sabotages, and one deal.
+// It comes from the game's seed, so everyone sees the same shop.
+function rngOf(seed) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let x = a; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
 }
-function buyItem(k) { const it = ITEMS.find(x => x.k === k); if (wallet < it.cost || bag.length >= BAG_MAX) return; wallet -= it.cost; bag.push(k); SFX.buy(); renderShop(); }
+function shopOffer() {
+  const key = S.g + ':' + S.hi + ':' + S.seed;
+  if (offerCache && offerCache.key === key) return offerCache;
+  const rnd = rngOf((S.seed | 0) + S.hi * 7919 + S.g * 104729);
+  const pick = (arr, n) => { const x = arr.slice(); for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x.slice(0, n); };
+  const nx = HOLES[S.list[S.hi + 1]], themed = nx && ITEMS.find(it => it.pk && it.pk === nx.pk);
+  const got = themed ? [themed.k, ...pick(ITEMS.filter(it => it !== themed).map(it => it.k), 2)] : pick(ITEMS.map(it => it.k), 3);
+  const sabGot = pick(SAB_KEYS, 2);
+  const items = ITEMS.map(it => it.k).filter(k => got.includes(k)), sabs = SAB_KEYS.filter(k => sabGot.includes(k));
+  const pool = [...UPS.map(u => 'up:' + u.k), ...items.map(k => 'it:' + k), ...sabs.map(k => 'sb:' + k), 'sb:shield'];
+  offerCache = { key, items, sabs, deal: pool[Math.floor(rnd() * pool.length)] };
+  return offerCache;
+}
+const priceOf = (id, base) => shopOffer().deal === id ? Math.round(base * DEAL) : base;
+// leaders on the standings so far (nobody when everyone is level)
+function leaders() { const tt = totals(S.hi + 1); return new Set(tt.length > 1 && tt.some(x => x.tot !== tt[0].tot) ? tt.filter(x => x.tot === tt[0].tot).map(x => x.p) : []); }
+const rivals = () => S.order.filter(p => p !== myPeer);
+const sabCost = it => Math.max(5, priceOf('sb:' + it.k, it.cost) - (sabTo && leaders().has(sabTo) ? LEADER_OFF : 0));
+function buyUp(k) {
+  const u = UPS.find(x => x.k === k), lv = up[k]; if (lv >= 3) return; const c = priceOf('up:' + k, u.cost[lv]);
+  if (wallet < c) return; wallet -= c; up[k]++; SFX.buy(); computeMods(); setPres({ u: myUps() }); renderShop();
+}
+function buyItem(k) {
+  const it = ITEMS.find(x => x.k === k), c = priceOf('it:' + k, it.cost);
+  if (!shopOffer().items.includes(k) || wallet < c || bag.length >= BAG_MAX) return; wallet -= c; bag.push(k); SFX.buy(); renderShop();
+}
 function buySab(k) {
-  const it = SABS.find(x => x.k === k); if (wallet < it.cost || sabSentFor === S.hi + 1) return;
-  wallet -= it.cost; sabSentFor = S.hi + 1; pend.sab = { g: S.g, h: S.hi + 1, k }; pend.sabAt = now(); send('sab', pend.sab); SFX.sab(); renderShop();
+  const it = SABS.find(x => x.k === k), c = sabCost(it);
+  if (!sabTo || !rivals().includes(sabTo) || wallet < c || sabSentFor === S.hi + 1) return;
+  wallet -= c; sabSentFor = S.hi + 1; stats.sabs++; setPres({ st: statArr() });
+  pend.sab = { g: S.g, h: S.hi + 1, k, to: sabTo }; pend.sabAt = now(); send('sab', pend.sab); SFX.sab(); renderShop();
+}
+function buyShield() {
+  const c = priceOf('sb:shield', SHIELD.cost); if (wallet < c || shieldFor === S.hi + 1) return;
+  wallet -= c; shieldFor = S.hi + 1; pend.shield = { g: S.g, h: S.hi + 1 }; pend.shieldAt = now(); send('shield', pend.shield); SFX.buy(); renderShop();
+}
+function placeBet(amt) {
+  if ((myBet && myBet.g === S.g && myBet.h === S.hi + 1) || wallet < amt) return;
+  const to = betTo && rivals().includes(betTo) ? betTo : '';
+  wallet -= amt; myBet = { g: S.g, h: S.hi + 1, to, amt }; SFX.buy();
+  if (to) { pend.bet = { g: S.g, h: S.hi + 1, to, amt }; pend.betAt = now(); send('bet', pend.bet); }
+  renderShop();
 }
 function setReady() { if (!S || S.phase !== 'shop') return; pend.rdy = { g: S.g, h: S.hi }; pend.rdyAt = now(); send('rdy', pend.rdy); SFX.click(); renderShop(); }
+function shopCard(cls, ic, title, desc, extra, btn, hot) {
+  return h('div', { class: 'sc-card' + (cls ? ' ' + cls : '') + (hot ? ' hot' : '') }, h('div', { class: 'ic' }, ic),
+    h('div', {}, h('b', {}, title, hot ? h('span', { class: 'deal' }, t('deal')) : null), h('small', {}, desc), extra || null), btn);
+}
+// a row of players to pick from (sabotage target, bet rival)
+function pickRow(label, list, cur, onPick, lead) {
+  return h('div', { class: 'tg' }, label ? h('span', {}, label) : null, list.map(x => h('button', { type: 'button', 'aria-pressed': String(x.v === cur), disabled: !!x.off, onclick: () => { onPick(x.v); SFX.click(); renderShop(); } },
+    x.c ? h('span', { class: 'dot', style: `background:${x.c}` }) : null, x.n, lead && lead.has(x.v) ? ' 👑' : '')));
+}
 function renderShop() {
   if (!S || S.phase !== 'shop') return;
   const card = $('#shopCard'), par = HOLES[S.list[S.hi]].par, res = S.res[S.hi] || {};
-  const present = new Set(players().map(p => p.peer));
+  const present = new Set(players().map(p => p.peer)), offer = shopOffer(), lead = leaders(), others = rivals();
   const iReady = S.ready.includes(myPeer) || !!(pend.rdy && pend.rdy.h === S.hi && pend.rdy.g === S.g);
   const rows = S.order.map(p => ({ p, r: res[p] })).sort((a, b) => ((a.r ? (a.r[1] ? 0 : 1) : 2) - (b.r ? (b.r[1] ? 0 : 1) : 2)) || ((a.r ? a.r[0] : 99) - (b.r ? b.r[0] : 99)) || ((a.r ? a.r[1] : 0) - (b.r ? b.r[1] : 0)));
   const tots = totals(S.hi + 1);
@@ -2397,36 +2592,47 @@ function renderShop() {
       h('span', { class: 'rk' }, String(i + 1)), h('span', { class: 'dot', style: `background:${colorOf(x.p)}` }), h('span', {}, nameOf(x.p)),
       h('span', { class: 'lb' }, x.r ? scoreLabel(x.r[0], par, x.r[1]) : ''), h('span', { class: 'sc' }, x.r ? String(x.r[0]) : '–')))),
     lastEarn ? h('div', { class: 'earn' },
-      h('div', {}, `${t('earn_hole')} (${lastEarn.label}): +${lastEarn.base}`),
-      lastEarn.bonus ? h('div', {}, `${t('earn_first', lastEarn.rank)}: +${lastEarn.bonus}`) : null,
-      lastEarn.luck > 1 ? h('div', {}, t('earn_luck', lastEarn.luck.toFixed(1))) : null,
-      lastEarn.picked ? h('div', {}, `${t('earn_picked')}: +${lastEarn.picked}`) : null,
-      h('div', {}, t('earn_total') + ': ', h('b', {}, coinEl(lastEarn.total + lastEarn.picked)))) : null,
+      lastEarn.lines.map(([l, v, info]) => h('div', { class: v < 0 ? 'neg' : '' }, `${l}: ${v < 0 ? '−' : '+'}${Math.abs(v)}`)),
+      h('div', {}, t('earn_total') + ': ', h('b', {}, coinEl(lastEarn.total)))) : null,
     S.order.length > 1 ? h('h3', {}, t('standings')) : null,
     S.order.length > 1 ? h('div', { class: 'res' }, tots.map(x => h('div', { class: 'rrow' + (x.p === myPeer ? ' me' : '') },
       h('span', { class: 'rk' }, String(x.rank)), h('span', { class: 'dot', style: `background:${colorOf(x.p)}` }), h('span', {}, nameOf(x.p)),
       h('span', { class: 'ups', title: t('upgrades') }, upsOf(x.p)), h('span', { class: 'sc' }, `${x.tot} (${diffTxt(x.diff)})`)))) : null);
   const upCards = UPS.map(u => {
-    const lv = up[u.k], maxed = lv >= 3, cost = maxed ? 0 : u.cost[lv], can = !maxed && wallet >= cost;
-    return h('div', { class: 'sc-card' }, h('div', { class: 'ic' }, u.ic),
-      h('div', {}, h('b', {}, t('up_' + u.k)), h('small', {}, t('upd_' + u.k)), h('div', { class: 'pips' }, [0, 1, 2].map(i => h('i', { class: i < lv ? 'on' : '' })))),
-      h('button', { class: 'btn small' + (maxed ? ' ghost' : ''), type: 'button', disabled: !can, onclick: () => buyUp(u.k) }, maxed ? t('maxed') : coinEl(cost)));
+    const lv = up[u.k], maxed = lv >= 3, id = 'up:' + u.k, cost = maxed ? 0 : priceOf(id, u.cost[lv]), can = !maxed && wallet >= cost;
+    return shopCard('', u.ic, t('up_' + u.k), t('upd_' + u.k), h('div', { class: 'pips' }, [0, 1, 2].map(i => h('i', { class: i < lv ? 'on' : '' }))),
+      h('button', { class: 'btn small' + (maxed ? ' ghost' : ''), type: 'button', disabled: !can, onclick: () => buyUp(u.k) }, maxed ? t('maxed') : coinEl(cost)), !maxed && offer.deal === id);
   });
-  const itemCards = ITEMS.map(it => {
-    const have = bag.filter(k => k === it.k).length, can = wallet >= it.cost && bag.length < BAG_MAX;
-    return h('div', { class: 'sc-card' }, h('div', { class: 'ic' }, it.ic),
-      h('div', {}, h('b', {}, t('it_' + it.k) + (have ? ` ×${have}` : '')), h('small', {}, t('itd_' + it.k))),
-      h('button', { class: 'btn small blue', type: 'button', disabled: !can, onclick: () => buyItem(it.k) }, coinEl(it.cost)));
+  const itemCards = offer.items.map(k => {
+    const it = ITEMS.find(x => x.k === k), id = 'it:' + k, cost = priceOf(id, it.cost), have = bag.filter(x => x === k).length, can = wallet >= cost && bag.length < BAG_MAX;
+    return shopCard('', it.ic, t('it_' + k) + (have ? ` ×${have}` : ''), t('itd_' + k), null,
+      h('button', { class: 'btn small blue', type: 'button', disabled: !can, onclick: () => buyItem(k) }, coinEl(cost)), offer.deal === id);
   });
-  const sabOn = !solo && S.set.sab && S.order.length > 1, sabDone = sabSentFor === S.hi + 1;
-  const sabCards = sabOn ? SABS.map(it => h('div', { class: 'sc-card sab' }, h('div', { class: 'ic' }, it.ic),
-    h('div', {}, h('b', {}, t('sb_' + it.k)), h('small', {}, t('sbd_' + it.k))),
-    h('button', { class: 'btn small gold', type: 'button', disabled: sabDone || wallet < it.cost, onclick: () => buySab(it.k) }, coinEl(it.cost)))) : [];
+  // sabotage: pick a target (the leader by default), then what to throw; a shield sends anything thrown at you back
+  const sabOn = !solo && S.set.sab && S.order.length > 1, sabDone = sabSentFor === S.hi + 1, shieldOn = shieldFor === S.hi + 1;
+  if (sabOn && (!sabTo || !others.includes(sabTo))) sabTo = others.find(p => lead.has(p)) || others[0] || null;
+  const sabBlock = sabOn ? [
+    h('div', { class: 'sect' }, h('h3', {}, t('sabotage')), h('small', { class: 'note' }, sabDone ? t('sab_once') : t('sab_note'))),
+    pickRow(t('sab_to'), others.map(p => ({ v: p, n: nameOf(p), c: colorOf(p), off: sabDone })), sabTo, v => { sabTo = v; }, lead),
+    h('div', { class: 'cards' }, offer.sabs.map(k => {
+      const it = SABS.find(x => x.k === k), cost = sabCost(it);
+      return shopCard('sab', it.ic, t('sb_' + k), t('sbd_' + k), null,
+        h('button', { class: 'btn small gold', type: 'button', disabled: sabDone || wallet < cost, onclick: () => buySab(k) }, coinEl(cost)), offer.deal === 'sb:' + k);
+    }), (() => { const cost = priceOf('sb:shield', SHIELD.cost); return shopCard('sab', SHIELD.ic, t('sb_shield'), shieldOn ? t('shield_on') : t('sbd_shield'), null,
+      h('button', { class: 'btn small' + (shieldOn ? ' ghost' : ' blue'), type: 'button', disabled: shieldOn || wallet < cost, onclick: buyShield }, shieldOn ? '✓' : coinEl(cost)), !shieldOn && offer.deal === 'sb:shield'); })())] : [];
+  // bets on the next hole: par or better, or beat a rival
+  const betNow = myBet && myBet.g === S.g && myBet.h === S.hi + 1;
+  if (betTo && !others.includes(betTo)) betTo = '';
+  const betBlock = [h('div', { class: 'sect' }, h('h3', {}, '🎲 ' + t('bet_title'))),
+    h('div', { class: 'betbox' }, betNow
+      ? h('b', {}, myBet.to ? t('bet_mine_vs', nameOf(myBet.to), myBet.amt) : t('bet_mine_par', myBet.amt))
+      : [pickRow('', [{ v: '', n: '🎯 ' + t('bet_par') }, ...(!solo ? others.map(p => ({ v: p, n: '⚔️ ' + nameOf(p), c: colorOf(p) })) : [])], betTo, v => { betTo = v; }, null),
+        h('div', { class: 'tg' }, h('span', {}, t('bet_put')), BETS.map(v => h('button', { class: 'stake', type: 'button', disabled: wallet < v, onclick: () => placeBet(v) }, coinEl(v)))),
+        h('small', {}, t('bet_note'))])];
   const right = h('div', { class: 'settings' },
     h('div', { class: 'sect' }, h('h3', {}, t('upgrades'))), h('div', { class: 'cards' }, upCards),
-    h('div', { class: 'sect' }, h('h3', {}, t('items')), h('small', { class: 'note' }, t('bag', bag.length, BAG_MAX))), h('div', { class: 'cards' }, itemCards),
-    sabOn ? h('div', { class: 'sect' }, h('h3', {}, t('sabotage')), h('small', { class: 'note' }, sabDone ? t('sab_once') : t('sab_note'))) : null,
-    sabOn ? h('div', { class: 'cards' }, sabCards) : null);
+    h('div', { class: 'sect' }, h('h3', {}, t('items')), h('small', { class: 'note' }, t('shop_note') + ' · ' + t('bag', bag.length, BAG_MAX))), h('div', { class: 'cards' }, itemCards),
+    sabBlock, betBlock);
   const readyN = S.order.filter(p => present.has(p) && S.ready.includes(p)).length, act = S.order.filter(p => present.has(p)).length;
   fill(card, 
     h('div', { class: 'shophead' }, h('h2', {}, t('hole_done', S.hi + 1)), h('span', { class: 'wallet' }, coinEl(wallet))),
@@ -2440,6 +2646,21 @@ function renderShop() {
 function updateShopTimer() { const el = $('#shopTimer'); if (!el || !S || S.phase !== 'shop' || !S.tot) return; el.textContent = t('next_in', Math.max(0, Math.ceil(((S._dl || 0) - now()) / 1000))); }
 
 /* ---------- final ---------- */
+// Fun awards from everyone's stats (sent along with their presence): [earned, sabotages, coins picked up, bets won, coins left]
+function awards(ps) {
+  const st = p => { if (p === myPeer) return statArr(); const pr = presOf(p); return pr && Array.isArray(pr.st) ? pr.st.map(v => +v || 0) : null; };
+  const ups = p => { const u = p === myPeer ? myUps() : (presOf(p) || {}).u; return Array.isArray(u) ? u.reduce((a, v) => a + (+v || 0), 0) : null; };
+  const out = [];
+  const best = (ic, k, i, min) => {
+    let top = null, who = [];
+    for (const p of ps) { const x = st(p), v = x ? x[i] : null; if (v == null || v < min) continue; if (top == null || v > top) { top = v; who = [p]; } else if (v === top) who.push(p); }
+    if (who.length && who.length < ps.length) out.push({ ic, k, who, v: top });
+  };
+  best('💰', 'rich', 0, 1); best('🪙', 'hunter', 2, 30); best('😈', 'saboteur', 1, 2); best('🎲', 'gambler', 3, 2); best('🐷', 'miser', 4, 60);
+  const proud = ps.filter(p => ups(p) === 0);
+  if (proud.length && proud.length < ps.length) out.push({ ic: '😇', k: 'proud', who: proud });
+  return out;
+}
 function renderOver() {
   if (!S || S.phase !== 'over') return;
   const tots = totals(S.list.length), win = tots[0], card = $('#overCard'), isHost = amHost();
@@ -2460,6 +2681,8 @@ function renderOver() {
     !solo ? h('div', { class: 'podium' }, tots.map(x => h('div', { class: 'prow' + (x.rank === 1 ? ' first' : '') },
       h('span', { class: 'md' }, medals[x.rank - 1] || String(x.rank)), h('span', { class: 'dot', style: `background:${colorOf(x.p)}` }), h('span', {}, nameOf(x.p)),
       h('span', { class: 'df' }, diffTxt(x.diff)), h('span', {}, String(x.tot))))) : null,
+    !solo && S.order.length > 1 ? (() => { const aw = awards(tots.map(x => x.p)); return aw.length ? [h('h3', {}, t('aw_title')), h('div', { class: 'awards' }, aw.map(a => h('div', { class: 'aw' },
+      h('span', { class: 'ic' }, a.ic), h('b', {}, t('aw_' + a.k) + ' · ' + a.who.map(nameOf).join(', ')), h('small', {}, a.k === 'proud' ? t('awd_proud') : t('awd_' + a.k, a.v)))))] : null; })() : null,
     h('div', { class: 'scard' }, h('table', {},
       h('tr', {}, h('th', {}, ''), S.list.map((hi, i) => h('th', {}, String(i + 1))), h('th', {}, t('total'))),
       h('tr', {}, h('td', {}, 'Par'), S.list.map(hi => h('td', {}, String(HOLES[hi].par))), h('td', {}, String(S.list.reduce((a, hi) => a + HOLES[hi].par, 0)))),
@@ -2630,20 +2853,22 @@ window.AgalarlaGolf = {
     return out;
   },
   // tests: one putt on hole idx from (x, y) (null = the tee), other balls resting at `others`; runs at once, changes nothing
-  sim(idx, x, y, ang, pw, others = [], t0 = 0) {
+  sim(idx, x, y, ang, pw, others = [], t0 = 0, trace = false) {
     const keep = { H, shot, T, parts, floats }, wasMuted = muted; muted = true;
     H = buildHole(idx); T = t0;
     const b0 = newBall(x == null ? H.tee : [x, y], 'me', 0), balls = [b0, ...others.map((o, i) => newBall(o, 'o' + i, 0))];
     const M = modsFor(myPeer), sp = MAXV * M.power * Math.pow(pw, 1.3);
     b0.vx = Math.cos(ang) * sp; b0.vy = Math.sin(ang) * sp; b0.rest = false; b0.strokes = 1;
     shot = { p: 'me', me: b0, M, balls, out: [], pick: [], done: false };
-    let t = 0;
+    let t = 0, n = 0; const trail = [];
     for (; t < 25; t += STEP) {
       T += STEP; for (const b of balls) stepBall(b, STEP);
+      if (trace && n++ % 3 === 0 && !b0.hid && !b0.done) trail.push([Math.round(b0.x), Math.round(b0.y), Math.round(b0.z)]);
       for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) collideBalls(balls[i], balls[j]);
       if (balls.every(b => (b.rest || b.done) && !b.hid)) break;
     }
-    const res = { t: +t.toFixed(2), balls: balls.map(b => [b.peer, Math.round(b.x), Math.round(b.y), b.strokes, b.done]), ev: shot.out.map(e => e[1]).filter(k => k !== 'w' && k !== 'pt').join(',') };
+    const res = { t: +t.toFixed(2), balls: balls.map(b => [b.peer, Math.round(b.x), Math.round(b.y), b.strokes, b.done]), ev: shot.out.map(e => e[1]).filter(k => k !== 'w' && k !== 'pt').join(','), pick: shot.pick.filter(p => p[1] === 'me').map(p => p[0]) };
+    if (trace) res.trail = trail;
     H = keep.H; shot = keep.shot; T = keep.T; parts = keep.parts; floats = keep.floats; staticOk = false; muted = wasMuted;
     return res;
   },
