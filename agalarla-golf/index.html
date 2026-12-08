@@ -2173,12 +2173,14 @@ function pushState() {
   clientSync();
 }
 function startHole() {
-  const d = HOLES[S.list[S.hi]], prev = (S.hi > 0 && S.res[S.hi - 1]) || {}, before = S.rot || [];
+  const d = HOLES[S.list[S.hi]], before = (S.rot || []).filter(p => S.order.includes(p));
   S.phase = 'play'; S.res[S.hi] = {}; S.ready = []; S.b = {}; S.pick = []; S.shot = 0; S.turn = null; S.last = null; S.skip = null; S.tn = (S.tn || 0) + 1;
   for (const p of S.order) S.b[p] = [d.tee[0], d.tee[1], 0, 0];
-  // honours: the best score on the last hole putts first, ties keep the old order
-  const sc = p => prev[p] ? prev[p][0] : 99, ix = p => { const i = before.indexOf(p); return i < 0 ? 99 : i; };
-  S.rot = S.order.slice().sort((a, b) => (sc(a) - sc(b)) || (ix(a) - ix(b)));
+  // the order turns every hole: whoever putted first last hole goes to the end, so everyone leads off in turn
+  // (the first hole goes in joining order; players who came in late are already at the end of the last order)
+  const rot = S.hi > 0 && before.length ? before.slice(1).concat(before[0]) : [];
+  for (const p of S.order) if (!rot.includes(p)) rot.push(p);
+  S.rot = rot;
   S.tot = 0; S._dl = 0; S._next = now() + INTRO_MS; S._end = 0;
   pushState();
 }
